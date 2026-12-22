@@ -1,0 +1,23 @@
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Web build
+node_modules/
+web/dist/
+
+# Downloaded filings (never commit PDFs)
+data/raw/
+*.pdf
+
+# Debug images
+debug/
+debug_*.png
+*_debug.png
+
+# Do NOT ignore data/cellproof.db or data/pages/: the hosted app needs them.
