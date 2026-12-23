@@ -47,6 +47,14 @@ def test_demo_questions_with_a_good_reply(filing, question, reply, shown) -> Non
     assert outcome.retry is None
 
 
+def test_the_real_reply_to_the_main_demo(filing) -> None:
+    """The model gave the gratuity amount, not its share of the charge. G1 to G5 allow that."""
+    outcome, _ = ask(D1, filing, SAVED["live_main_demo"])
+    assert outcome.status == "calculated", outcome.refusal
+    assert f"{outcome.calculation.result('answer').value:.2f}" == "9.77"
+    assert "share_pct" not in outcome.program
+
+
 @pytest.mark.parametrize(
     ("question", "words"),
     [(D4, "standalone"), ("What was the days sales outstanding in FY2026?", "26")],
