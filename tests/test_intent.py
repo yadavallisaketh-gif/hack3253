@@ -160,6 +160,40 @@ def test_operations(filing, question: str, expected: tuple) -> None:
     assert parts(question, filing) == [expected]
 
 
+@pytest.mark.parametrize(
+    "question",
+    [
+        "How much did employee benefit expenses rise in percent?",
+        "How much did employee benefit expenses increase in percentage terms?",
+        "How much did employee benefit expenses fall in %?",
+        "By what % did employee benefit expenses rise?",
+        "What was the percentage increase in employee benefit expenses?",
+        "What was the rise in employee benefit expenses, as a percentage?",
+    ],
+)
+def test_a_move_in_percent_is_growth(filing, question: str) -> None:
+    assert parts(question, filing) == [("growth", "employee_cost", None)]
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "How much did employee benefit expenses rise?",
+        "How much did employee benefit expenses rise in rupees?",
+        "By how many crore did employee benefit expenses increase?",
+        "How much did employee benefit expenses fall in \u20b9 crore?",
+        "How much did employee benefit expenses rise in rupees, not in percent?",
+    ],
+)
+def test_a_move_in_rupees_stays_a_change(filing, question: str) -> None:
+    assert parts(question, filing) == [("change", "employee_cost", None)]
+
+
+def test_a_percentage_of_something_is_still_a_share(filing) -> None:
+    question = "What percentage of the rise in the gratuity obligation came from the Labour Codes?"
+    assert parts(question, filing) == [("share", "gratuity_past_service", "movement")]
+
+
 def test_several_exceptional_items_are_totalled() -> None:
     question = "What were the exceptional items in FY2026?"
     assert parts(question, tcs_filing()) == [("total", "exceptional_item", None)]

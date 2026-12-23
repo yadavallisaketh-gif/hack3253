@@ -205,7 +205,10 @@ def _call_problem(
             values = keyword.value.elts
         for value in values:
             if function == "value" and isinstance(value, ast.Name):
-                return "value looks up one cell, so it cannot take an earlier result."
+                return (
+                    "value looks up one cell, so it cannot take an earlier result. "
+                    "Give that earlier line the name answer instead."
+                )
             if problem := _operand_problem(value, names):
                 return problem
     return None

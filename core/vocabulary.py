@@ -177,6 +177,11 @@ def metrics_in(question: str) -> list[tuple[int, str]]:
     return [(match.start(), _QUESTION_PHRASES[match.group()]) for match in found]
 
 
+def mark_metrics(question: str, mark: str) -> str:
+    """Replace every measure named in a cleaned question with `mark`."""
+    return _ANY_QUESTION_PHRASE.sub(mark, question)
+
+
 def names_of(metric: str) -> tuple[str, ...]:
     """Return every known name of a measure, for searching."""
     return VOCABULARY.get(metric, ()) + QUESTION_WORDS.get(metric, ())

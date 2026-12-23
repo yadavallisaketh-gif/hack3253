@@ -8,7 +8,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
-from core.models import UNKNOWN, BBox, Cell, Document, Note, Table
+from core.models import UNKNOWN, BBox, Cell, Document, Note, NoteAmount, Table
 
 ROOT = Path(__file__).resolve().parents[1]
 DATABASE = ROOT / "data" / "cellproof.db"
@@ -35,6 +35,10 @@ class Filing(BaseModel):
     note_labels: dict[str, set[str]] = Field(
         default={}, description="cell id to note numbers"
     )
+    markers: dict[str, set[str]] = Field(
+        default={}, description="cell id to footnote markers such as *"
+    )
+    amounts: list[NoteAmount] = []
     defined_metrics: list[DefinedMetric] = []
     other_companies: list[str] = []
 
@@ -71,6 +75,14 @@ def _registry_facts(doc_id: str, company: str, registry: Path) -> dict[str, list
         "defined_metrics": mine.get("filing_defined_metrics", []),
         "other_companies": sorted(others),
     }
+
+
+def filing_ids(database: Path = DATABASE) -> list[str]:
+    """Return the id of every filing in the database."""
+    if not database.exists():
+        raise FileNotFoundError(f"{database} is missing. Build it with ingest.cli.")
+    with closing(sqlite3.connect(f"{database.resolve().as_uri()}?mode=ro", uri=True)) as db:
+        return [row[0] for row in db.execute("SELECT id FROM documents ORDER BY id")]
 
 
 def load_filing(
@@ -113,13 +125,26 @@ def load_filing(
             if cell_id in mine and note_id in label_of:
                 links.setdefault(cell_id, set()).add(note_id)
                 labels.setdefault(cell_id, set()).add(label_of[note_id])
+        marked = "SELECT cell_id, note_id FROM cell_notes WHERE link_type = 'marker'"
+        markers: dict[str, set[str]] = {}
+        for cell_id, note_id in db.execute(marked):
+            if cell_id in mine and note_id in label_of:
+                markers.setdefault(cell_id, set()).add(label_of[note_id])
+        amounts = [
+            NoteAmount(**dict(row)) for row in db.execute("SELECT * FROM note_amounts")
+            if row["note_id"] in label_of
+        ]  # fmt: skip
         # `note_refs` also names notes whose own page is not in the database yet.
         if db.execute(
             "SELECT 1 FROM sqlite_master WHERE name = 'note_refs'"
         ).fetchone():
-            for cell_id, label in db.execute("SELECT cell_id, label FROM note_refs"):
+            for cell_id, label, link_type in db.execute(
+                "SELECT cell_id, label, link_type FROM note_refs"
+            ):
                 if cell_id in mine:
                     labels.setdefault(cell_id, set()).add(label)
+                    if link_type == "marker":
+                        markers.setdefault(cell_id, set()).add(label)
     return Filing(
         document=document,
         tables={table.id: table for table in tables},
@@ -127,5 +152,7 @@ def load_filing(
         notes=notes,
         links=links,
         note_labels=labels,
+        markers=markers,
+        amounts=amounts,
         **_registry_facts(doc_id, document.company, registry),
     )

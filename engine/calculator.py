@@ -40,6 +40,15 @@ class NamedResult(Amount):
     name: str
 
 
+class Step(BaseModel):
+    """One line of the program: what each argument was, and what came out."""
+
+    name: str
+    function: str
+    arguments: dict[str, tuple[Amount, ...]]
+    result: Amount
+
+
 class Calculation(BaseModel):
     """What came out. `results` is empty when `stopped` says which rule was broken.
 
@@ -47,6 +56,7 @@ class Calculation(BaseModel):
     """
 
     results: list[NamedResult] = []
+    steps: list[Step] = []
     operands: list[Cell] = []
     gates: list[GateResult] = []
     stopped: Problem | None = None
@@ -96,7 +106,7 @@ def calculate(
     operands = [by_id[cell_id] for cell_id in ids]
     rules = Rules(by_id, links, enabled)
     try:
-        results = _run(tree, rules)
+        steps = _run(tree, rules)
     except RuleBroken as broken:
         problem = broken.problem
         if problem.gate in _PASSED:
@@ -111,7 +121,11 @@ def calculate(
 
     checked |= {"G4": None, "G5": None}
     report = _report(checked, None, operands, rules)
-    return report.model_copy(update={"results": results})
+    results = [
+        NamedResult(name=s.name, **{f: getattr(s.result, f) for f in Amount.model_fields})
+        for s in steps
+    ]
+    return report.model_copy(update={"results": results, "steps": steps})
 
 
 def _first(checked: Mapping[Gate, str | None]) -> Problem:
@@ -152,9 +166,10 @@ def _amount_of(cell: Cell) -> Amount:
     )
 
 
-def _run(tree: ast.Module, rules: Rules) -> list[NamedResult]:
+def _run(tree: ast.Module, rules: Rules) -> list[Step]:
     """Work out each line in turn."""
     known: dict[str, Amount] = {}
+    steps: list[Step] = []
 
     def read(node: ast.expr) -> Amount | list[Amount]:
         if isinstance(node, ast.List):
@@ -166,10 +181,9 @@ def _run(tree: ast.Module, rules: Rules) -> list[NamedResult]:
     for name, function, arguments in _lines(tree):
         values = {argument.arg: read(argument.value) for argument in arguments}
         known[name] = call(function, rules, values)
-    return [
-        NamedResult(name=name, **{field: getattr(amount, field) for field in Amount.model_fields})
-        for name, amount in known.items()
-    ]  # fmt: skip
+        used = {k: tuple(v) if isinstance(v, list) else (v,) for k, v in values.items()}
+        steps.append(Step(name=name, function=function, arguments=used, result=known[name]))
+    return steps
 
 
 def _report(

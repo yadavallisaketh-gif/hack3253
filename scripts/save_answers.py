@@ -1,0 +1,84 @@
+"""Ask the demo questions for real and store the answers for when both model services fail.
+
+Run it from the repository root:  python scripts/save_answers.py
+It needs GEMINI_API_KEY or GROQ_API_KEY. Set MODEL_ORDER to choose which model is asked first.
+
+An answer is stored only if a model wrote its program just now and every gate passed. D4 is a
+refusal that needs no model, so it is stored when the rules refuse it as expected.
+"""
+
+import argparse
+import json
+import sys
+import time
+from datetime import UTC, datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from engine.answer import answer_question
+from engine.answer_models import Answer
+from engine.filing import load_filing
+from engine.model_client import ModelServiceError, default_client
+from engine.saved_answers import SAVED_ANSWERS, load_saved
+
+DOC_ID = "infy26c"
+NEEDS_NO_MODEL = "D4"
+QUESTIONS = {
+    "D1": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring "
+    "charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
+    "D2": "What share of FY2026 revenue did Infosys keep as free cash flow, meaning operating cash "
+    "flow less capital expenditure?",
+    "D3": "How much of the rise in Infosys's gratuity obligation in FY2026 came from the Labour "
+    "Codes change?",
+    "D4": "What was Infosys's standalone revenue in FY2026?",
+}
+
+
+def may_be_stored(name: str, answer: Answer) -> bool:
+    if name == NEEDS_NO_MODEL:
+        return answer.status == "refused" and answer.model is None
+    passed = all(gate.state == "pass" for gate in answer.gates)
+    return answer.status == "verified" and passed and bool(answer.model) and not answer.saved_answer
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("names", nargs="*", default=[*QUESTIONS], help="which ones, such as D1 D3")
+    parser.add_argument("--wait", type=int, default=60, help="seconds between two AI questions")
+    args = parser.parse_args()
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    filing, client = load_filing(DOC_ID), default_client()
+    kept = {entry.question: entry.model_dump(mode="json") for entry in load_saved()}
+    missing, asked = [], False
+    for name in args.names:
+        question = QUESTIONS[name]
+        if asked and name != NEEDS_NO_MODEL:
+            time.sleep(args.wait)
+        asked = asked or name != NEEDS_NO_MODEL
+        try:
+            answer = answer_question(question, filing, client)
+        except ModelServiceError as error:
+            print(f"{name}: not stored. {error}")
+            missing.append(name)
+            continue
+        print(f"{name}: {answer.status}. {answer.headline} ({answer.model}, {answer.latency_ms} ms)")
+        if not may_be_stored(name, answer):
+            print(f"{name}: not stored, because not every check passed. {answer.refusal or answer.warnings}")
+            missing.append(name)
+            continue
+        when = datetime.now(UTC).isoformat(timespec="seconds")
+        kept[question] = {
+            "doc_id": DOC_ID, "question": question, "saved_at": when,
+            "answer": answer.model_dump(mode="json"),
+        }  # fmt: skip
+        ordered = [kept[q] for q in QUESTIONS.values() if q in kept]
+        text = json.dumps(ordered, indent=1, ensure_ascii=False) + "\n"
+        SAVED_ANSWERS.write_text(text, encoding="utf-8", newline="\n")
+    print(f"Missing: {', '.join(missing) or 'none'}")
+    return 1 if missing else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

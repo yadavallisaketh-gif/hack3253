@@ -153,6 +153,63 @@ metric_name: verified_answer_accuracy | wrong_answers_shown | numerical_accuracy
              citation_precision | citation_recall | correct_refusals | wrong_refusals
 ```
 
+## Clarifications (added 23 December 2026, Milestone 4)
+
+These add to the answer object and the API. They change no rule above.
+
+**Answer object**
+
+```text
+answer            add: model (which model wrote the program, or null), prompt_version,
+                       year_note ("No year was named, so FY2026 is used", or null), saved_at
+operands[]        {cell_id, label, raw_text, unit, period, pdf_page, printed_page, bbox, manual_fix}
+results[]         {name, label, value, display, unit, period, metric, cell_ids[]}
+                  value is the unrounded number as text; display is ready for the screen
+                  the main result is first; the reported growth, if any, is named "reported"
+notes[]           {note_id, label, text, pdf_page, printed_page, bbox, reason}
+                  text is an exact sentence; reason: why (answers a "why") | check (used by G6)
+reconciles_with   an operand plus result (the name of the result it equals), or null
+gates[]           always eight, {gate, state, detail}
+refusal           set only when status is "refused"
+bbox              here {x0, y0, x1, y1}, fractions of the page, origin top left
+```
+
+13. For `needs_choice`, `headline` holds the reason and the question, `refusal` is null, and the gate that asked has the state `warn`. There are two or three choices, or one when the filing has only one close row.
+14. A question that only asks "why" is answered with sentences and no figures. The model is not called, so the gates that check a program are `not_run`.
+15. `status` is `warning` when `warnings` is not empty.
+
+**Other shapes**
+
+```text
+GET /api/health          {status, version, model}      model is the one that is asked first
+GET /api/documents       [{id, company, title, basis, currency, source_url, pdf_pages, printed_offset,
+                           years[], pages[]}]          pages have an image
+GET /api/cells/{id}      an operand plus doc_id, table_title, section, column, value, currency, metric,
+                         value_ok, row_ok, col_ok
+GET /api/runs/{id}       the columns of the runs table; saved_from_cache is true or false
+GET /api/eval            {measured: false} until eval/results/final.json exists
+error codes              question_empty, question_too_long, invalid_request (422);
+                         unknown_document, unknown_run, unknown_cell, unknown_page, not_found (404);
+                         method_not_allowed (405); too_many_questions (429); internal_error (500);
+                         model_unavailable (503)
+```
+
+**Model services**
+
+16. Order for one question: the first model for about 30 seconds, then the second if its key is set, then the stored answer if it is a demo question, then the error `model_unavailable`. A wrong program never causes a switch. `MODEL_ORDER` (default `gemini,groq`) chooses which is first.
+17. A stored answer is not used if any cell it cites has changed since it was stored.
+
+**Gates**
+
+18. G6 is in `engine/note_gates.py`, G7 and G8 in `engine/meaning_gates.py`, and the check for limits such as "from North America" in `engine/question_limits.py`. What needs no program is checked before the model is called.
+19. A missing footnote, years that do not compare, and a table and note that disagree are refused at once, without the retry, because no other program can mend them.
+20. When notes describe two or more, but not all, exceptional items as non-recurring, the choices are "every item" and "nothing". A question can leave out only one named item.
+21. "2025 (Restated)" counts as the same column as "2026", so growth is shown with a warning.
+
+**Files**
+
+Runs are saved in `data/runs.db`, never in `data/cellproof.db`. `RUNS_DB` can name another file. Stored answers are in `data/saved_answers.json`; `scripts/save_answers.py` makes them from real runs.
+
 ## Coding standards
 
 Type hints everywhere. Pydantic models between modules. Files under about 300 lines. `snake_case` in Python and JSON, `PascalCase` for React components. `ruff` clean. Plain error messages that say what to do. No new dependency without a reason in the pull request or commit. Small commits that describe the change.

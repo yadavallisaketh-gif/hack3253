@@ -10,6 +10,7 @@ import pytest
 
 from core.models import BBox, Note
 from engine import model_client
+from engine.gates import ALL_GATES
 from engine.model_client import (
     BackupClient,
     GeminiClient,
@@ -27,9 +28,9 @@ REVENUE = "What was revenue in FY2026?"
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def ask(question: str, filing, *replies, runs: Path | None = None):
+def ask(question: str, filing, *replies, runs: Path | None = None, **options):
     client = SavedClient(*replies)
-    return plan(question, filing, client, runs_folder=runs), client
+    return plan(question, filing, client, runs_folder=runs, **options), client
 
 
 @pytest.mark.parametrize(
@@ -51,7 +52,8 @@ def test_demo_questions_with_a_good_reply(filing, question, reply, shown) -> Non
 
 def test_the_real_reply_to_the_main_demo(filing) -> None:
     """The model gave the gratuity amount, not its share of the charge. G1 to G5 allow that."""
-    outcome, _ = ask(D1, filing, SAVED["live_main_demo"])
+    first_five = ALL_GATES - {"G6", "G7", "G8"}
+    outcome, _ = ask(D1, filing, SAVED["live_main_demo"], enabled=first_five)
     assert outcome.status == "calculated", outcome.refusal
     assert f"{outcome.calculation.result('answer').value:.2f}" == "9.77"
     assert "share_pct" not in outcome.program
@@ -309,6 +311,7 @@ def test_the_retry_stays_with_the_backup_and_the_main_model_comes_back(filing) -
 
 
 def test_gemma_gets_30_seconds_before_the_switch(service, monkeypatch) -> None:
+    monkeypatch.delenv("MODEL_ORDER", raising=False)
     waited = []
 
     def slow_gemini(request, timeout):
@@ -322,6 +325,38 @@ def test_gemma_gets_30_seconds_before_the_switch(service, monkeypatch) -> None:
     assert (waited, reply.model) == ([30, 90], "openai/gpt-oss-120b")
     assert reply.switched_because == "Gemini did not answer within 30 seconds."
     assert GeminiClient().timeout == 90
+
+
+@pytest.mark.parametrize(
+    ("order", "first"),
+    [
+        (None, "gemma-4-31b-it"),
+        ("gemini,groq", "gemma-4-31b-it"),
+        ("groq,gemini", "openai/gpt-oss-120b"),
+        (" Groq ", "openai/gpt-oss-120b"),
+        ("something else", "gemma-4-31b-it"),
+    ],
+)
+def test_model_order_can_be_chosen(service, monkeypatch, order, first: str) -> None:
+    if order is None:
+        monkeypatch.delenv("MODEL_ORDER", raising=False)
+    else:
+        monkeypatch.setenv("MODEL_ORDER", order)
+    client = default_client()
+    assert (client.main.model, client.main.timeout) == (first, 30)
+    assert client.backup.model != first
+
+
+def test_no_switch_without_the_key_of_the_second_service(service, monkeypatch) -> None:
+    monkeypatch.delenv("MODEL_ORDER", raising=False)
+    monkeypatch.delenv("GROQ_API_KEY")
+    service.reply = http_error(503)
+    client = default_client()
+    for _ in range(2):  # with no second service, the first one is always asked again
+        with pytest.raises(ModelServiceError, match="error 503") as caught:
+            client.complete("rules", "question")
+        assert "Groq" not in str(caught.value)
+    assert len(service.sent) == 2
 
 
 def test_when_both_services_fail_there_is_no_answer(filing) -> None:

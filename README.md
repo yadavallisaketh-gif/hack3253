@@ -2,24 +2,26 @@
 
 **No cell, no number.**
 
-CellProof will answer questions about the numbers in one financial PDF filing at a time. Every number it shows must come from a cited cell in the filing. If the evidence cannot be checked, it refuses and says why.
+CellProof answers questions about the numbers in one financial PDF filing at a time. Every number it shows comes from a cited cell in the filing. If the evidence cannot be checked, it refuses and says why.
 
 Built for AICUXORA 2027, problem statement PS-05.
 
 ## What works today
 
-Milestone 0 only: a home page and a health check. It cannot answer questions yet.
+You can ask questions through the web address `/api/ask`. There is no page for typing questions yet; that is Milestone 5.
 
-| Address | What it shows |
+| Address | What it does |
 | --- | --- |
 | `/` | The home page |
-| `/api/health` | The status, version and model name. It does not contact the model. |
+| `GET /api/health` | The status, version and first model. It does not contact the model. |
+| `GET /api/documents` | The filings you can ask about |
+| `POST /api/ask` | Answers a question |
+| `GET /api/runs/{id}` | A saved run |
+| `GET /api/cells/{id}` | One number from the filing, with its place on the page |
+| `GET /api/pages/{doc_id}/{pdf_page}.png` | The image of a page |
+| `GET /api/eval` | The final test results. Nothing is measured yet, so it says `{"measured": false}`. |
 
-Milestone 1 adds the data behind it: 377 checked numbers from five pages of one filing. The website does not use them yet. See [Prepare a filing](#prepare-a-filing-milestone-1).
-
-Milestone 2 adds the calculator that works with those numbers. The website does not use it yet. See [How a calculation is checked](#how-a-calculation-is-checked-milestone-2).
-
-Milestone 3 adds the step from a question to a program. The website does not use it yet. See [From a question to a program](#from-a-question-to-a-program-milestone-3).
+The data is 377 checked numbers from five pages of one filing. See [Ask a question](#ask-a-question-milestone-4).
 
 ## Run it on Windows
 
@@ -57,7 +59,7 @@ Install the test tools once. They are not in `requirements.txt` because the host
 
 ## Prepare a filing (Milestone 1)
 
-This part runs on a laptop only. It reads chosen pages of a PDF and fills `data/cellproof.db` and `data/pages/`. Both are already in the repository, so you need this only to rebuild them or to add pages. Questions still cannot be answered; that comes later.
+This part runs on a laptop only. It reads chosen pages of a PDF and fills `data/cellproof.db` and `data/pages/`. Both are already in the repository, so you need this only to rebuild them or to add pages.
 
 Install the tools once. This downloads about 1 GB:
 
@@ -157,7 +159,48 @@ Ask for real. This needs your Gemini API key, see [below](#check-your-gemini-api
 
 Gemma is asked first. If its service fails, for example because it is overloaded or takes more than 30 seconds, the backup model on Groq answers instead, and the output says so. The backup needs `GROQ_API_KEY`. A wrong program never causes a switch. To use one service only, add `--service gemini` (which waits up to 90 seconds) or `--service groq`. Every AI attempt is also saved in the folder `runs/`, which stays on your computer.
 
-Checks G6 to G8 come in Milestone 4. Until then a program can pass even if it forgets to leave out an exceptional item.
+## Ask a question (Milestone 4)
+
+Set your key ([see below](#check-your-gemini-api-key)) and start the website in one PowerShell window. Then open a second window in this folder:
+
+```powershell
+$body = @{ doc_id = "infy26c"; question = "By how much did profit before tax grow in FY2026 excluding exceptional items?" } | ConvertTo-Json
+```
+
+```powershell
+Invoke-RestMethod http://localhost:8000/api/ask -Method Post -ContentType "application/json" -Body $body | ConvertTo-Json -Depth 8
+```
+
+The `status` is one of these:
+
+| Status | Meaning |
+| --- | --- |
+| `verified` | Every check passed |
+| `warning` | The figure is right as printed, but read the warning beside it |
+| `needs_choice` | The question has more than one meaning. Send one of the `choices` back. |
+| `refused` | CellProof will not show a number, and says why |
+
+Three more checks run after the sums:
+
+| Gate | What it checks |
+| --- | --- |
+| G6 | Footnotes, exceptional items, restated years, and figures that disagree |
+| G7 | Every number, row label and column heading was confirmed when the page was read twice |
+| G8 | The program answers what was asked: the same measure, year and kind of sum |
+
+**Which model answers.** Gemma is asked first and gets about 30 seconds. If its service fails, the model on Groq is asked, but only when `GROQ_API_KEY` is set. If both fail, a demo question gets its stored answer, marked `saved_answer: true` with its date. Any other question gets an error, never an invented answer. To ask the faster Groq model first:
+
+```powershell
+$env:MODEL_ORDER = "groq,gemini"
+```
+
+**Stored answers.** They are in `data/saved_answers.json`. Make them again from real runs after any change to the data, the checks or the prompt. This takes about three minutes:
+
+```powershell
+.venv\Scripts\python scripts\save_answers.py
+```
+
+**Saved runs.** Each question is saved in `data/runs.db`, which stays on your computer. Set `RUNS_DB` to use another file.
 
 ## Check your Gemini API key
 
@@ -184,6 +227,8 @@ docker build -t cellproof .
 ```powershell
 docker run --rm -p 8000:8000 cellproof
 ```
+
+The app starts without any key, but then it can only refuse, ask, or give stored answers. To pass on the keys set in this PowerShell window, add `-e GEMINI_API_KEY -e GROQ_API_KEY` before `cellproof`.
 
 ## Licence
 

@@ -33,3 +33,6 @@ models/
 
 # Saved model attempts, for checking by eye
 runs/
+
+# Questions asked on this computer
+data/runs.db*

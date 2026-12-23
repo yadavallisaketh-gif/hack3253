@@ -2,6 +2,8 @@
 
 import re
 
+from core.vocabulary import normalise
+
 CLAUSES = re.compile(
     r"[?;]|\.\s|,?\s+(?:and|but)\s+(?=(?:by\s+)?(?:what|why|how|which|explain)\b)"
     r"|,\s*(?=(?:by\s+)?(?:what|why|how|which|explain)\b)",
@@ -19,6 +21,7 @@ EXCEPTIONAL = r"exceptional(?: (?:item|charge|cost|expense|gain|loss))?s?"
 ONE_OFF = (
     r"(?:non ?recurring|one offs?|one time)(?: (?:item|charge|cost|expense|gain|loss))?s?"
 )
+ONE_OFF_WORDS = re.compile(rf"\b{ONE_OFF}\b")
 KNOWN = re.compile(
     rf"\b(?:{LEAVE_OUT}|before) (?:the |any |all |its )?(?:({EXCEPTIONAL})|({ONE_OFF}))\b"
 )
@@ -28,14 +31,16 @@ THE_CHARGE = re.compile(
 )
 PRONOUN = re.compile(r"\b(?:it|its|this|that|them)\b")
 EXPLAIN = re.compile(r"\b(?:why|explain|reason)\b")
+_MOVES = (
+    r"(?:rise|rises|rose|risen|rising|increase|increases|increased|increasing|change|changes|changed"
+    r"|movement|move|moved|fall|falls|fell|fallen|falling|decrease|decreases|decreased|drop|dropped"
+    r"|decline|declines|declined|growth|grow|grew|difference)"
+)
+MOVED = re.compile(rf"\b{_MOVES}\b")
+# "%" is read as "percent". Either order: "what percent did it rise", "how much did it rise in %".
 GROWTH = re.compile(
     r"\b(?:grow|grew|grown|growth|growing|yoy|year on year)\b"
-    r"|\bpercent(?:age)? (?:rise|increase|change|fall|decrease|decline)\b"
-    r"|\b(?:what|which) percent(?:age)?\b.*\b(?:rise|rose|increase|change|fall|fell|decrease|decline)d?\b"
-)
-MOVED = re.compile(
-    r"\b(?:rise|rose|risen|increase|increased|change|changed|movement|move|moved|fall|fell"
-    r"|decrease|decreased|decline|declined|growth|grow|grew|difference)\b"
+    rf"|\bpercent(?:age)?\b.*\b{_MOVES}\b|\b{_MOVES}\b.*\bpercent(?:age)?\b"
 )
 IN_MONEY = re.compile(r"\bin (?:crores?|rupees|inr|absolute terms)\b")
 SHARE = re.compile(
@@ -44,6 +49,12 @@ SHARE = re.compile(
 TOTAL = re.compile(r"\b(?:sum of|total of|combined|altogether|total exceptional)\b")
 LESS = re.compile(r"\b(?:less|minus|after)\b")
 MEANING = re.compile(r"\b(?:meaning|that is|defined as|i e)\b.*$")
+
+
+def clauses_of(question: str) -> list[str]:
+    """Split a question into cleaned clauses, without a closing "meaning ..."."""
+    cleaned = (normalise(c.replace("%", " percent ")) for c in CLAUSES.split(question))
+    return [text for c in cleaned if (text := MEANING.sub("", c).strip())]
 
 
 def year_before(year: str) -> str:
