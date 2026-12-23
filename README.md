@@ -17,6 +17,8 @@ Milestone 0 only: a home page and a health check. It cannot answer questions yet
 
 Milestone 1 adds the data behind it: 377 checked numbers from five pages of one filing. The website does not use them yet. See [Prepare a filing](#prepare-a-filing-milestone-1).
 
+Milestone 2 adds the calculator that works with those numbers. The website does not use it yet. See [How a calculation is checked](#how-a-calculation-is-checked-milestone-2).
+
 ## Run it on Windows
 
 You need Python 3.11. Open PowerShell in this folder and run these one at a time:
@@ -110,6 +112,27 @@ Docling reads the tables. Then every number is read a second time from the print
 `debug/infy26c/3.png` shows PDF page 3 with a box around each number: green when all three pass, red otherwise. Debug images stay on your computer.
 
 A dash is stored as a dash with no value, never as 0. If a year or unit is not clear, it is stored as `unknown`.
+
+## How a calculation is checked (Milestone 2)
+
+The AI model will write a short program that names cells but never contains a number:
+
+```text
+adjusted = add_back(base=cell("infy26c:p3:t1:r20:c3"), items=[cell("infy26c:p3:t1:r19:c3")])
+answer = growth_pct(current=adjusted, previous=cell("infy26c:p3:t1:r20:c4"))
+```
+
+`engine/calculator.py` reads the program piece by piece and does the sums itself. It never runs the text as code. The program is refused, with a reason, if any check fails:
+
+| Gate | What it checks |
+| --- | --- |
+| G1 | No typed numbers and no operators such as `+` or `/` |
+| G2 | Every cell exists, holds a value and was found for this question |
+| G3 | Only the nine allowed functions, used correctly, in a small program |
+| G4 | Currency and scale are known and the same |
+| G5 | Years are known and fit: one year apart for growth, the same year for shares |
+
+The functions in `engine/functions.py` also refuse sums that mix different measures or add back the same item twice.
 
 ## Check your Gemini API key
 
