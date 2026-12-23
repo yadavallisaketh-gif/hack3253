@@ -8,7 +8,7 @@ from engine.matching import plain_label
 from engine.model_client import estimate_tokens
 from engine.retrieve import CandidateRow, Retrieved
 
-PROMPT_VERSION = "m3-2"
+PROMPT_VERSION = "m4-1"
 TOKEN_BUDGET = 3800
 NOTE_CHARACTERS = 2400
 
@@ -23,6 +23,7 @@ Reply with the program only: no explanation, no comments, no code fences.
 - Never write a number, an operator such as + or /, or an id that is not in CELLS.
 - Use only cells with has_value yes.
 - One line must be named answer: the main result of the question. At most three other lines.
+- Never copy a line, as in answer = value(of=adjusted). Name that first line answer instead.
 
 FUNCTIONS
 growth_pct(current=, previous=)  percent growth; same metric, one year apart, later year first
