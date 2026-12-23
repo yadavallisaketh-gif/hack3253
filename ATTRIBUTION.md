@@ -9,6 +9,8 @@ This lists what the project uses now. Add to it when something new is used.
 | FastAPI | 0.168.4 | MIT | Web server |
 | Pydantic | 2.14.4 | MIT | Data shapes |
 | Uvicorn | 0.58.0 | BSD-3-Clause | Runs the web server |
+| rank_bm25 | 0.2.2 | Apache-2.0 | Searches the rows of a filing |
+| NumPy | 2.4.6 | BSD-3-Clause | Needed by rank_bm25 |
 | pytest | 9.2.0 | MIT | Tests (development only) |
 | HTTPX2 | 2.18.1 | BSD-3-Clause | Tests (development only) |
 | Ruff | 0.17.8 | MIT | Code checks (development only) |
@@ -22,7 +24,8 @@ This lists what the project uses now. Add to it when something new is used.
 
 ## Models
 
-- `gemma-4-31b-it` by Google, through the Gemini API. So far it is used only by `scripts/check_model.py`.
+- `gemma-4-31b-it` by Google, through the Gemini API. It writes programs and never sees a filing value.
+- `openai/gpt-oss-120b` by OpenAI (Apache-2.0), on Groq. The backup model. It has not been called yet.
 - `docling-layout-heron` (Apache-2.0) and `docling-models` (CDLA-Permissive-2.0) by the Docling project, from Hugging Face. They find tables on a laptop. They never answer questions and are not in this repository.
 
 ## Filings
@@ -33,3 +36,4 @@ This lists what the project uses now. Add to it when something new is used.
 
 - Claude Code by Anthropic wrote the Milestone 0 code, tests and documents from the team's instructions.
 - Claude Code also wrote the Milestone 1 code and tests from the team's instructions.
+- Claude Code also wrote the Milestone 3 code and tests from the team's instructions.

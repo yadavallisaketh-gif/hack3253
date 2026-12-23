@@ -228,8 +228,9 @@ def test_both_services_share_one_interface(service, client, reply, header) -> No
     assert '"temperature": 0' in request.data.decode()
 
 
-def http_error(code: int) -> urllib.error.HTTPError:
-    return urllib.error.HTTPError("url", code, "secret-key", {}, io.BytesIO(b"secret-key"))
+def http_error(code: int, body: str = "") -> urllib.error.HTTPError:
+    content = io.BytesIO(f"secret-key {body}".encode())
+    return urllib.error.HTTPError("url", code, "secret-key", {}, content)
 
 
 @pytest.mark.parametrize(
@@ -237,6 +238,8 @@ def http_error(code: int) -> urllib.error.HTTPError:
     [
         (http_error(429), "429"),
         (http_error(403), "API key"),
+        (http_error(400, "API_KEY_INVALID"), "API key"),
+        (http_error(400), "error 400"),
         (http_error(500), "500"),
         (TimeoutError(), "90 seconds"),
         (urllib.error.URLError(TimeoutError()), "90 seconds"),

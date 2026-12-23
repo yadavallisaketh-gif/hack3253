@@ -19,6 +19,8 @@ Milestone 1 adds the data behind it: 377 checked numbers from five pages of one 
 
 Milestone 2 adds the calculator that works with those numbers. The website does not use it yet. See [How a calculation is checked](#how-a-calculation-is-checked-milestone-2).
 
+Milestone 3 adds the step from a question to a program. The website does not use it yet. See [From a question to a program](#from-a-question-to-a-program-milestone-3).
+
 ## Run it on Windows
 
 You need Python 3.11. Open PowerShell in this folder and run these one at a time:
@@ -133,6 +135,29 @@ answer = growth_pct(current=adjusted, previous=cell("infy26c:p3:t1:r20:c4"))
 | G5 | Years are known and fit: one year apart for growth, the same year for shares |
 
 The functions in `engine/functions.py` also refuse sums that mix different measures or add back the same item twice.
+
+## From a question to a program (Milestone 3)
+
+1. **Rules read the question** (`engine/intent.py`). They find the year, the measure and what to leave out. They refuse at once, with no AI call, if the filing cannot answer.
+2. **Search finds the rows** (`engine/retrieve.py`): about 25 rows and the notes linked to them.
+3. **The AI model writes a program** (`engine/planner.py`). It sees ids, labels, years and whether a cell has a value. It never sees a value, and every digit in a note is replaced by `#`.
+4. **The calculator checks and runs it.** If a check fails, the model gets one more try. Then the question is refused.
+
+See the prompt for a question. This does not call the AI model:
+
+```powershell
+.venv\Scripts\python scripts\try_question.py "What was revenue in FY2026?" --show-prompt
+```
+
+Ask for real. This needs your Gemini API key, see [below](#check-your-gemini-api-key):
+
+```powershell
+.venv\Scripts\python scripts\try_question.py "What was revenue in FY2026?"
+```
+
+Add `--service groq` to use the backup model. It needs `GROQ_API_KEY`. Every AI attempt is also saved in the folder `runs/`, which stays on your computer.
+
+Checks G6 to G8 come in Milestone 4. Until then a program can pass even if it forgets to leave out an exceptional item.
 
 ## Check your Gemini API key
 

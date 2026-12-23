@@ -87,6 +87,14 @@ def _key(name: str) -> str:
     return key
 
 
+def _names_the_key(error: urllib.error.HTTPError) -> bool:
+    """Google reports a wrong key as error 400. The body is read here but never shown."""
+    try:
+        return b"API_KEY_INVALID" in error.read()
+    except (OSError, http.client.HTTPException):
+        return False
+
+
 def _post(
     service: str, url: str, headers: dict[str, str], body: dict[str, Any], timeout: float
 ) -> dict[str, Any]:
@@ -104,7 +112,7 @@ def _post(
     except urllib.error.HTTPError as error:
         if error.code == 429:
             message = f"{service} says the free limit is used up (error 429). Wait a minute."
-        elif error.code in (401, 403):
+        elif error.code in (401, 403) or _names_the_key(error):
             message = f"{service} did not accept the API key (error {error.code})."
         else:
             message = f"{service} answered with error {error.code}. Try again in a minute."
