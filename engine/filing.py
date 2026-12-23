@@ -77,6 +77,14 @@ def _registry_facts(doc_id: str, company: str, registry: Path) -> dict[str, list
     }
 
 
+def filing_ids(database: Path = DATABASE) -> list[str]:
+    """Return the id of every filing in the database."""
+    if not database.exists():
+        raise FileNotFoundError(f"{database} is missing. Build it with ingest.cli.")
+    with closing(sqlite3.connect(f"{database.resolve().as_uri()}?mode=ro", uri=True)) as db:
+        return [row[0] for row in db.execute("SELECT id FROM documents ORDER BY id")]
+
+
 def load_filing(
     doc_id: str, database: Path = DATABASE, registry: Path = REGISTRY
 ) -> Filing:

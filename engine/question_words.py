@@ -21,6 +21,7 @@ EXCEPTIONAL = r"exceptional(?: (?:item|charge|cost|expense|gain|loss))?s?"
 ONE_OFF = (
     r"(?:non ?recurring|one offs?|one time)(?: (?:item|charge|cost|expense|gain|loss))?s?"
 )
+ONE_OFF_WORDS = re.compile(rf"\b{ONE_OFF}\b")
 KNOWN = re.compile(
     rf"\b(?:{LEAVE_OUT}|before) (?:the |any |all |its )?(?:({EXCEPTIONAL})|({ONE_OFF}))\b"
 )

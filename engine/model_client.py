@@ -245,7 +245,8 @@ class BackupClient:
         self.rest_until: float | None = None
 
     def complete(self, system: str, prompt: str) -> ModelReply:
-        if self.rest_until is None or self.clock() >= self.rest_until:
+        rested = self.rest_until is None or self.clock() >= self.rest_until
+        if rested or self.backup is None:
             try:
                 reply = self.main.complete(system, prompt)
             except ModelServiceError as error:

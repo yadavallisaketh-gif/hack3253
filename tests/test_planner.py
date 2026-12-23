@@ -352,11 +352,11 @@ def test_no_switch_without_the_key_of_the_second_service(service, monkeypatch) -
     monkeypatch.delenv("GROQ_API_KEY")
     service.reply = http_error(503)
     client = default_client()
-    for _ in range(2):  # the second time, the first service is still being left alone
+    for _ in range(2):  # with no second service, the first one is always asked again
         with pytest.raises(ModelServiceError, match="error 503") as caught:
             client.complete("rules", "question")
         assert "Groq" not in str(caught.value)
-    assert len(service.sent) == 1
+    assert len(service.sent) == 2
 
 
 def test_when_both_services_fail_there_is_no_answer(filing) -> None:
