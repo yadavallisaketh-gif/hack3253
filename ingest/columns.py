@@ -76,7 +76,7 @@ def _over(a: BBox, b: BBox) -> bool:
 
 def _spread(
     line: dict[int, str],
-    centres: dict[str, float],
+    boxes: dict[str, BBox],
     extents: dict[int, BBox],
     spans: list[ParsedCell],
 ) -> None:
@@ -91,12 +91,21 @@ def _spread(
         blocks = [cols[i : i + size] for i in range(0, len(cols), size)]
         names = [{line[c] for c in block if c in line} for block in blocks]
 
-        def centred(block: list[int], name: str) -> bool:
-            box = union([extents[c] for c in block])
-            return 0.15 <= (centres[name] - box.x0) / (box.x1 - box.x0) <= 0.85
+        def reaches(block: list[int], name: str) -> bool:
+            """True when the heading sticks out towards the unnamed columns of its block."""
+            own = [c for c in block if line.get(c) == name]
+            named = union([extents[c] for c in own])
+            left, right = named.x0 - boxes[name].x0, boxes[name].x1 - named.x1
+            before, after = block[0] < own[0], block[-1] > own[-1]
+            if before and after:
+                return min(left, right) > 0.005
+            if before or after:
+                towards, away = (left, right) if before else (right, left)
+                return towards > max(0.005, away)
+            return True
 
         if all(len(n) == 1 for n in names) and all(
-            centred(b, next(iter(n))) for b, n in zip(blocks, names, strict=True)
+            reaches(b, next(iter(n))) for b, n in zip(blocks, names, strict=True)
         ):
             line.update(
                 {
@@ -155,9 +164,9 @@ def column_paths(
             nearest = min(gaps, key=gaps.__getitem__, default=None)
             if nearest is not None and gaps[nearest] <= NEAR:
                 found[nearest] = text
-        centres = {text: (box.x0 + box.x1) / 2 for text, box in line}
-        if set(found.values()) <= set(centres):
-            _spread(found, centres, wide, spans)
+        boxes = {text: box for text, box in line}
+        if set(found.values()) <= set(boxes):
+            _spread(found, boxes, wide, spans)
         for c, text in found.items():
             if not paths[c] or paths[c][-1] != text:
                 paths[c].append(text)
