@@ -44,7 +44,8 @@ def parse_number(text: str) -> Decimal | None:
     if body[:1] and body[0] in _MINUS:
         if negative:
             return None
-        negative, body = True, body[1:].strip().removeprefix("\u20b9").strip()
+        # "- 199" is not a negative number: it is a dash beside a number, from two cells.
+        negative, body = True, body[1:].removeprefix("\u20b9")
     body = body.removesuffix("%").rstrip()
     if not _NUMBER.fullmatch(body):
         return None

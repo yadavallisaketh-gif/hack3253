@@ -1,18 +1,28 @@
 """A small made-up statement, printed as a PDF, so tests need neither a filing nor Docling."""
 
 from dataclasses import dataclass
+from importlib.util import find_spec
 from pathlib import Path
+from typing import Any
 
 import pytest
 
-from ingest.parse import (
-    ParsedCell,
-    ParsedPage,
-    ParsedTable,
-    Word,
-    read_words,
-    to_fractions,
+# The website's own tests must still run where only requirements.txt is installed.
+HAS_INGEST_TOOLS = all(
+    find_spec(name) for name in ("pdfplumber", "pypdfium2", "reportlab")
 )
+collect_ignore = (
+    []
+    if HAS_INGEST_TOOLS
+    else ["test_geometry.py", "test_second_read.py", "test_store.py"]
+)
+
+
+def pytest_report_header() -> str | None:
+    if HAS_INGEST_TOOLS:
+        return None
+    return "Ingest tests are left out: install requirements-ingest.txt to run them."
+
 
 WIDTH, HEIGHT = 595, 842
 LABEL_X, NOTE_X, NOW_RIGHT, BEFORE_RIGHT = 60, 300, 440, 540
@@ -35,14 +45,23 @@ WRAPPED_ROW, WRAPPED_TEXT = 6, "two printed lines"
 @dataclass
 class SmallPdf:
     path: Path
-    words: list[Word]
-    page: ParsedPage
+    words: list[Any]
+    page: Any
 
 
 @pytest.fixture(scope="session")
 def small_pdf(tmp_path_factory: pytest.TempPathFactory) -> SmallPdf:
-    pdfplumber = pytest.importorskip("pdfplumber")
-    canvas = pytest.importorskip("reportlab.pdfgen.canvas")
+    import pdfplumber
+    from reportlab.pdfgen import canvas
+
+    from ingest.parse import (
+        ParsedCell,
+        ParsedPage,
+        ParsedTable,
+        read_words,
+        to_fractions,
+    )
+
     path = tmp_path_factory.mktemp("pdf") / "small.pdf"
     draw = canvas.Canvas(str(path), pagesize=(WIDTH, HEIGHT))
     cells: list[ParsedCell] = []

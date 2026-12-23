@@ -48,7 +48,7 @@ def test_numbers_are_read_exactly(text: str, expected: str) -> None:
     "text",
     [
         "\u2014", "-", "\u2013", "", "   ", "*", "2.20.1", "2.2, 2.4.2 and 2.21", "March 31, 2026",
-        "Total income", "(1,246", "1,246)", "1,2,3", "12,34", "-(5)", "060408", "1 2", "()", "N/A",
+        "Total income", "(1,246", "1,246)", "1,2,3", "12,34", "-(5)", "060408", "1 2", "()", "N/A", "- 199", "5.7 years",
     ],
 )  # fmt: skip
 def test_anything_else_is_none(text: str) -> None:
