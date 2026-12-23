@@ -102,6 +102,15 @@ def test_an_item_in_the_earlier_year_warns_too() -> None:
     assert "Factory fire" in checked.warnings[0]
 
 
+def test_profit_from_the_cash_flow_page_warns_too(filing) -> None:
+    program = (
+        'answer = growth_pct(current=cell("infy26c:p6:t1:r3:c3"), '
+        'previous=cell("infy26c:p6:t1:r3:c4"))'
+    )
+    checked = check("How much did net profit grow in FY2026?", filing, program)
+    assert "Impact of Labour Codes" in checked.warnings[0]
+
+
 def with_marker(filing, *notes):
     return filing.model_copy(update={
         "markers": {f"{REVENUE}:c1": {"*"}}, "notes": [*filing.notes, *notes],

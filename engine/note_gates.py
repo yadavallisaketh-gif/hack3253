@@ -175,12 +175,13 @@ def _two_values(cell: Cell, filing: Filing, found: Findings) -> None:
 # Exceptional items ---------------------------------------------------------------------------
 
 
-def items_of(amount: Amount, filing: Filing) -> list[Cell]:
-    """Return the exceptional items of the amount's own statement and year.
+def items_of(amount: Amount, filing: Filing, statement: str = "") -> list[Cell]:
+    """Return the exceptional items of the amount's own table and year, and of `statement`.
 
     A figure that cannot be read is included, so it can never be overlooked.
     """
     tables = {cell.table_id for cell in amount.cells}
+    tables |= {t.id for t in filing.tables.values() if t.statement == statement}
     return [
         c for c in filing.cells
         if c.metric == EXCEPTIONAL and c.period == amount.period
@@ -206,7 +207,8 @@ def _adjustments(intent: Intent, step: Step, filing: Filing, found: Findings) ->
     if intent.adjustment == "none":
         reported = [p for p in profits_in(step) if p.metric in ("profit_before_tax", "profit_for_year")]
         for profit in reported if step.function in COMPARES else ():
-            if items := items_of(profit, filing):
+            # The cash flow statement prints the same profit but not the items inside it.
+            if items := items_of(profit, filing, "profit_and_loss"):
                 found.warn(
                     f"This is the reported figure. {profit.period} includes the exceptional "
                     f"item {_named(items)}."
