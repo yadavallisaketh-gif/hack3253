@@ -20,6 +20,9 @@ from tests.invented import edited, three_items
 from tests.saved_client import D1, D2, D3, D4, SAVED, SavedClient
 
 GROWTH = "By how much did profit before tax grow in FY2026"
+D3_HEADLINE = (
+    "Gratuity past service cost was 75.8% of the rise in the Gratuity benefit obligation in FY2026."
+)
 NON_RECURRING = "is an event of non-recurring nature"
 
 
@@ -76,8 +79,7 @@ def test_the_real_mistake_is_mended_by_the_one_retry(filing) -> None:
     ("question", "reply", "headline"),
     [
         (D2, "free_cash_flow_share", "Free cash flow was 17.5% of revenue in FY2026."),
-        (D3, "gratuity_rise", "Gratuity past service cost was 75.8% of the rise in the Gratuity "
-         "benefit obligation in FY2026."),
+        (D3, "gratuity_rise", D3_HEADLINE),
         ("What was revenue in FY2026?", "revenue", "Revenue was \u20b91,78,650 crore in FY2026."),
     ],
 )  # fmt: skip

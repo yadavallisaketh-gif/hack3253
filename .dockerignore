@@ -1,11 +1,14 @@
-.git
-.env
-.venv
+# Leave everything out, then let in only what the hosted app needs.
+*
+!requirements.txt
+!core
+!engine
+!api
+!data
+data/*
+!data/registry.json
+!data/cellproof.db
+!data/saved_answers.json
+!data/pages
 **/__pycache__
-.pytest_cache
-.ruff_cache
-**/node_modules
-data/raw
-tests
-scripts
-*.md
+**/*.pyc

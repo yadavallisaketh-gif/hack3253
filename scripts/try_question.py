@@ -66,7 +66,9 @@ def main() -> int:
         print("\nResults (not rounded)")
         for result in outcome.calculation.results:
             print(f"  {result.name} = {result.value} {result.unit}, {result.period}")
-        print("Gates: " + ", ".join(f"{g.gate} {g.state}" for g in outcome.calculation.gates))
+        print("Gates: " + ", ".join(f"{g.gate} {g.state}" for g in outcome.attempts[-1].gates))
+        for warning in outcome.review.warnings:
+            print(f"Warning: {warning}")
     if outcome.refusal:
         print(f"\n{outcome.refusal.reason} {outcome.refusal.suggestion}")
     for choice in outcome.intent.choices:
