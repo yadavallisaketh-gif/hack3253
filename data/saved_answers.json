@@ -369,5 +369,219 @@
    "saved_at": null,
    "latency_ms": 1758
   }
+ },
+ {
+  "doc_id": "infy26c",
+  "question": "How much of the rise in Infosys's gratuity obligation in FY2026 came from the Labour Codes change?",
+  "saved_at": "2026-12-23T18:02:07+00:00",
+  "answer": {
+   "run_id": "4d61c875cbbb4ecd89f63ee3a78830ee",
+   "status": "verified",
+   "headline": "Gratuity past service cost was 75.8% of the rise in the Gratuity benefit obligation in FY2026.",
+   "results": [
+    {
+     "name": "answer",
+     "label": "Gratuity past service cost as a share of the rise in the Gratuity benefit obligation",
+     "value": "75.75187969924812030075187970",
+     "display": "75.8%",
+     "unit": "percent",
+     "period": "FY2026",
+     "metric": "gratuity_past_service",
+     "cell_ids": [
+      "infy26c:p45:t1:r10:c2",
+      "infy26c:p45:t1:r14:c2",
+      "infy26c:p45:t1:r5:c2"
+     ]
+    },
+    {
+     "name": "mov",
+     "label": "Movement in the benefit obligation",
+     "value": "1596",
+     "display": "₹1,596 crore",
+     "unit": "INR crore",
+     "period": "FY2026",
+     "metric": "movement",
+     "cell_ids": [
+      "infy26c:p45:t1:r14:c2",
+      "infy26c:p45:t1:r5:c2"
+     ]
+    }
+   ],
+   "program": "mov = movement(closing=cell(\"infy26c:p45:t1:r14:c2\"), opening=cell(\"infy26c:p45:t1:r5:c2\"))\npast_service = value(of=cell(\"infy26c:p45:t1:r10:c2\"))\nanswer = share_pct(part=past_service, whole=mov)",
+   "operands": [
+    {
+     "cell_id": "infy26c:p45:t1:r10:c2",
+     "label": "Past service cost - plan amendments (Gratuity)",
+     "raw_text": "1,209",
+     "unit": "INR crore",
+     "period": "FY2026",
+     "pdf_page": 45,
+     "printed_page": 44,
+     "bbox": {
+      "x0": 0.536576,
+      "y0": 0.23816,
+      "x1": 0.562974,
+      "y1": 0.246428
+     },
+     "manual_fix": false
+    },
+    {
+     "cell_id": "infy26c:p45:t1:r14:c2",
+     "label": "Benefit obligations at the end (Gratuity)",
+     "raw_text": "4,107",
+     "unit": "INR crore",
+     "period": "FY2026",
+     "pdf_page": 45,
+     "printed_page": 44,
+     "bbox": {
+      "x0": 0.536576,
+      "y0": 0.296464,
+      "x1": 0.562974,
+      "y1": 0.304732
+     },
+     "manual_fix": false
+    },
+    {
+     "cell_id": "infy26c:p45:t1:r5:c2",
+     "label": "Benefit obligations at the beginning (Gratuity)",
+     "raw_text": "2,511",
+     "unit": "INR crore",
+     "period": "FY2026",
+     "pdf_page": 45,
+     "printed_page": 44,
+     "bbox": {
+      "x0": 0.536576,
+      "y0": 0.170591,
+      "x1": 0.562974,
+      "y1": 0.178859
+     },
+     "manual_fix": false
+    }
+   ],
+   "notes": [],
+   "reconciles_with": null,
+   "gates": [
+    {
+     "gate": "G1",
+     "state": "pass",
+     "detail": "The program contains no typed numbers and no operators."
+    },
+    {
+     "gate": "G2",
+     "state": "pass",
+     "detail": "Every cell exists, has a value and was found for this question."
+    },
+    {
+     "gate": "G3",
+     "state": "pass",
+     "detail": "The program uses only the allowed functions, names and sizes."
+    },
+    {
+     "gate": "G4",
+     "state": "pass",
+     "detail": "Every unit is known, and amounts used together share it."
+    },
+    {
+     "gate": "G5",
+     "state": "pass",
+     "detail": "Every period is known and fits the calculation."
+    },
+    {
+     "gate": "G6",
+     "state": "pass",
+     "detail": "Nothing in the notes changes these figures."
+    },
+    {
+     "gate": "G7",
+     "state": "pass",
+     "detail": "Every value, row label and column heading was confirmed by a second read."
+    },
+    {
+     "gate": "G8",
+     "state": "pass",
+     "detail": "The program answers every part of the question with the right measure."
+    }
+   ],
+   "warnings": [],
+   "choices": [],
+   "refusal": null,
+   "model": "gemma-4-31b-it",
+   "prompt_version": "m3-2",
+   "year_note": null,
+   "saved_answer": false,
+   "saved_at": null,
+   "latency_ms": 20818
+  }
+ },
+ {
+  "doc_id": "infy26c",
+  "question": "What was Infosys's standalone revenue in FY2026?",
+  "saved_at": "2026-12-23T18:02:07+00:00",
+  "answer": {
+   "run_id": "2a3f6556294045a083bd9831b50cdb90",
+   "status": "refused",
+   "headline": "CellProof cannot answer this.",
+   "results": [],
+   "program": null,
+   "operands": [],
+   "notes": [],
+   "reconciles_with": null,
+   "gates": [
+    {
+     "gate": "G1",
+     "state": "not_run",
+     "detail": "The run stopped before this check."
+    },
+    {
+     "gate": "G2",
+     "state": "not_run",
+     "detail": "The run stopped before this check."
+    },
+    {
+     "gate": "G3",
+     "state": "not_run",
+     "detail": "The run stopped before this check."
+    },
+    {
+     "gate": "G4",
+     "state": "not_run",
+     "detail": "The run stopped before this check."
+    },
+    {
+     "gate": "G5",
+     "state": "not_run",
+     "detail": "The run stopped before this check."
+    },
+    {
+     "gate": "G6",
+     "state": "not_run",
+     "detail": "The run stopped before this check."
+    },
+    {
+     "gate": "G7",
+     "state": "not_run",
+     "detail": "The run stopped before this check."
+    },
+    {
+     "gate": "G8",
+     "state": "fail",
+     "detail": "The question asks for standalone figures, but this filing has only consolidated figures."
+    }
+   ],
+   "warnings": [],
+   "choices": [],
+   "refusal": {
+    "asked": "What was Infosys's standalone revenue in FY2026?",
+    "gate": "G8",
+    "reason": "The question asks for standalone figures, but this filing has only consolidated figures.",
+    "suggestion": "Ask for the consolidated figure, or choose another filing."
+   },
+   "model": null,
+   "prompt_version": "m3-2",
+   "year_note": null,
+   "saved_answer": false,
+   "saved_at": null,
+   "latency_ms": 0
+  }
  }
 ]

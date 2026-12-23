@@ -14,7 +14,7 @@ from engine.intent import read_intent
 from engine.model_client import BackupClient, ModelServiceError
 from engine.rule_program import write_program
 from engine.runs import RunStore
-from engine.saved_answers import SavedAnswer, load_saved
+from engine.saved_answers import SavedAnswer, find_saved, load_saved
 from engine.wording import display, grouped, rounded
 from tests.invented import edited, three_items
 from tests.saved_client import D1, D2, D3, D4, SAVED, SavedClient
@@ -273,3 +273,15 @@ def test_grouping_and_units() -> None:
     assert display(amount) == "-$1,234 million"
     per_share = amount.model_copy(update={"unit": "INR per share", "value": Decimal("71.58")})
     assert display(per_share) == "\u20b971.58 per share"
+
+
+def test_the_real_stored_answers_still_fit_the_filing(filing) -> None:
+    saved = load_saved()
+    assert [entry.question for entry in saved] == [D1, D2, D3, D4]
+    for entry in saved[:3]:
+        assert entry.answer.status == "verified"
+        assert {gate.state for gate in entry.answer.gates} == {"pass"}
+        assert entry.answer.model
+        found = find_saved(entry.question, filing, saved)
+        assert (found.saved_answer, found.saved_at) == (True, entry.saved_at)
+    assert saved[3].answer.refusal.gate == "G8"
