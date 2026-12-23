@@ -21,3 +21,12 @@ debug_*.png
 *_debug.png
 
 # Do NOT ignore data/cellproof.db or data/pages/: the hosted app needs them.
+
+# Downloaded AI model files
+models/
+*.safetensors
+*.onnx
+*.pt
+
+# SQLite working files
+*.db-journal
