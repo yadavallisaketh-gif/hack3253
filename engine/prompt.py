@@ -8,7 +8,7 @@ from engine.matching import plain_label
 from engine.model_client import estimate_tokens
 from engine.retrieve import CandidateRow, Retrieved
 
-PROMPT_VERSION = "m4-1"
+PROMPT_VERSION = "m4-2"
 TOKEN_BUDGET = 3800
 NOTE_CHARACTERS = 2400
 
@@ -22,8 +22,9 @@ Reply with the program only: no explanation, no comments, no code fences.
 - Never write name = cell("id"). Put the cell inside a function, or use value(of=cell("id")).
 - Never write a number, an operator such as + or /, or an id that is not in CELLS.
 - Use only cells with has_value yes.
+- Never use the name of a function as the name of a line.
 - One line must be named answer: the main result of the question. At most three other lines.
-- Never copy a line, as in answer = value(of=adjusted). Name that first line answer instead.
+- If an adjusted profit is itself the main result, write answer = add_back(...) directly.
 
 FUNCTIONS
 growth_pct(current=, previous=)  percent growth; same metric, one year apart, later year first
@@ -34,7 +35,7 @@ add_back(base=, items=[...])  profit_before_tax with exceptional_item cells of t
 free_cash_flow(operating_cash=, capex=)  operating cash less capital expenditure, same period
 movement(closing=, opening=)  obligation_closing less obligation_opening, same column
 total(items=[...])  the sum of cells with one metric and period
-value(of=)  one cell as printed
+value(of=)  one cell("id") as printed, never the name of a line
 
 RULES
 - "Excluding" an exceptional or non-recurring item: use add_back on profit_before_tax for each year \
@@ -127,7 +128,10 @@ def _notes_block(notes: list[Note], cell_labels: str) -> str:
 
 def _asked(part: Part) -> str:
     what = part.metric + (f" of {part.whole}" if part.whole else "")
-    return f"- {part.operation}: {what}" + (f" ({_label(part.column)} column)" if part.column else "")
+    column = f" ({_label(part.column)} column)" if part.column else ""
+    # The rules found this cell through the note link. It comes first in `cell_ids`.
+    found = part.operation == "share" and part.cell_ids
+    return f"- {part.operation}: {what}{column}" + (f"; part is {part.cell_ids[0]}" if found else "")
 
 
 def write_prompt(intent: Intent, found: Retrieved) -> tuple[str, Retrieved]:
@@ -153,9 +157,16 @@ def write_prompt(intent: Intent, found: Retrieved) -> tuple[str, Retrieved]:
         rows.pop()  # the least useful row is last
 
 
-def write_retry(prompt: str, gate: str, reason: str, ids: set[str]) -> str:
+def needed_lines(intent: Intent) -> str:
+    """Say again which measure each part needs, for a program that used another one."""
+    parts = [_asked(part) for part in intent.parts if part.operation != "explain"]
+    return "The program must give, using cells with exactly these metrics:\n" + "\n".join(parts)
+
+
+def write_retry(prompt: str, gate: str, reason: str, ids: set[str], hint: str = "") -> str:
     """Repeat the prompt with the failed gate and its reason. It never holds a value."""
+    hint = f"{hint}\n" if hint else ""
     return (
-        f"{prompt}\n\nYour last program was refused by check {gate}: {scrub(reason, ids)}\n"
+        f"{prompt}\n\nYour last program was refused by check {gate}: {scrub(reason, ids)}\n{hint}"
         "Write the whole program again and correct this."
     )

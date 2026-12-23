@@ -344,6 +344,7 @@ def test_the_whole_charge_as_a_share_of_the_gratuity_rise(filing) -> None:
     outcome = plan(D3, filing, client, runs_folder=None)
     assert (outcome.status, outcome.refusal.gate) == ("refused", "G8")
     assert outcome.first.failed_gate == "G8"
+    assert "share: gratuity_past_service of movement" in client.prompts[1].split("refused by")[1]
 
 
 @pytest.mark.parametrize(

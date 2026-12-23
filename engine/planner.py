@@ -18,7 +18,13 @@ from engine.intent import read_intent
 from engine.intent_models import Intent, Refusal
 from engine.meaning_gates import Review, preflight, review
 from engine.model_client import ModelClient, ModelServiceError
-from engine.prompt import PROMPT_VERSION, SYSTEM, write_prompt, write_retry
+from engine.prompt import (
+    PROMPT_VERSION,
+    SYSTEM,
+    needed_lines,
+    write_prompt,
+    write_retry,
+)
 from engine.retrieve import Retrieved, retrieve
 
 log = logging.getLogger(__name__)
@@ -126,7 +132,8 @@ def _try_twice(
             return
         if attempt.failed_gate not in RETRIED or (checked and checked.final):
             break
-        message = write_retry(prompt, attempt.failed_gate, attempt.reason or "", ids)
+        hint = needed_lines(outcome.intent) if attempt.failed_gate == "G8" else ""
+        message = write_retry(prompt, attempt.failed_gate, attempt.reason or "", ids, hint)
     gate = attempt.failed_gate
     outcome.refusal = Refusal(
         asked=outcome.intent.question,
