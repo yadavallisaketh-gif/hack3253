@@ -36,7 +36,8 @@ class Attempt(BaseModel):
     prompt: str
     reply: str | None = None
     program: str | None = None
-    model: str
+    model: str  # the model that wrote the reply
+    switched_because: str | None = None
     prompt_version: str = PROMPT_VERSION
     failed_gate: str | None = None
     reason: str | None = None
@@ -138,6 +139,7 @@ def _attempt(
     finally:
         attempt.latency_ms = round((time.perf_counter() - clock) * 1000)
     attempt.reply, attempt.input_tokens = reply.text, reply.input_tokens
+    attempt.model, attempt.switched_because = reply.model, reply.switched_because
     attempt.program, other_text = program_in(reply.text)
     if other_text:
         attempt.failed_gate, attempt.reason = "G3", other_text

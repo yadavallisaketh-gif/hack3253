@@ -11,6 +11,7 @@ import pytest
 from core.models import BBox, Note
 from engine import model_client
 from engine.model_client import (
+    BackupClient,
     GeminiClient,
     GroqClient,
     ModelServiceError,
@@ -270,6 +271,48 @@ def test_a_missing_key_is_explained(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     with pytest.raises(ModelServiceError, match="GEMINI_API_KEY is not set"):
         GeminiClient().complete("rules", "question")
+
+
+def with_backup(main: list, backup: list):
+    clients = SavedClient(*main), SavedClient(*backup)
+    clients[1].model = "saved-backup"
+    now = [0.0]
+    return BackupClient(*clients, clock=lambda: now[0]), *clients, now
+
+
+def test_the_backup_answers_when_the_main_service_fails(filing) -> None:
+    both, main, backup, _ = with_backup([ModelServiceError("Busy.")], [SAVED["revenue"]])
+    outcome = plan(REVENUE, filing, both, runs_folder=None)
+    assert outcome.status == "calculated"
+    assert (outcome.first.model, outcome.first.switched_because) == ("saved-backup", "Busy.")
+    assert main.prompts == backup.prompts
+
+
+def test_a_wrong_program_never_causes_a_switch(filing) -> None:
+    both, main, backup, _ = with_backup([SAVED["invalid_id"]] * 2, [SAVED["revenue"]])
+    outcome = plan(REVENUE, filing, both, runs_folder=None)
+    assert (outcome.status, outcome.retry.model) == ("refused", "saved-replies")
+    assert (len(main.prompts), backup.prompts) == (2, [])
+
+
+def test_the_retry_stays_with_the_backup_and_the_main_model_comes_back(filing) -> None:
+    both, main, backup, now = with_backup(
+        [ModelServiceError("Busy."), SAVED["revenue"]], [SAVED["invalid_id"], SAVED["revenue"]]
+    )
+    outcome = plan(REVENUE, filing, both, runs_folder=None)
+    assert (outcome.first.model, outcome.retry.model) == ("saved-backup", "saved-backup")
+    assert (len(main.prompts), len(backup.prompts)) == (1, 2)
+    now[0] = 60.0
+    later = plan(REVENUE, filing, both, runs_folder=None)
+    assert (later.first.model, later.first.switched_because) == ("saved-replies", None)
+
+
+def test_when_both_services_fail_there_is_no_answer(filing) -> None:
+    both, *_ = with_backup([ModelServiceError("Busy.")], [ModelServiceError("No key.")])
+    outcome = plan(REVENUE, filing, both, runs_folder=None)
+    assert (outcome.status, outcome.calculation) == ("model_service_error", None)
+    assert "Busy." in outcome.error
+    assert "No key." in outcome.error
 
 
 def test_pace_waits_instead_of_going_over_the_limit() -> None:

@@ -155,7 +155,7 @@ Ask for real. This needs your Gemini API key, see [below](#check-your-gemini-api
 .venv\Scripts\python scripts\try_question.py "What was revenue in FY2026?"
 ```
 
-Add `--service groq` to use the backup model. It needs `GROQ_API_KEY`. Every AI attempt is also saved in the folder `runs/`, which stays on your computer.
+Gemma is asked first. If its service fails, for example because it is overloaded, the backup model on Groq answers instead, and the output says so. The backup needs `GROQ_API_KEY`. A wrong program never causes a switch. To use one service only, add `--service gemini` or `--service groq`. Every AI attempt is also saved in the folder `runs/`, which stays on your computer.
 
 Checks G6 to G8 come in Milestone 4. Until then a program can pass even if it forgets to leave out an exceptional item.
 

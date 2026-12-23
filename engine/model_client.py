@@ -19,6 +19,7 @@ from typing import Any, Literal, Protocol
 from pydantic import BaseModel
 
 TIMEOUT_SECONDS = 90
+REST_SECONDS = 60  # how long the main model is left alone after its service failed
 MAX_OUTPUT_TOKENS = 8192  # includes the model's own thinking
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
@@ -29,6 +30,7 @@ class ModelReply(BaseModel):
     model: str
     input_tokens: int | None = None
     output_tokens: int | None = None
+    switched_because: str | None = None  # why the backup answered instead of the main model
 
 
 class ModelServiceError(Exception):
@@ -218,3 +220,44 @@ class GroqClient:
             )
         except (AttributeError, IndexError, TypeError, ValueError):
             raise ModelServiceError("Groq sent a reply of an unknown shape.") from None
+
+
+class BackupClient:
+    """Asks the main model first, and the backup only when the main service fails.
+
+    A wrong program is not a service failure, so it never causes a switch. After a failure
+    the main model is left alone for a minute, so a retry does not wait for it again.
+    """
+
+    def __init__(
+        self,
+        main: ModelClient,
+        backup: ModelClient,
+        clock: Callable[[], float] = time.monotonic,
+    ) -> None:
+        self.main, self.backup, self.clock = main, backup, clock
+        self.model = main.model
+        self.failure = ""
+        self.rest_until: float | None = None
+
+    def complete(self, system: str, prompt: str) -> ModelReply:
+        if self.rest_until is None or self.clock() >= self.rest_until:
+            try:
+                reply = self.main.complete(system, prompt)
+            except ModelServiceError as error:
+                self.failure = str(error)
+                self.rest_until = self.clock() + REST_SECONDS
+            else:
+                self.rest_until = None
+                return reply
+        because = self.failure
+        try:
+            reply = self.backup.complete(system, prompt)
+        except ModelServiceError as error:
+            raise ModelServiceError(f"{because} The backup failed too: {error}") from None
+        return reply.model_copy(update={"switched_because": because})
+
+
+def default_client() -> BackupClient:
+    """Gemma, with the Groq model as its backup."""
+    return BackupClient(GeminiClient(), GroqClient())
