@@ -1,0 +1,61 @@
+"""The word patterns that the question rules look for. Most run on `normalise`d text."""
+
+import re
+
+CLAUSES = re.compile(
+    r"[?;]|\.\s|,?\s+(?:and|but)\s+(?=(?:by\s+)?(?:what|why|how|which|explain)\b)"
+    r"|,\s*(?=(?:by\s+)?(?:what|why|how|which|explain)\b)",
+    re.IGNORECASE,
+)
+YEAR = re.compile(
+    r"(?<!\d)(?:fy\s?)?((?:19|20)\d{2})(?:\s?[-\u2013/]\s?((?:20)?\d{2})(?!\d))?(?!\d)|\bfy\s?(\d{2})(?!\d)",
+    re.IGNORECASE,
+)
+LEAVE_OUT = (
+    r"(?:excluding|excludes?|exclusive of|without|leaving out|ignoring|removing|stripping out"
+    r"|not counting|other than|except for|adjusted for|adjusting for|before the effect of|ex)"
+)
+EXCEPTIONAL = r"exceptional(?: (?:item|charge|cost|expense|gain|loss))?s?"
+ONE_OFF = (
+    r"(?:non ?recurring|one offs?|one time)(?: (?:item|charge|cost|expense|gain|loss))?s?"
+)
+KNOWN = re.compile(
+    rf"\b(?:{LEAVE_OUT}|before) (?:the |any |all |its )?(?:({EXCEPTIONAL})|({ONE_OFF}))\b"
+)
+ANY_LEFT_OUT = re.compile(rf"\b{LEAVE_OUT} (.+)$|\b(adjusted|underlying|normali[sz]ed)\b")
+THE_CHARGE = re.compile(
+    rf"\b(?:the|this|that) (?:charge|item)\b|\b{EXCEPTIONAL}\b|\b{ONE_OFF}\b"
+)
+PRONOUN = re.compile(r"\b(?:it|its|this|that|them)\b")
+EXPLAIN = re.compile(r"\b(?:why|explain|reason)\b")
+GROWTH = re.compile(
+    r"\b(?:grow|grew|grown|growth|growing|yoy|year on year)\b"
+    r"|\bpercent(?:age)? (?:rise|increase|change|fall|decrease|decline)\b"
+    r"|\b(?:what|which) percent(?:age)?\b.*\b(?:rise|rose|increase|change|fall|fell|decrease|decline)d?\b"
+)
+MOVED = re.compile(
+    r"\b(?:rise|rose|risen|increase|increased|change|changed|movement|move|moved|fall|fell"
+    r"|decrease|decreased|decline|declined|growth|grow|grew|difference)\b"
+)
+IN_MONEY = re.compile(r"\bin (?:crores?|rupees|inr|absolute terms)\b")
+SHARE = re.compile(
+    r"\b(?:share|percent|percentage|proportion|fraction|portion|part)\b.*?\bof\b|\bhow much of\b"
+)
+TOTAL = re.compile(r"\b(?:sum of|total of|combined|altogether|total exceptional)\b")
+LESS = re.compile(r"\b(?:less|minus|after)\b")
+MEANING = re.compile(r"\b(?:meaning|that is|defined as|i e)\b.*$")
+
+
+def year_before(year: str) -> str:
+    """`FY2026` gives `FY2025`."""
+    return f"FY{int(year[2:]) - 1}"
+
+
+def year_of(match: re.Match[str]) -> str:
+    """Read 2026, FY26 or 2025-26. A range such as 2025-26 is the year that ends in 2026."""
+    full, second, short = match.groups()
+    if short:
+        return f"FY20{short}"
+    if second and int(second[-2:]) == (int(full) + 1) % 100:
+        return f"FY{int(full) + 1}"
+    return f"FY{full}"

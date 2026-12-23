@@ -30,3 +30,6 @@ models/
 
 # SQLite working files
 *.db-journal
+
+# Saved model attempts, for checking by eye
+runs/
