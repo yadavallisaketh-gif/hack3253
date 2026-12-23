@@ -2,9 +2,9 @@
  {
   "doc_id": "infy26c",
   "question": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
-  "saved_at": "2026-12-23T17:59:44+00:00",
+  "saved_at": "2026-12-23T18:12:03+00:00",
   "answer": {
-   "run_id": "0c141638d9cf448bb5a988cd6a27b200",
+   "run_id": "97c29096f65c4a038663fa4589f3987b",
    "status": "verified",
    "headline": "Profit before tax grew 9.77%, excluding exceptional items.",
    "results": [
@@ -35,7 +35,7 @@
      ]
     },
     {
-     "name": "gratuity_share",
+     "name": "gratuity",
      "label": "Gratuity past service cost as a share of \"Impact of Labour Codes\"",
      "value": "93.79363847944142746314972847",
      "display": "93.8%",
@@ -74,7 +74,7 @@
      ]
     }
    ],
-   "program": "adjusted = add_back(base=cell(\"infy26c:p3:t1:r20:c3\"), items=[cell(\"infy26c:p3:t1:r19:c3\")])\ncharge = value(of=cell(\"infy26c:p3:t1:r19:c3\"))\ngratuity_share = share_pct(part=cell(\"infy26c:p45:t1:r10:c2\"), whole=cell(\"infy26c:p3:t1:r19:c3\"))\nanswer = growth_pct(current=adjusted, previous=cell(\"infy26c:p3:t1:r20:c4\"))",
+   "program": "adjusted = add_back(base=cell(\"infy26c:p3:t1:r20:c3\"), items=[cell(\"infy26c:p3:t1:r19:c3\")])\ncharge = value(of=cell(\"infy26c:p3:t1:r19:c3\"))\ngratuity = share_pct(part=cell(\"infy26c:p45:t1:r10:c2\"), whole=cell(\"infy26c:p3:t1:r19:c3\"))\nanswer = growth_pct(current=adjusted, previous=cell(\"infy26c:p3:t1:r20:c4\"))",
    "operands": [
     {
      "cell_id": "infy26c:p3:t1:r20:c3",
@@ -220,19 +220,19 @@
    "choices": [],
    "refusal": null,
    "model": "openai/gpt-oss-120b",
-   "prompt_version": "m3-2",
+   "prompt_version": "m4-1",
    "year_note": null,
    "saved_answer": false,
    "saved_at": null,
-   "latency_ms": 32260
+   "latency_ms": 2622
   }
  },
  {
   "doc_id": "infy26c",
   "question": "What share of FY2026 revenue did Infosys keep as free cash flow, meaning operating cash flow less capital expenditure?",
-  "saved_at": "2026-12-23T18:00:46+00:00",
+  "saved_at": "2026-12-23T18:13:34+00:00",
   "answer": {
-   "run_id": "ec983296d0d24e55aff5eff156f06b90",
+   "run_id": "c3542b1954d04943bbbdf37cfdb604a0",
    "status": "verified",
    "headline": "Free cash flow was 17.5% of revenue in FY2026.",
    "results": [
@@ -251,7 +251,7 @@
      ]
     },
     {
-     "name": "fcf",
+     "name": "cash_left",
      "label": "Free cash flow",
      "value": "31259",
      "display": "₹31,259 crore",
@@ -264,7 +264,7 @@
      ]
     }
    ],
-   "program": "fcf = free_cash_flow(operating_cash=cell(\"infy26c:p6:t1:r22:c3\"), capex=cell(\"infy26c:p6:t1:r24:c3\"))\nanswer = share_pct(part=fcf, whole=cell(\"infy26c:p3:t1:r3:c3\"))",
+   "program": "cash_left = free_cash_flow(operating_cash=cell(\"infy26c:p6:t1:r22:c3\"), capex=cell(\"infy26c:p6:t1:r24:c3\"))\nanswer = share_pct(part=cash_left, whole=cell(\"infy26c:p3:t1:r3:c3\"))",
    "operands": [
     {
      "cell_id": "infy26c:p6:t1:r22:c3",
@@ -363,11 +363,11 @@
    "choices": [],
    "refusal": null,
    "model": "openai/gpt-oss-120b",
-   "prompt_version": "m3-2",
+   "prompt_version": "m4-1",
    "year_note": null,
    "saved_answer": false,
    "saved_at": null,
-   "latency_ms": 1758
+   "latency_ms": 31529
   }
  },
  {
@@ -516,9 +516,9 @@
  {
   "doc_id": "infy26c",
   "question": "What was Infosys's standalone revenue in FY2026?",
-  "saved_at": "2026-12-23T18:02:07+00:00",
+  "saved_at": "2026-12-23T18:15:07+00:00",
   "answer": {
-   "run_id": "2a3f6556294045a083bd9831b50cdb90",
+   "run_id": "c5bfb8c946304076a5b4c57c6501cce7",
    "status": "refused",
    "headline": "CellProof cannot answer this.",
    "results": [],
@@ -577,7 +577,7 @@
     "suggestion": "Ask for the consolidated figure, or choose another filing."
    },
    "model": null,
-   "prompt_version": "m3-2",
+   "prompt_version": "m4-1",
    "year_note": null,
    "saved_answer": false,
    "saved_at": null,
