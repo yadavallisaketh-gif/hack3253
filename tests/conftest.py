@@ -116,3 +116,11 @@ def small_pdf(tmp_path_factory: pytest.TempPathFactory) -> SmallPdf:
     return SmallPdf(
         path, words, ParsedPage(pdf_page=1, parser="test 1", tables=[table])
     )
+
+
+@pytest.fixture(scope="session")
+def filing():
+    """The real filing, from the database in this repository."""
+    from engine.filing import load_filing
+
+    return load_filing("infy26c")

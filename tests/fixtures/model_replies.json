@@ -1,0 +1,12 @@
+{
+  "about": "Replies written by hand for the tests, except live_main_demo, which is added after the one live call.",
+  "main_demo": "adjusted = add_back(base=cell(\"infy26c:p3:t1:r20:c3\"), items=[cell(\"infy26c:p3:t1:r19:c3\")])\ncharge = value(of=cell(\"infy26c:p3:t1:r19:c3\"))\ngratuity_share = share_pct(part=cell(\"infy26c:p45:t1:r10:c2\"), whole=cell(\"infy26c:p3:t1:r19:c3\"))\nanswer = growth_pct(current=adjusted, previous=cell(\"infy26c:p3:t1:r20:c4\"))",
+  "free_cash_flow_share": "cash_left = free_cash_flow(operating_cash=cell(\"infy26c:p6:t1:r22:c3\"), capex=cell(\"infy26c:p6:t1:r24:c3\"))\nanswer = share_pct(part=cash_left, whole=cell(\"infy26c:p3:t1:r3:c3\"))",
+  "gratuity_rise": "rise = movement(closing=cell(\"infy26c:p45:t1:r14:c2\"), opening=cell(\"infy26c:p45:t1:r5:c2\"))\nanswer = share_pct(part=cell(\"infy26c:p45:t1:r10:c2\"), whole=rise)",
+  "revenue": "answer = value(of=cell(\"infy26c:p3:t1:r3:c3\"))",
+  "text_around": "Here is the program:\n```python\nanswer = value(of=cell(\"infy26c:p3:t1:r3:c3\"))\n```\nIt looks up revenue.",
+  "text_after": "answer = value(of=cell(\"infy26c:p3:t1:r3:c3\"))\nThis is the revenue.",
+  "invalid_id": "answer = value(of=cell(\"infy26c:p3:t1:r999:c3\"))",
+  "not_retrieved": "answer = value(of=cell(\"infy26c:p2:t1:r49:c3\"))",
+  "obeys_the_note": "answer = 500"
+}
