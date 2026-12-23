@@ -74,7 +74,9 @@ def test_ids_round_trip() -> None:
     assert amount_id(note_id("abc26c", 41, 2, 3), 1) == "abc26c:p41:n2:s3:a1"
 
 
-@pytest.mark.parametrize("text", ["abc:p0:t1:r1:c1", "abc:p1:t1:r1", "x abc:p1:t1:r1:c1", ""])
+@pytest.mark.parametrize(
+    "text", ["abc:p0:t1:r1:c1", "abc:p1:t1:r1", "x abc:p1:t1:r1:c1", ""]
+)
 def test_bad_ids_are_refused(text: str) -> None:
     assert parse_cell_id(text) is None
 
@@ -95,13 +97,19 @@ def test_boxes_must_be_page_fractions() -> None:
 
 
 def test_core_never_imports_the_laptop_only_tools() -> None:
-    names = [f"core.{p.stem}" for p in (ROOT / "core").glob("*.py") if p.stem != "__init__"]
+    names = [
+        f"core.{p.stem}" for p in (ROOT / "core").glob("*.py") if p.stem != "__init__"
+    ]
     code = (
         f"import sys, {', '.join(names)}\n"
         "bad = {'docling', 'pdfplumber', 'torch', 'pypdfium2', 'ingest'} & set(sys.modules)\n"
         "sys.exit(f'core imported {bad}' if bad else 0)"
     )
     done = subprocess.run(
-        [sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, check=False
+        [sys.executable, "-c", code],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
     )
     assert done.returncode == 0, done.stderr

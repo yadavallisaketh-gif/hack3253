@@ -7,7 +7,9 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 UNKNOWN = "unknown"
 
-Unit = Literal["INR crore", "USD million", "INR per share", "percent", "shares", "unknown"]
+Unit = Literal[
+    "INR crore", "USD million", "INR per share", "percent", "shares", "unknown"
+]
 Basis = Literal["consolidated", "standalone"]
 LinkType = Literal["reference", "marker", "exceptional"]
 Fraction = Annotated[float, Field(ge=0, le=1)]

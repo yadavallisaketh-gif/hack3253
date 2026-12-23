@@ -1,0 +1,13 @@
+[
+  {
+    "id": "infy26c",
+    "company": "Infosys",
+    "title": "Consolidated financial statements FY2026",
+    "basis": "consolidated",
+    "currency": "INR",
+    "printed_offset": 1,
+    "demo_pages": [2, 3, 6, 41, 45],
+    "filing_defined_metrics": [{"metric": "days_sales_outstanding", "pdf_page": 26}],
+    "source_url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf"
+  }
+]
