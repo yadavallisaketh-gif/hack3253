@@ -16,7 +16,7 @@ from engine.gates import ALL_GATES, Amount, Gate, GateResult, Problem, run_check
 from engine.intent import ADJUSTABLE
 from engine.intent_models import Choice, Intent, Part, Refusal
 from engine.note_gates import Findings, check_notes, one_off_items, profits_in
-from engine.question_limits import unshown_limit, unused_item
+from engine.question_limits import unknown_sum, unshown_limit, unused_item
 
 FUNCTIONS_FOR = {
     "growth": {"growth_pct"}, "change": {"change"}, "share": {"share_pct"},
@@ -196,6 +196,8 @@ def preflight(
         try:
             if limit := unshown_limit(intent, filing):
                 reason = f'The question limits the figure to "{limit}", but no row found for it shows that.'
+            elif clause := unknown_sum(intent):
+                reason = f'CellProof has no function for the sum in "{clause}".'
             elif item := unused_item(intent):
                 reason = f'It is not clear what the question wants to know about "{item}".'
         except Exception:  # noqa: BLE001 - a check that crashes counts as failed

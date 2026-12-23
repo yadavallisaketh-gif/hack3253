@@ -360,6 +360,10 @@ def test_the_whole_charge_as_a_share_of_the_gratuity_rise(filing) -> None:
         "What was revenue guidance for FY2026?",
         "What share of revenue from Europe was free cash flow?",
         "How much did the Labour Codes affect profit before tax?",
+        "What was revenue before discounts?",
+        "What was revenue less total expenses?",
+        "How much bigger was revenue than total expenses?",
+        "How much did profit before tax grow excluding the Labour Codes and other income?",
     ],
 )
 def test_a_limit_that_no_row_shows_is_refused_without_the_model(filing, question: str) -> None:
@@ -378,6 +382,9 @@ def test_a_limit_that_no_row_shows_is_refused_without_the_model(filing, question
         "What percentage of total income came from other income?",
         "What was the pension obligation at the end of FY2026?",
         "What was the cost of the Labour Codes in FY2026?",
+        "What were revenue and total expenses in FY2026?",
+        "Excluding the Labour Codes charge, how much did profit before tax grow?",
+        "What was operating cash flow after capital expenditure?",
         "Tell me the reported profit before tax growth for FY2026.",
     ],
 )

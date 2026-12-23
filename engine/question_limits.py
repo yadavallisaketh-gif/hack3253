@@ -19,7 +19,7 @@ from engine.retrieve import metrics_needed
 _METRIC = "metricphrase"
 _LIMIT_TEXT = """
     from of in for by within across outside at on to with under via through among into
-    including excluding exclude ignoring without per
+    including excluding exclude ignoring without per before after
 """
 _LIMITS = frozenset(_LIMIT_TEXT.split())
 # These do not end a phrase: "the financial services segment".
@@ -104,6 +104,28 @@ def _unshown_in(tokens: list[str], shown: set[str]) -> list[str]:
         if token == _METRIC and (found := run(range(place - 1, -1, -1))):
             return found[::-1]
     return []
+
+
+_SUM = re.compile(
+    r"\b(?:less|minus|plus|than|times|divided|multiplied|ratio|difference between|sum of|combined)\b"
+)
+_AND_MEASURE = re.compile(rf"\b(?:and|or|plus) (?:the |its )?{_METRIC}\b")
+
+
+def unknown_sum(intent: Intent) -> str | None:
+    """Return a clause that wants two measures combined in a way no function can do.
+
+    "Revenue less total expenses" must not be answered with the two figures side by side.
+    """
+    for clause in words.clauses_of(intent.question):
+        text = mark_metrics(clause, _METRIC)
+        left_out = words.ANY_LEFT_OUT.search(text)
+        if left_out and intent.adjustment == "exclude_named" and _AND_MEASURE.search(left_out.group()):
+            return clause
+        looked_up = all(p.operation in ("lookup", "explain", "total") for p in intent.parts)
+        if looked_up and text.count(_METRIC) > 1 and _SUM.search(text):
+            return clause
+    return None
 
 
 def unused_item(intent: Intent) -> str | None:
