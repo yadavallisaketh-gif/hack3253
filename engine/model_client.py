@@ -19,6 +19,7 @@ from typing import Any, Literal, Protocol
 from pydantic import BaseModel
 
 TIMEOUT_SECONDS = 90
+SWITCH_SECONDS = 30  # how long to wait for the main model when a backup is ready
 REST_SECONDS = 60  # how long the main model is left alone after its service failed
 MAX_OUTPUT_TOKENS = 8192  # includes the model's own thinking
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -260,4 +261,4 @@ class BackupClient:
 
 def default_client() -> BackupClient:
     """Gemma, with the Groq model as its backup."""
-    return BackupClient(GeminiClient(), GroqClient())
+    return BackupClient(GeminiClient(timeout=SWITCH_SECONDS), GroqClient())

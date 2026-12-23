@@ -16,6 +16,7 @@ from engine.model_client import (
     GroqClient,
     ModelServiceError,
     Pace,
+    default_client,
     estimate_tokens,
 )
 from engine.planner import plan, program_in
@@ -305,6 +306,22 @@ def test_the_retry_stays_with_the_backup_and_the_main_model_comes_back(filing) -
     now[0] = 60.0
     later = plan(REVENUE, filing, both, runs_folder=None)
     assert (later.first.model, later.first.switched_because) == ("saved-replies", None)
+
+
+def test_gemma_gets_30_seconds_before_the_switch(service, monkeypatch) -> None:
+    waited = []
+
+    def slow_gemini(request, timeout):
+        waited.append(timeout)
+        if "googleapis" in request.full_url:
+            raise TimeoutError
+        return io.BytesIO(json.dumps(GROQ).encode())
+
+    monkeypatch.setattr(model_client.urllib.request, "urlopen", slow_gemini)
+    reply = default_client().complete("rules", "question")
+    assert (waited, reply.model) == ([30, 90], "openai/gpt-oss-120b")
+    assert reply.switched_because == "Gemini did not answer within 30 seconds."
+    assert GeminiClient().timeout == 90
 
 
 def test_when_both_services_fail_there_is_no_answer(filing) -> None:
