@@ -2,9 +2,9 @@
  {
   "doc_id": "infy26c",
   "question": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
-  "saved_at": "2026-12-23T18:12:03+00:00",
+  "saved_at": "2026-12-23T18:27:21+00:00",
   "answer": {
-   "run_id": "97c29096f65c4a038663fa4589f3987b",
+   "run_id": "f32d012a5e86464f854d2f6a677cf0f4",
    "status": "verified",
    "headline": "Profit before tax grew 9.77%, excluding exceptional items.",
    "results": [
@@ -35,7 +35,7 @@
      ]
     },
     {
-     "name": "gratuity",
+     "name": "gratuity_share",
      "label": "Gratuity past service cost as a share of \"Impact of Labour Codes\"",
      "value": "93.79363847944142746314972847",
      "display": "93.8%",
@@ -48,7 +48,7 @@
      ]
     },
     {
-     "name": "adjusted",
+     "name": "adj_profit",
      "label": "Profit before tax, excluding exceptional items",
      "value": "41284",
      "display": "₹41,284 crore",
@@ -74,7 +74,7 @@
      ]
     }
    ],
-   "program": "adjusted = add_back(base=cell(\"infy26c:p3:t1:r20:c3\"), items=[cell(\"infy26c:p3:t1:r19:c3\")])\ncharge = value(of=cell(\"infy26c:p3:t1:r19:c3\"))\ngratuity = share_pct(part=cell(\"infy26c:p45:t1:r10:c2\"), whole=cell(\"infy26c:p3:t1:r19:c3\"))\nanswer = growth_pct(current=adjusted, previous=cell(\"infy26c:p3:t1:r20:c4\"))",
+   "program": "adj_profit = add_back(base=cell(\"infy26c:p3:t1:r20:c3\"), items=[cell(\"infy26c:p3:t1:r19:c3\")])\ncharge = value(of=cell(\"infy26c:p3:t1:r19:c3\"))\ngratuity_share = share_pct(part=cell(\"infy26c:p45:t1:r10:c2\"), whole=cell(\"infy26c:p3:t1:r19:c3\"))\nanswer = growth_pct(current=adj_profit, previous=cell(\"infy26c:p3:t1:r20:c4\"))",
    "operands": [
     {
      "cell_id": "infy26c:p3:t1:r20:c3",
@@ -172,7 +172,7 @@
      "y1": 0.257201
     },
     "manual_fix": false,
-    "result": "adjusted"
+    "result": "adj_profit"
    },
    "gates": [
     {
@@ -220,19 +220,19 @@
    "choices": [],
    "refusal": null,
    "model": "openai/gpt-oss-120b",
-   "prompt_version": "m4-1",
+   "prompt_version": "m4-2",
    "year_note": null,
    "saved_answer": false,
    "saved_at": null,
-   "latency_ms": 2622
+   "latency_ms": 31987
   }
  },
  {
   "doc_id": "infy26c",
   "question": "What share of FY2026 revenue did Infosys keep as free cash flow, meaning operating cash flow less capital expenditure?",
-  "saved_at": "2026-12-23T18:13:34+00:00",
+  "saved_at": "2026-12-23T18:28:52+00:00",
   "answer": {
-   "run_id": "c3542b1954d04943bbbdf37cfdb604a0",
+   "run_id": "b3b17b7fe79345d1a1a98301471c7368",
    "status": "verified",
    "headline": "Free cash flow was 17.5% of revenue in FY2026.",
    "results": [
@@ -251,7 +251,7 @@
      ]
     },
     {
-     "name": "cash_left",
+     "name": "fcf",
      "label": "Free cash flow",
      "value": "31259",
      "display": "₹31,259 crore",
@@ -264,7 +264,7 @@
      ]
     }
    ],
-   "program": "cash_left = free_cash_flow(operating_cash=cell(\"infy26c:p6:t1:r22:c3\"), capex=cell(\"infy26c:p6:t1:r24:c3\"))\nanswer = share_pct(part=cash_left, whole=cell(\"infy26c:p3:t1:r3:c3\"))",
+   "program": "fcf = free_cash_flow(operating_cash=cell(\"infy26c:p6:t1:r22:c3\"), capex=cell(\"infy26c:p6:t1:r24:c3\"))\nanswer = share_pct(part=fcf, whole=cell(\"infy26c:p3:t1:r3:c3\"))",
    "operands": [
     {
      "cell_id": "infy26c:p6:t1:r22:c3",
@@ -363,19 +363,19 @@
    "choices": [],
    "refusal": null,
    "model": "openai/gpt-oss-120b",
-   "prompt_version": "m4-1",
+   "prompt_version": "m4-2",
    "year_note": null,
    "saved_answer": false,
    "saved_at": null,
-   "latency_ms": 31529
+   "latency_ms": 31434
   }
  },
  {
   "doc_id": "infy26c",
   "question": "How much of the rise in Infosys's gratuity obligation in FY2026 came from the Labour Codes change?",
-  "saved_at": "2026-12-23T18:02:07+00:00",
+  "saved_at": "2026-12-23T18:30:26+00:00",
   "answer": {
-   "run_id": "4d61c875cbbb4ecd89f63ee3a78830ee",
+   "run_id": "b80a718355c344e093b7a29045ec671d",
    "status": "verified",
    "headline": "Gratuity past service cost was 75.8% of the rise in the Gratuity benefit obligation in FY2026.",
    "results": [
@@ -394,7 +394,7 @@
      ]
     },
     {
-     "name": "mov",
+     "name": "rise",
      "label": "Movement in the benefit obligation",
      "value": "1596",
      "display": "₹1,596 crore",
@@ -407,7 +407,7 @@
      ]
     }
    ],
-   "program": "mov = movement(closing=cell(\"infy26c:p45:t1:r14:c2\"), opening=cell(\"infy26c:p45:t1:r5:c2\"))\npast_service = value(of=cell(\"infy26c:p45:t1:r10:c2\"))\nanswer = share_pct(part=past_service, whole=mov)",
+   "program": "rise = movement(closing=cell(\"infy26c:p45:t1:r14:c2\"), opening=cell(\"infy26c:p45:t1:r5:c2\"))\nanswer = share_pct(part=cell(\"infy26c:p45:t1:r10:c2\"), whole=rise)",
    "operands": [
     {
      "cell_id": "infy26c:p45:t1:r10:c2",
@@ -505,20 +505,20 @@
    "warnings": [],
    "choices": [],
    "refusal": null,
-   "model": "gemma-4-31b-it",
-   "prompt_version": "m3-2",
+   "model": "openai/gpt-oss-120b",
+   "prompt_version": "m4-2",
    "year_note": null,
    "saved_answer": false,
    "saved_at": null,
-   "latency_ms": 20818
+   "latency_ms": 33513
   }
  },
  {
   "doc_id": "infy26c",
   "question": "What was Infosys's standalone revenue in FY2026?",
-  "saved_at": "2026-12-23T18:15:07+00:00",
+  "saved_at": "2026-12-23T18:30:26+00:00",
   "answer": {
-   "run_id": "c5bfb8c946304076a5b4c57c6501cce7",
+   "run_id": "ebaf05a5e6d342e3b27b20f59a4badce",
    "status": "refused",
    "headline": "CellProof cannot answer this.",
    "results": [],
@@ -577,7 +577,7 @@
     "suggestion": "Ask for the consolidated figure, or choose another filing."
    },
    "model": null,
-   "prompt_version": "m4-1",
+   "prompt_version": "m4-2",
    "year_note": null,
    "saved_answer": false,
    "saved_at": null,
