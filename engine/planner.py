@@ -4,6 +4,7 @@ import json
 import logging
 import re
 import time
+from collections.abc import Collection
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
@@ -12,8 +13,10 @@ from pydantic import BaseModel
 
 from engine.calculator import Calculation, calculate
 from engine.filing import ROOT, Filing
+from engine.gates import ALL_GATES, Gate, GateResult
 from engine.intent import read_intent
 from engine.intent_models import Intent, Refusal
+from engine.meaning_gates import Review, preflight, review
 from engine.model_client import ModelClient, ModelServiceError
 from engine.prompt import PROMPT_VERSION, SYSTEM, write_prompt, write_retry
 from engine.retrieve import Retrieved, retrieve
@@ -41,6 +44,7 @@ class Attempt(BaseModel):
     prompt_version: str = PROMPT_VERSION
     failed_gate: str | None = None
     reason: str | None = None
+    gates: list[GateResult] = []  # all eight, once the calculator has run
     started_at: str
     latency_ms: int
     input_tokens: int | None = None
@@ -56,6 +60,7 @@ class Plan(BaseModel):
     retry: Attempt | None = None
     program: str | None = None
     calculation: Calculation | None = None
+    review: Review | None = None
     refusal: Refusal | None = None
     error: str | None = None
 
@@ -78,10 +83,15 @@ def program_in(reply: str) -> tuple[str, str | None]:
 
 
 def plan(
-    question: str, filing: Filing, client: ModelClient, runs_folder: Path | None = RUNS
-) -> Plan:
-    """Answer one question. A refusal by the rules or the search never calls the model."""
-    intent = read_intent(question, filing)
+    question: str, filing: Filing, client: ModelClient, runs_folder: Path | None = RUNS,
+    enabled: Collection[Gate] = ALL_GATES,
+) -> Plan:  # fmt: skip
+    """Answer one question. A refusal by the rules or the search never calls the model.
+
+    `enabled` exists for the evaluation, which measures what each gate adds. The app never
+    sets it.
+    """
+    intent = preflight(read_intent(question, filing), filing, enabled)
     if intent.status != "ready":
         return Plan(status=intent.status, intent=intent, refusal=intent.refusal)
     found = retrieve(intent, filing)
@@ -91,17 +101,19 @@ def plan(
         return Plan(status="no_calculation", intent=intent, retrieved=found)
     prompt, found = write_prompt(intent, found)
     outcome = Plan(status="refused", intent=intent, retrieved=found)
-    _try_twice(outcome, prompt, filing, client)
+    _try_twice(outcome, prompt, filing, client, enabled)
     if runs_folder is not None:
         _save(outcome, runs_folder)
     return outcome
 
 
-def _try_twice(outcome: Plan, prompt: str, filing: Filing, client: ModelClient) -> None:
+def _try_twice(
+    outcome: Plan, prompt: str, filing: Filing, client: ModelClient, enabled: Collection[Gate]
+) -> None:  # fmt: skip
     ids = outcome.retrieved.ids
     message = prompt
     for name in ("first", "retry"):
-        attempt, calculation = _attempt(message, filing, ids, client)
+        attempt, calculation, checked = _attempt(message, outcome.intent, filing, ids, client, enabled)
         setattr(outcome, name, attempt)
         if attempt.reply is None:
             outcome.status = "model_service_error"
@@ -110,8 +122,9 @@ def _try_twice(outcome: Plan, prompt: str, filing: Filing, client: ModelClient) 
         if attempt.failed_gate is None:
             outcome.status = "calculated"
             outcome.program, outcome.calculation = attempt.program, calculation
+            outcome.review = checked
             return
-        if attempt.failed_gate not in RETRIED:
+        if attempt.failed_gate not in RETRIED or (checked and checked.final):
             break
         message = write_retry(prompt, attempt.failed_gate, attempt.reason or "", ids)
     gate = attempt.failed_gate
@@ -124,8 +137,9 @@ def _try_twice(outcome: Plan, prompt: str, filing: Filing, client: ModelClient) 
 
 
 def _attempt(
-    prompt: str, filing: Filing, ids: set[str], client: ModelClient
-) -> tuple[Attempt, Calculation | None]:
+    prompt: str, intent: Intent, filing: Filing, ids: set[str], client: ModelClient,
+    enabled: Collection[Gate],
+) -> tuple[Attempt, Calculation | None, Review | None]:  # fmt: skip
     started, clock = datetime.now(UTC), time.perf_counter()
     attempt = Attempt(
         prompt=f"{SYSTEM}\n{prompt}", model=client.model,
@@ -135,7 +149,7 @@ def _attempt(
         reply = client.complete(SYSTEM, prompt)
     except ModelServiceError as error:
         attempt.reason = str(error)
-        return attempt, None
+        return attempt, None, None
     finally:
         attempt.latency_ms = round((time.perf_counter() - clock) * 1000)
     attempt.reply, attempt.input_tokens = reply.text, reply.input_tokens
@@ -143,12 +157,16 @@ def _attempt(
     attempt.program, other_text = program_in(reply.text)
     if other_text:
         attempt.failed_gate, attempt.reason = "G3", other_text
-        return attempt, None
-    calculation = calculate(attempt.program, filing.cells, ids, links=filing.links)
-    if calculation.stopped:
-        attempt.failed_gate = calculation.stopped.gate
-        attempt.reason = calculation.stopped.message
-    return attempt, calculation
+        return attempt, None, None
+    calculation = calculate(
+        attempt.program, filing.cells, ids, links=filing.links, enabled=enabled
+    )
+    checked = review(intent, calculation, filing, enabled) if calculation.ok else None
+    problem = checked.problem if checked else calculation.stopped
+    if problem:
+        attempt.failed_gate, attempt.reason = problem.gate, problem.message
+    attempt.gates = calculation.gates + (checked.gates if checked else [])
+    return attempt, calculation, checked
 
 
 def _save(outcome: Plan, folder: Path) -> None:

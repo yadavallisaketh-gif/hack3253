@@ -64,10 +64,8 @@ class _Reader:
         self.intent.named_item = plain_label(item[0].row_label) if item else None
         self.named = item
         self._adjustment()
-        for clause in words.CLAUSES.split(self.question):
-            text = words.MEANING.sub("", normalise(clause.replace("%", " percent ")))
-            if text.strip():
-                self.intent.parts += self._parts(text)
+        for text in words.clauses_of(self.question):
+            self.intent.parts += self._parts(text)
         if not self.intent.parts:
             raise self._not_recognised(self.plain)
         self._check_adjustment()
@@ -139,6 +137,11 @@ class _Reader:
 
     def _adjustment(self) -> None:
         known = words.KNOWN.search(self.plain)
+        # A row may itself be called "One-time wage cost". Its full name means that row only.
+        label = re.escape(normalise(self.intent.named_item or ""))
+        if known and label and re.search(rf"\b{words.LEAVE_OUT} (?:the )?{label}\b", self.plain):
+            self.intent.adjustment = "exclude_named"
+            return
         # "Profit before exceptional items" is the name of a printed row, not an adjustment.
         if known and known.group().startswith("before") and known.group(1):
             known = None

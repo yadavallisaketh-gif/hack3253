@@ -7,6 +7,7 @@ Groq:   the official `groq` Python package 1.7.0 (types/chat/completion_create_p
 
 import http.client
 import json
+import logging
 import os
 import re
 import time
@@ -17,6 +18,8 @@ from collections.abc import Callable
 from typing import Any, Literal, Protocol
 
 from pydantic import BaseModel
+
+log = logging.getLogger(__name__)
 
 TIMEOUT_SECONDS = 90
 SWITCH_SECONDS = 30  # how long to wait for the main model when a backup is ready
@@ -224,7 +227,7 @@ class GroqClient:
 
 
 class BackupClient:
-    """Asks the main model first, and the backup only when the main service fails.
+    """Asks the main model first, and the backup, if there is one, when that service fails.
 
     A wrong program is not a service failure, so it never causes a switch. After a failure
     the main model is left alone for a minute, so a retry does not wait for it again.
@@ -233,7 +236,7 @@ class BackupClient:
     def __init__(
         self,
         main: ModelClient,
-        backup: ModelClient,
+        backup: ModelClient | None,
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self.main, self.backup, self.clock = main, backup, clock
@@ -252,6 +255,8 @@ class BackupClient:
                 self.rest_until = None
                 return reply
         because = self.failure
+        if self.backup is None:
+            raise ModelServiceError(because)
         try:
             reply = self.backup.complete(system, prompt)
         except ModelServiceError as error:
@@ -259,6 +264,24 @@ class BackupClient:
         return reply.model_copy(update={"switched_because": because})
 
 
+SERVICES: dict[str, tuple[type[GeminiClient] | type[GroqClient], str]] = {
+    "gemini": (GeminiClient, "GEMINI_API_KEY"),
+    "groq": (GroqClient, "GROQ_API_KEY"),
+}
+
+
+def model_order() -> list[str]:
+    """Read MODEL_ORDER, such as "groq,gemini". Without it, or if it is wrong, Gemini is first."""
+    text = os.environ.get("MODEL_ORDER", "")
+    names = [name.strip().casefold() for name in text.split(",") if name.strip()]
+    if any(name not in SERVICES for name in names):
+        log.warning("MODEL_ORDER may only name gemini and groq. The usual order is used.")
+        names = []
+    return list(dict.fromkeys([*names, *SERVICES]))
+
+
 def default_client() -> BackupClient:
-    """Gemma, with the Groq model as its backup."""
-    return BackupClient(GeminiClient(timeout=SWITCH_SECONDS), GroqClient())
+    """The two services in the chosen order. The second is used only when its key is set."""
+    (first, _), (second, key) = (SERVICES[name] for name in model_order())
+    backup = second() if os.environ.get(key, "").strip() else None
+    return BackupClient(first(timeout=SWITCH_SECONDS), backup)

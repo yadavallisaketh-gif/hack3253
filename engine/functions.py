@@ -135,7 +135,9 @@ def _same_line(current: Amount, previous: Amount) -> bool:
         return {(cell.table_id, cell.row) for cell in amount.cells}
 
     def headings(amount: Amount) -> set[str]:
-        return {re.sub(r"\b\d{4}\b", "", cell.col_path) for cell in amount.cells}
+        # "2025 (Restated)" is still the same column as "2026". Gate G6 warns about it.
+        year = r"\b\d{4}\b|\s*\(?\brestated\b\)?"
+        return {re.sub(year, "", c.col_path, flags=re.IGNORECASE).strip() for c in amount.cells}
 
     tables = [{table for table, _ in rows(amount)} for amount in (current, previous)]
     if tables[0] & tables[1] and headings(current) != headings(previous):
@@ -148,7 +150,7 @@ def _same_line(current: Amount, previous: Amount) -> bool:
     return not loose or rows(current) == rows(previous)
 
 
-def _shows_nothing(cell: Cell) -> bool:
+def shows_nothing(cell: Cell) -> bool:
     """True for a dash, an empty cell or a printed 0. Text that cannot be read is not nothing."""
     if cell.value is None:
         return not cell.raw_text.strip() or is_dash(cell.raw_text)
@@ -175,7 +177,7 @@ def no_exceptional_problem(
                 f'{side.period} also has an exceptional item, "{cell.row_label}". '
                 "Both years must be adjusted before they are compared."
             )
-        if not _shows_nothing(cell):
+        if not shows_nothing(cell):
             return f'"{cell.row_label}" ({cell.period}) cannot be read as a number.'
     empty = {(c.table_id, c.row) for c in this_year if c.value is None}
     filled = {(c.table_id, c.row) for c in listed if c.value is not None}
@@ -198,7 +200,7 @@ def excludes_every_exceptional_item(amount: Amount, cells: Mapping[str, Cell]) -
         return False
     tables = {cell.table_id for cell in amount.cells}
     return all(
-        cell.id in amount.adjustments or _shows_nothing(cell)
+        cell.id in amount.adjustments or shows_nothing(cell)
         for cell in cells.values()
         if cell.metric == EXCEPTIONAL
         and cell.table_id in tables

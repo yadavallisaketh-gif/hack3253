@@ -2,6 +2,8 @@
 
 import re
 
+from core.vocabulary import normalise
+
 CLAUSES = re.compile(
     r"[?;]|\.\s|,?\s+(?:and|but)\s+(?=(?:by\s+)?(?:what|why|how|which|explain)\b)"
     r"|,\s*(?=(?:by\s+)?(?:what|why|how|which|explain)\b)",
@@ -46,6 +48,12 @@ SHARE = re.compile(
 TOTAL = re.compile(r"\b(?:sum of|total of|combined|altogether|total exceptional)\b")
 LESS = re.compile(r"\b(?:less|minus|after)\b")
 MEANING = re.compile(r"\b(?:meaning|that is|defined as|i e)\b.*$")
+
+
+def clauses_of(question: str) -> list[str]:
+    """Split a question into cleaned clauses, without a closing "meaning ..."."""
+    cleaned = (normalise(c.replace("%", " percent ")) for c in CLAUSES.split(question))
+    return [text for c in cleaned if (text := MEANING.sub("", c).strip())]
 
 
 def year_before(year: str) -> str:
