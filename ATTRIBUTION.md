@@ -25,7 +25,7 @@ This lists what the project uses now. Add to it when something new is used.
 ## Models
 
 - `gemma-4-31b-it` by Google, through the Gemini API. It writes programs and never sees a filing value.
-- `openai/gpt-oss-120b` by OpenAI (Apache-2.0), on Groq. The backup model. It has not been called yet.
+- `openai/gpt-oss-120b` by OpenAI (Apache-2.0), on Groq. The backup model. It was tested with three demo questions on 23 December 2026.
 - `docling-layout-heron` (Apache-2.0) and `docling-models` (CDLA-Permissive-2.0) by the Docling project, from Hugging Face. They find tables on a laptop. They never answer questions and are not in this repository.
 
 ## Filings
