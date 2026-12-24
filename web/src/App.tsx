@@ -62,7 +62,7 @@ export function App() {
           </label>
         )}
         <a className="nav" href={onResults ? "#" : RESULTS}>
-          {onResults ? "Ask a question" : "Results"}
+          {onResults ? "Ask" : "Results"}
         </a>
       </header>
       {onResults && <ResultsPage />}
