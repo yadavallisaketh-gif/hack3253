@@ -1,0 +1,116 @@
+{
+  "mock": true,
+  "state": "warning",
+  "question": "By how much did profit before tax grow in FY2026?",
+  "answer": {
+    "run_id": "05d0011bafb14ba9b1f3c6c45928e7e6",
+    "status": "warning",
+    "headline": "Profit before tax grew 6.35% in FY2026.",
+    "results": [
+      {
+        "name": "answer",
+        "label": "Profit before tax growth",
+        "value": "6.347053818336524143799191661",
+        "display": "6.35%",
+        "unit": "percent",
+        "period": "FY2026",
+        "metric": "profit_before_tax",
+        "cell_ids": [
+          "infy26c:p3:t1:r20:c3",
+          "infy26c:p3:t1:r20:c4"
+        ]
+      }
+    ],
+    "program": "answer = growth_pct(current=cell(\"infy26c:p3:t1:r20:c3\"), previous=cell(\"infy26c:p3:t1:r20:c4\"))",
+    "operands": [
+      {
+        "cell_id": "infy26c:p3:t1:r20:c3",
+        "label": "Profit before tax",
+        "raw_text": "39,995",
+        "unit": "INR crore",
+        "period": "FY2026",
+        "pdf_page": 3,
+        "printed_page": 2,
+        "bbox": {
+          "x0": 0.7792,
+          "y0": 0.28343,
+          "x1": 0.810249,
+          "y1": 0.291413
+        },
+        "manual_fix": false
+      },
+      {
+        "cell_id": "infy26c:p3:t1:r20:c4",
+        "label": "Profit before tax",
+        "raw_text": "37,608",
+        "unit": "INR crore",
+        "period": "FY2025",
+        "pdf_page": 3,
+        "printed_page": 2,
+        "bbox": {
+          "x0": 0.865289,
+          "y0": 0.28343,
+          "x1": 0.896337,
+          "y1": 0.291413
+        },
+        "manual_fix": false
+      }
+    ],
+    "notes": [],
+    "reconciles_with": null,
+    "gates": [
+      {
+        "gate": "G1",
+        "state": "pass",
+        "detail": "The program contains no typed numbers and no operators."
+      },
+      {
+        "gate": "G2",
+        "state": "pass",
+        "detail": "Every cell exists, has a value and was found for this question."
+      },
+      {
+        "gate": "G3",
+        "state": "pass",
+        "detail": "The program uses only the allowed functions, names and sizes."
+      },
+      {
+        "gate": "G4",
+        "state": "pass",
+        "detail": "Every unit is known, and amounts used together share it."
+      },
+      {
+        "gate": "G5",
+        "state": "pass",
+        "detail": "Every period is known and fits the calculation."
+      },
+      {
+        "gate": "G6",
+        "state": "warn",
+        "detail": "This is the reported figure. FY2026 includes the exceptional item \"Impact of Labour Codes\"."
+      },
+      {
+        "gate": "G7",
+        "state": "pass",
+        "detail": "Every value, row label and column heading was confirmed by a second read."
+      },
+      {
+        "gate": "G8",
+        "state": "pass",
+        "detail": "The program answers every part of the question with the right measure."
+      }
+    ],
+    "warnings": [
+      "This is the reported figure. FY2026 includes the exceptional item \"Impact of Labour Codes\"."
+    ],
+    "choices": [],
+    "refusal": null,
+    "model": "openai/gpt-oss-120b",
+    "prompt_version": "m4-2",
+    "year_note": null,
+    "saved_answer": false,
+    "saved_at": null,
+    "latency_ms": 1161
+  },
+  "error": null
+}

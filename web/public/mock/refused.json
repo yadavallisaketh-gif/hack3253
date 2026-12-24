@@ -1,0 +1,72 @@
+{
+  "mock": true,
+  "state": "refused",
+  "question": "What was Infosys's standalone revenue in FY2026?",
+  "answer": {
+    "run_id": "ebaf05a5e6d342e3b27b20f59a4badce",
+    "status": "refused",
+    "headline": "CellProof cannot answer this.",
+    "results": [],
+    "program": null,
+    "operands": [],
+    "notes": [],
+    "reconciles_with": null,
+    "gates": [
+      {
+        "gate": "G1",
+        "state": "not_run",
+        "detail": "The run stopped before this check."
+      },
+      {
+        "gate": "G2",
+        "state": "not_run",
+        "detail": "The run stopped before this check."
+      },
+      {
+        "gate": "G3",
+        "state": "not_run",
+        "detail": "The run stopped before this check."
+      },
+      {
+        "gate": "G4",
+        "state": "not_run",
+        "detail": "The run stopped before this check."
+      },
+      {
+        "gate": "G5",
+        "state": "not_run",
+        "detail": "The run stopped before this check."
+      },
+      {
+        "gate": "G6",
+        "state": "not_run",
+        "detail": "The run stopped before this check."
+      },
+      {
+        "gate": "G7",
+        "state": "not_run",
+        "detail": "The run stopped before this check."
+      },
+      {
+        "gate": "G8",
+        "state": "fail",
+        "detail": "The question asks for standalone figures, but this filing has only consolidated figures."
+      }
+    ],
+    "warnings": [],
+    "choices": [],
+    "refusal": {
+      "asked": "What was Infosys's standalone revenue in FY2026?",
+      "gate": "G8",
+      "reason": "The question asks for standalone figures, but this filing has only consolidated figures.",
+      "suggestion": "Ask for the consolidated figure, or choose another filing."
+    },
+    "model": null,
+    "prompt_version": "m4-2",
+    "year_note": null,
+    "saved_answer": false,
+    "saved_at": null,
+    "latency_ms": 0
+  },
+  "error": null
+}

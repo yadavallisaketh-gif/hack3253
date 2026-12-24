@@ -1,0 +1,10 @@
+{
+  "mock": true,
+  "state": "error",
+  "question": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
+  "answer": null,
+  "error": {
+    "code": "model_unavailable",
+    "message": "The model service is not available now, so there is no answer. Try again in a minute."
+  }
+}

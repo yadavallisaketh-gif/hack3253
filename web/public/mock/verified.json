@@ -1,0 +1,229 @@
+{
+  "mock": true,
+  "state": "verified",
+  "question": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
+  "answer": {
+    "run_id": "f32d012a5e86464f854d2f6a677cf0f4",
+    "status": "verified",
+    "headline": "Profit before tax grew 9.77%, excluding exceptional items.",
+    "results": [
+      {
+        "name": "answer",
+        "label": "Profit before tax growth, excluding exceptional items",
+        "value": "9.774516060412678153584343757",
+        "display": "9.77%",
+        "unit": "percent",
+        "period": "FY2026",
+        "metric": "profit_before_tax",
+        "cell_ids": [
+          "infy26c:p3:t1:r20:c3",
+          "infy26c:p3:t1:r19:c3",
+          "infy26c:p3:t1:r20:c4"
+        ]
+      },
+      {
+        "name": "charge",
+        "label": "Impact of Labour Codes",
+        "value": "1289",
+        "display": "₹1,289 crore",
+        "unit": "INR crore",
+        "period": "FY2026",
+        "metric": "exceptional_item",
+        "cell_ids": [
+          "infy26c:p3:t1:r19:c3"
+        ]
+      },
+      {
+        "name": "gratuity_share",
+        "label": "Gratuity past service cost as a share of \"Impact of Labour Codes\"",
+        "value": "93.79363847944142746314972847",
+        "display": "93.8%",
+        "unit": "percent",
+        "period": "FY2026",
+        "metric": "gratuity_past_service",
+        "cell_ids": [
+          "infy26c:p45:t1:r10:c2",
+          "infy26c:p3:t1:r19:c3"
+        ]
+      },
+      {
+        "name": "adj_profit",
+        "label": "Profit before tax, excluding exceptional items",
+        "value": "41284",
+        "display": "₹41,284 crore",
+        "unit": "INR crore",
+        "period": "FY2026",
+        "metric": "profit_before_tax",
+        "cell_ids": [
+          "infy26c:p3:t1:r20:c3",
+          "infy26c:p3:t1:r19:c3"
+        ]
+      },
+      {
+        "name": "reported",
+        "label": "Profit before tax growth, as reported",
+        "value": "6.347053818336524143799191661",
+        "display": "6.35%",
+        "unit": "percent",
+        "period": "FY2026",
+        "metric": "profit_before_tax",
+        "cell_ids": [
+          "infy26c:p3:t1:r20:c3",
+          "infy26c:p3:t1:r20:c4"
+        ]
+      }
+    ],
+    "program": "adj_profit = add_back(base=cell(\"infy26c:p3:t1:r20:c3\"), items=[cell(\"infy26c:p3:t1:r19:c3\")])\ncharge = value(of=cell(\"infy26c:p3:t1:r19:c3\"))\ngratuity_share = share_pct(part=cell(\"infy26c:p45:t1:r10:c2\"), whole=cell(\"infy26c:p3:t1:r19:c3\"))\nanswer = growth_pct(current=adj_profit, previous=cell(\"infy26c:p3:t1:r20:c4\"))",
+    "operands": [
+      {
+        "cell_id": "infy26c:p3:t1:r20:c3",
+        "label": "Profit before tax",
+        "raw_text": "39,995",
+        "unit": "INR crore",
+        "period": "FY2026",
+        "pdf_page": 3,
+        "printed_page": 2,
+        "bbox": {
+          "x0": 0.7792,
+          "y0": 0.28343,
+          "x1": 0.810249,
+          "y1": 0.291413
+        },
+        "manual_fix": false
+      },
+      {
+        "cell_id": "infy26c:p3:t1:r19:c3",
+        "label": "Impact of Labour Codes",
+        "raw_text": "1,289",
+        "unit": "INR crore",
+        "period": "FY2026",
+        "pdf_page": 3,
+        "printed_page": 2,
+        "bbox": {
+          "x0": 0.784845,
+          "y0": 0.271741,
+          "x1": 0.810249,
+          "y1": 0.279724
+        },
+        "manual_fix": false
+      },
+      {
+        "cell_id": "infy26c:p3:t1:r20:c4",
+        "label": "Profit before tax",
+        "raw_text": "37,608",
+        "unit": "INR crore",
+        "period": "FY2025",
+        "pdf_page": 3,
+        "printed_page": 2,
+        "bbox": {
+          "x0": 0.865289,
+          "y0": 0.28343,
+          "x1": 0.896337,
+          "y1": 0.291413
+        },
+        "manual_fix": false
+      },
+      {
+        "cell_id": "infy26c:p45:t1:r10:c2",
+        "label": "Past service cost - plan amendments (Gratuity)",
+        "raw_text": "1,209",
+        "unit": "INR crore",
+        "period": "FY2026",
+        "pdf_page": 45,
+        "printed_page": 44,
+        "bbox": {
+          "x0": 0.536576,
+          "y0": 0.23816,
+          "x1": 0.562974,
+          "y1": 0.246428
+        },
+        "manual_fix": false
+      }
+    ],
+    "notes": [
+      {
+        "note_id": "infy26c:p41:n2:s4",
+        "label": "2.20.1",
+        "text": "Considering the impact arising out of an enactment of the new legislation is an event of non-recurring nature, the Group has presented this incremental amount as “Impact of Labour Codes” under “Exceptional Item” in the Consolidated Statement of Profit and Loss for the year ended March 31, 2026.",
+        "pdf_page": 41,
+        "printed_page": 40,
+        "bbox": {
+          "x0": 0.118952,
+          "y0": 0.445466,
+          "x1": 0.910438,
+          "y1": 0.474832
+        },
+        "reason": "why"
+      }
+    ],
+    "reconciles_with": {
+      "cell_id": "infy26c:p3:t1:r17:c3",
+      "label": "Profit before exceptional item and tax",
+      "raw_text": "41,284",
+      "unit": "INR crore",
+      "period": "FY2026",
+      "pdf_page": 3,
+      "printed_page": 2,
+      "bbox": {
+        "x0": 0.7792,
+        "y0": 0.249218,
+        "x1": 0.810249,
+        "y1": 0.257201
+      },
+      "manual_fix": false,
+      "result": "adj_profit"
+    },
+    "gates": [
+      {
+        "gate": "G1",
+        "state": "pass",
+        "detail": "The program contains no typed numbers and no operators."
+      },
+      {
+        "gate": "G2",
+        "state": "pass",
+        "detail": "Every cell exists, has a value and was found for this question."
+      },
+      {
+        "gate": "G3",
+        "state": "pass",
+        "detail": "The program uses only the allowed functions, names and sizes."
+      },
+      {
+        "gate": "G4",
+        "state": "pass",
+        "detail": "Every unit is known, and amounts used together share it."
+      },
+      {
+        "gate": "G5",
+        "state": "pass",
+        "detail": "Every period is known and fits the calculation."
+      },
+      {
+        "gate": "G6",
+        "state": "pass",
+        "detail": "\"Impact of Labour Codes\" is left out of FY2026."
+      },
+      {
+        "gate": "G7",
+        "state": "pass",
+        "detail": "Every value, row label and column heading was confirmed by a second read."
+      },
+      {
+        "gate": "G8",
+        "state": "pass",
+        "detail": "The program answers every part of the question with the right measure."
+      }
+    ],
+    "warnings": [],
+    "choices": [],
+    "refusal": null,
+    "model": "openai/gpt-oss-120b",
+    "prompt_version": "m4-2",
+    "year_note": null,
+    "saved_answer": false,
+    "saved_at": null,
+    "latency_ms": 31987
+  },
+  "error": null
+}

@@ -1,0 +1,83 @@
+{
+  "mock": true,
+  "state": "needs_choice",
+  "question": "By how much did profit grow in FY2026?",
+  "answer": {
+    "run_id": "9574e5883d894037b71f572e26f88b0d",
+    "status": "needs_choice",
+    "headline": "CellProof does not recognise the measure in this question. Choose one of these rows.",
+    "results": [],
+    "program": null,
+    "operands": [],
+    "notes": [],
+    "reconciles_with": null,
+    "gates": [
+      {
+        "gate": "G1",
+        "state": "not_run",
+        "detail": "Not needed: nothing was calculated."
+      },
+      {
+        "gate": "G2",
+        "state": "not_run",
+        "detail": "Not needed: nothing was calculated."
+      },
+      {
+        "gate": "G3",
+        "state": "not_run",
+        "detail": "Not needed: nothing was calculated."
+      },
+      {
+        "gate": "G4",
+        "state": "not_run",
+        "detail": "Not needed: nothing was calculated."
+      },
+      {
+        "gate": "G5",
+        "state": "not_run",
+        "detail": "Not needed: nothing was calculated."
+      },
+      {
+        "gate": "G6",
+        "state": "not_run",
+        "detail": "Not needed: nothing was calculated."
+      },
+      {
+        "gate": "G7",
+        "state": "not_run",
+        "detail": "Not needed: nothing was calculated."
+      },
+      {
+        "gate": "G8",
+        "state": "warn",
+        "detail": "CellProof does not recognise the measure in this question. Choose one of these rows."
+      }
+    ],
+    "warnings": [],
+    "choices": [
+      {
+        "label": "Profit for the year",
+        "question": "By how much did Profit for the year grow in FY2026?",
+        "display": "10.18%"
+      },
+      {
+        "label": "Profit before exceptional item and tax",
+        "question": "By how much did Profit before exceptional item and tax grow in FY2026?",
+        "display": "9.77%"
+      },
+      {
+        "label": "Profit before tax",
+        "question": "By how much did Profit before tax grow in FY2026?",
+        "display": "6.35%"
+      }
+    ],
+    "refusal": null,
+    "model": null,
+    "prompt_version": "m4-2",
+    "year_note": null,
+    "saved_answer": false,
+    "saved_at": null,
+    "latency_ms": 21
+  },
+  "error": null
+}
