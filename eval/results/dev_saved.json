@@ -1,0 +1,174 @@
+{
+ "name": "dev",
+ "service": "groq",
+ "model": "openai/gpt-oss-120b",
+ "prompt_version": "m4-2",
+ "commit": "9e9ce3c",
+ "started_at": "2026-12-24T11:17:53+00:00",
+ "finished_at": null,
+ "records": [
+  {
+   "id": "dev-D1",
+   "doc_id": "infy26c",
+   "question": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
+   "asked_at": "2026-12-24T11:17:55+00:00",
+   "cellproof": {
+    "status": "verified",
+    "value": "9.774516060412678153584343757",
+    "unit": "percent",
+    "cells": [
+     "infy26c:p3:t1:r20:c3",
+     "infy26c:p3:t1:r19:c3",
+     "infy26c:p3:t1:r20:c4",
+     "infy26c:p45:t1:r10:c2"
+    ],
+    "notes": [
+     {
+      "page": 41,
+      "label": "2.20.1"
+     }
+    ],
+    "page": null,
+    "function": "growth_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1669
+   },
+   "replies": [
+    {
+     "text": "adjusted = add_back(base=cell(\"infy26c:p3:t1:r20:c3\"), items=[cell(\"infy26c:p3:t1:r19:c3\")])\ncharge = value(of=cell(\"infy26c:p3:t1:r19:c3\"))\ngratuity_share = share_pct(part=cell(\"infy26c:p45:t1:r10:c2\"), whole=cell(\"infy26c:p3:t1:r19:c3\"))\nanswer = growth_pct(current=adjusted, previous=cell(\"infy26c:p3:t1:r20:c4\"))",
+     "model": "openai/gpt-oss-120b",
+     "input_tokens": 3122,
+     "output_tokens": 826
+    }
+   ],
+   "retrieved": [
+    "infy26c:p3:t1:r10:c3",
+    "infy26c:p3:t1:r10:c4",
+    "infy26c:p3:t1:r14:c3",
+    "infy26c:p3:t1:r14:c4",
+    "infy26c:p3:t1:r17:c3",
+    "infy26c:p3:t1:r17:c4",
+    "infy26c:p3:t1:r19:c3",
+    "infy26c:p3:t1:r19:c4",
+    "infy26c:p3:t1:r20:c3",
+    "infy26c:p3:t1:r20:c4",
+    "infy26c:p3:t1:r22:c3",
+    "infy26c:p3:t1:r22:c4",
+    "infy26c:p3:t1:r23:c3",
+    "infy26c:p3:t1:r23:c4",
+    "infy26c:p41:t1:r12:c2",
+    "infy26c:p41:t1:r12:c3",
+    "infy26c:p41:t1:r18:c2",
+    "infy26c:p41:t1:r18:c3",
+    "infy26c:p45:t1:r10:c2",
+    "infy26c:p45:t1:r10:c3",
+    "infy26c:p45:t1:r10:c4",
+    "infy26c:p45:t1:r10:c5",
+    "infy26c:p45:t1:r16:c2",
+    "infy26c:p45:t1:r16:c3",
+    "infy26c:p45:t1:r16:c4",
+    "infy26c:p45:t1:r16:c5",
+    "infy26c:p45:t1:r24:c2",
+    "infy26c:p45:t1:r24:c3",
+    "infy26c:p45:t1:r24:c4",
+    "infy26c:p45:t1:r24:c5",
+    "infy26c:p45:t1:r7:c2",
+    "infy26c:p45:t1:r7:c3",
+    "infy26c:p45:t1:r7:c4",
+    "infy26c:p45:t1:r7:c5",
+    "infy26c:p45:t2:r3:c2",
+    "infy26c:p45:t2:r3:c3",
+    "infy26c:p45:t2:r3:c4",
+    "infy26c:p45:t2:r3:c5",
+    "infy26c:p45:t2:r5:c2",
+    "infy26c:p45:t2:r5:c3",
+    "infy26c:p45:t2:r5:c4",
+    "infy26c:p45:t2:r5:c5",
+    "infy26c:p45:t2:r6:c2",
+    "infy26c:p45:t2:r6:c3",
+    "infy26c:p45:t2:r6:c4",
+    "infy26c:p45:t2:r6:c5",
+    "infy26c:p6:t1:r21:c3",
+    "infy26c:p6:t1:r21:c4"
+   ],
+   "baseline_b": {
+    "status": "answered",
+    "value": "9.774516060412678153584343757",
+    "unit": "percent",
+    "cells": [
+     "infy26c:p3:t1:r20:c3",
+     "infy26c:p3:t1:r19:c3",
+     "infy26c:p45:t1:r10:c2",
+     "infy26c:p3:t1:r20:c4"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "growth_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "answered",
+     "value": "9.774516060412678153584343757",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p3:t1:r20:c3",
+      "infy26c:p3:t1:r19:c3",
+      "infy26c:p45:t1:r10:c2",
+      "infy26c:p3:t1:r20:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "growth_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "answered",
+     "value": "9.774516060412678153584343757",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p3:t1:r20:c3",
+      "infy26c:p3:t1:r19:c3",
+      "infy26c:p45:t1:r10:c2",
+      "infy26c:p3:t1:r20:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "growth_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "answered",
+     "value": "9.774516060412678153584343757",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p3:t1:r20:c3",
+      "infy26c:p3:t1:r19:c3",
+      "infy26c:p45:t1:r10:c2",
+      "infy26c:p3:t1:r20:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "growth_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": null,
+   "baseline_a_reply": null
+  }
+ ]
+}
