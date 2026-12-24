@@ -4,7 +4,7 @@ Give this file to the AI coding assistant at the start of every session. Keep it
 
 ## Objective
 
-CellProof answers numerical questions about one financial PDF filing at a time. Every number shown must come from a cited cell. If the evidence or formula cannot be checked, it refuses and says why. Hackathon: AICUXORA 2027, PS-05. Hard stop for features: Thursday 24 December 2026, 22:00 IST.
+CellProof answers numerical questions about one financial PDF filing at a time. Every number shown must come from a cited cell. If the evidence or formula cannot be checked, it refuses and says why. Hackathon: AICUXORA 2027, PS-05.
 
 ## Rules that must never be broken
 
