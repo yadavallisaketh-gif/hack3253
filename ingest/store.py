@@ -7,7 +7,7 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
-from core.models import Basis, Cell, Document, Table
+from core.models import UNKNOWN, Basis, Cell, Document, Table
 from ingest.enrich import NoteRef
 from ingest.notes import PageNotes
 
@@ -64,7 +64,7 @@ class RegistryEntry(BaseModel):
     company: str
     title: str
     basis: Basis
-    currency: str
+    currency: str = UNKNOWN
     printed_offset: int
     demo_pages: list[int]
     filing_defined_metrics: list[DefinedMetric] = []

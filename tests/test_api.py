@@ -165,6 +165,11 @@ def test_documents(site) -> None:
     assert (document["years"], document["pages"]) == (["FY2025", "FY2026"], [2, 3, 6, 41, 45])
 
 
+def test_a_page_with_an_image_but_no_table_is_listed(site) -> None:
+    documents = {d["id"]: d for d in site().get("/api/documents").json()}
+    assert documents["tcs26c"]["pages"] == [1, 2, 6, 61, 62]
+
+
 def test_cells(site) -> None:
     cell = site().get(f"/api/cells/{CELL}").json()
     assert (cell["raw_text"], cell["value"], cell["pdf_page"]) == ("39,995", "39995", 3)

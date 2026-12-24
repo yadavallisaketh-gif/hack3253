@@ -74,7 +74,7 @@ def build_page(
         found = enrich_table(
             grid, words, floor, doc_id=entry.id, pdf_page=parsed.pdf_page,
             printed_page=parsed.pdf_page - entry.printed_offset, number=number,
-            parser=parsed.parser,
+            parser=parsed.parser, filing_currency=entry.currency,
         )  # fmt: skip
         floor = grid.bbox.y1
         if found is None:

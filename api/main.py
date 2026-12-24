@@ -147,7 +147,7 @@ def create_app(
         found = []
         for doc_id in library.ids:
             filing = library.filing(doc_id)
-            numbers = sorted({table.pdf_page for table in filing.tables.values()})
+            numbers = range(1, filing.document.pdf_pages + 1)
             found.append(DocumentView(
                 **filing.document.model_dump(), years=filing.years,
                 pages=[n for n in numbers if library.page_image(doc_id, n)],

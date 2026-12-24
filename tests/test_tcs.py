@@ -1,7 +1,7 @@
-"""The TCS filing, read by code that was frozen before the PDF was opened.
+"""The TCS filing. docs/TCS_CHANGES.md has the result before and after the code was changed.
 
-See docs/PARSER_FREEZE.md. A test marked `xfail` records a real failure on this filing. It is
-strict: once the cause is mended the test complains, so the mark cannot be forgotten.
+A test marked `xfail` is a known limit on this filing. It is strict: once the cause is mended
+the test complains, so the mark cannot be forgotten.
 """
 
 import hashlib
@@ -23,18 +23,6 @@ ITEMS = [Decimal(1388), Decimal(2128), Decimal(1010)]
 
 needs_pdf = pytest.mark.skipif(
     not PDF.exists(), reason=f"The filing is missing. Save it as {PDF} to run this test."
-)
-NO_UNIT = (
-    "The PDF draws the rupee sign as a shape, not as a letter, so its text says only '( crore)'. The unit is "
-    "therefore stored as unknown."
-)
-NO_NOTE = (
-    "TCS numbers its notes '25)' with a bracket, and its font names do not say that the number is "
-    "bold. The reader needs '25' or '25.' in bold, so the note's text is stored without its number."
-)
-CRORE_IN_HEADING = (
-    "Without the rupee sign, '( crore)' is not seen as a unit note. It is taken as part of the "
-    "FY2025 heading only, so gate G8 would find that the two years come from different columns."
 )
 GLUED = "The table reader put two printed rows, or a note number and a value, into one cell."
 
@@ -114,48 +102,49 @@ def test_t2_asks_the_user_to_choose(tcs) -> None:
     assert (answer.status, answer.results, answer.refusal) == ("needs_choice", [], None)
 
 
-# What fails, and why ----------------------------------------------------------------------------
+# What failed before the change -------------------------------------------------------------------
 
 
-@pytest.mark.xfail(reason=NO_UNIT, strict=True)
 @pytest.mark.parametrize("page", [1, 2, 6, 61])
 def test_the_unit_is_crore(tcs, page: int) -> None:
     assert {t.unit for t in tcs.tables.values() if t.pdf_page == page} == {"INR crore"}
 
 
-@pytest.mark.xfail(reason=CRORE_IN_HEADING, strict=True)
 @pytest.mark.parametrize("page", [1, 2, 6, 61])
 def test_no_heading_holds_the_unit(tcs, page: int) -> None:
     cells = [c for c in tcs.cells if tcs.tables[c.table_id].pdf_page == page]
     assert not any("crore" in c.col_path for c in cells)
 
 
-@pytest.mark.xfail(reason=NO_NOTE, strict=True)
 @pytest.mark.parametrize(("label", "page"), [("25", 61), ("26", 62)])
 def test_the_note_is_on_its_page(tcs, label: str, page: int) -> None:
     assert {n.pdf_page for n in tcs.notes if n.label == label} == {page}
 
 
-@pytest.mark.xfail(reason=NO_NOTE, strict=True)
 def test_the_new_law_item_is_linked_to_the_sentence_that_calls_it_non_recurring(tcs) -> None:
     item = on_page(tcs, 2, "exceptional_item", "FY2026")[1]
     linked = [n for n in tcs.notes if n.id in tcs.links.get(item.id, ())]
     assert any("non-recurring" in n.cues for n in linked)
 
 
-@pytest.mark.xfail(reason=NO_NOTE, strict=True)
 def test_t2_gives_a_true_reason(tcs) -> None:
-    """Note 26 calls one item non-recurring, but the answer says that no note does."""
+    """Note 26 calls one of the three items non-recurring."""
     answer = answer_question(T2, tcs, SavedClient())
     assert "do not describe any" not in answer.headline
+    labels = [choice.label for choice in answer.choices]
+    assert "Leave out every exceptional item" in labels
+    assert "Leave out only Statutory impact of new Labour Codes" in labels
 
 
-@pytest.mark.xfail(reason=f"{NO_UNIT} {CRORE_IN_HEADING}", strict=True)
 def test_t1_with_the_program_of_the_real_run(tcs) -> None:
     answer = answer_question(T1, tcs, SavedClient(T1_PROGRAM))
     assert answer.status == "verified"
     shown = {result.name: result.display for result in answer.results}
     assert (shown["answer"], shown["reported"]) == ("7.17%", "0.24%")
+    assert {c.raw_text for c in answer.operands} >= {"1,388", "2,128", "1,010"}
+
+
+# Known limits, left as they are -------------------------------------------------------------------
 
 
 @pytest.mark.xfail(reason=GLUED, strict=True)
