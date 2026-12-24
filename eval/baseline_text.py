@@ -22,7 +22,7 @@ from eval.metrics import Outcome
 from eval.systems import PatientClient
 
 ROWS_IN_PIECE = 12
-TOKEN_BUDGET = 4500  # CellProof's own prompt is limited to 3,800
+TOKEN_BUDGET = 5500  # by the same estimate, CellProof's own prompt is limited to 3,800
 
 SYSTEM = """\
 You answer a question about one company's financial filing, using only the page text you are given.
@@ -33,6 +33,7 @@ How to work:
 - Find the exact rows and year you need. Check the unit and the column heading.
 - Consider one-off items. If the question leaves out exceptional or non-recurring items, find every
   such item and adjust the profit for it.
+- "By how much did it grow" asks for the growth in percent, unless the question asks for an amount.
 - Calculate carefully. Give percentages with two decimals.
 - Say NOT_IN_FILING if the text does not hold what the question needs. For example, a consolidated
   filing does not show standalone figures. Never guess.
