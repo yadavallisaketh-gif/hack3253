@@ -1,0 +1,13 @@
+{
+  "documents": {"Infosys": "infy26c", "TCS": "tcs26c"},
+  "known_in_advance": {
+    "T1": "By how much did TCS's profit before tax grow in FY2026 excluding exceptional items?",
+    "T2": "By how much did TCS's profit before tax grow in FY2026 excluding non-recurring items?"
+  },
+  "demo_questions": {
+    "D1": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
+    "D2": "What share of FY2026 revenue did Infosys keep as free cash flow, meaning operating cash flow less capital expenditure?",
+    "D3": "How much of the rise in Infosys's gratuity obligation in FY2026 came from the Labour Codes change?",
+    "D4": "What was Infosys's standalone revenue in FY2026?"
+  }
+}

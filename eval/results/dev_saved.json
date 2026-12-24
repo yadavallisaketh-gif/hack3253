@@ -1,0 +1,1139 @@
+{
+ "name": "dev",
+ "service": "groq",
+ "model": "openai/gpt-oss-120b",
+ "prompt_version": "m4-2",
+ "commit": "9e9ce3c",
+ "started_at": "2026-12-24T11:17:53+00:00",
+ "finished_at": "2026-12-24T11:35:45+00:00",
+ "records": [
+  {
+   "id": "dev-D1",
+   "doc_id": "infy26c",
+   "question": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
+   "asked_at": "2026-12-24T11:17:55+00:00",
+   "cellproof": {
+    "status": "verified",
+    "value": "9.774516060412678153584343757",
+    "unit": "percent",
+    "cells": [
+     "infy26c:p3:t1:r20:c3",
+     "infy26c:p3:t1:r19:c3",
+     "infy26c:p3:t1:r20:c4",
+     "infy26c:p45:t1:r10:c2"
+    ],
+    "notes": [
+     {
+      "page": 41,
+      "label": "2.20.1"
+     }
+    ],
+    "page": null,
+    "function": "growth_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1669
+   },
+   "replies": [
+    {
+     "text": "adjusted = add_back(base=cell(\"infy26c:p3:t1:r20:c3\"), items=[cell(\"infy26c:p3:t1:r19:c3\")])\ncharge = value(of=cell(\"infy26c:p3:t1:r19:c3\"))\ngratuity_share = share_pct(part=cell(\"infy26c:p45:t1:r10:c2\"), whole=cell(\"infy26c:p3:t1:r19:c3\"))\nanswer = growth_pct(current=adjusted, previous=cell(\"infy26c:p3:t1:r20:c4\"))",
+     "model": "openai/gpt-oss-120b",
+     "input_tokens": 3122,
+     "output_tokens": 826
+    }
+   ],
+   "retrieved": [
+    "infy26c:p3:t1:r10:c3",
+    "infy26c:p3:t1:r10:c4",
+    "infy26c:p3:t1:r14:c3",
+    "infy26c:p3:t1:r14:c4",
+    "infy26c:p3:t1:r17:c3",
+    "infy26c:p3:t1:r17:c4",
+    "infy26c:p3:t1:r19:c3",
+    "infy26c:p3:t1:r19:c4",
+    "infy26c:p3:t1:r20:c3",
+    "infy26c:p3:t1:r20:c4",
+    "infy26c:p3:t1:r22:c3",
+    "infy26c:p3:t1:r22:c4",
+    "infy26c:p3:t1:r23:c3",
+    "infy26c:p3:t1:r23:c4",
+    "infy26c:p41:t1:r12:c2",
+    "infy26c:p41:t1:r12:c3",
+    "infy26c:p41:t1:r18:c2",
+    "infy26c:p41:t1:r18:c3",
+    "infy26c:p45:t1:r10:c2",
+    "infy26c:p45:t1:r10:c3",
+    "infy26c:p45:t1:r10:c4",
+    "infy26c:p45:t1:r10:c5",
+    "infy26c:p45:t1:r16:c2",
+    "infy26c:p45:t1:r16:c3",
+    "infy26c:p45:t1:r16:c4",
+    "infy26c:p45:t1:r16:c5",
+    "infy26c:p45:t1:r24:c2",
+    "infy26c:p45:t1:r24:c3",
+    "infy26c:p45:t1:r24:c4",
+    "infy26c:p45:t1:r24:c5",
+    "infy26c:p45:t1:r7:c2",
+    "infy26c:p45:t1:r7:c3",
+    "infy26c:p45:t1:r7:c4",
+    "infy26c:p45:t1:r7:c5",
+    "infy26c:p45:t2:r3:c2",
+    "infy26c:p45:t2:r3:c3",
+    "infy26c:p45:t2:r3:c4",
+    "infy26c:p45:t2:r3:c5",
+    "infy26c:p45:t2:r5:c2",
+    "infy26c:p45:t2:r5:c3",
+    "infy26c:p45:t2:r5:c4",
+    "infy26c:p45:t2:r5:c5",
+    "infy26c:p45:t2:r6:c2",
+    "infy26c:p45:t2:r6:c3",
+    "infy26c:p45:t2:r6:c4",
+    "infy26c:p45:t2:r6:c5",
+    "infy26c:p6:t1:r21:c3",
+    "infy26c:p6:t1:r21:c4"
+   ],
+   "baseline_b": {
+    "status": "answered",
+    "value": "9.774516060412678153584343757",
+    "unit": "percent",
+    "cells": [
+     "infy26c:p3:t1:r20:c3",
+     "infy26c:p3:t1:r19:c3",
+     "infy26c:p45:t1:r10:c2",
+     "infy26c:p3:t1:r20:c4"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "growth_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "answered",
+     "value": "9.774516060412678153584343757",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p3:t1:r20:c3",
+      "infy26c:p3:t1:r19:c3",
+      "infy26c:p45:t1:r10:c2",
+      "infy26c:p3:t1:r20:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "growth_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "answered",
+     "value": "9.774516060412678153584343757",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p3:t1:r20:c3",
+      "infy26c:p3:t1:r19:c3",
+      "infy26c:p45:t1:r10:c2",
+      "infy26c:p3:t1:r20:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "growth_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "answered",
+     "value": "9.774516060412678153584343757",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p3:t1:r20:c3",
+      "infy26c:p3:t1:r19:c3",
+      "infy26c:p45:t1:r10:c2",
+      "infy26c:p3:t1:r20:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "growth_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "answered",
+    "value": "9.77",
+    "unit": "percent",
+    "cells": [],
+    "notes": [],
+    "page": 3,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 2085
+   },
+   "baseline_a_reply": "WORKING: FY2025 profit before tax = 37,608 ; FY2026 profit before exceptional item = 41,284 (39,995 + 1,289) ; growth = (41,284‑37,608)/37,608 × 100 = 9.77%  \nSTATUS: ANSWER  \nVALUE: 9.77  \nUNIT: percent  \nPAGE: 3"
+  },
+  {
+   "id": "dev-D2",
+   "doc_id": "infy26c",
+   "question": "What share of FY2026 revenue did Infosys keep as free cash flow, meaning operating cash flow less capital expenditure?",
+   "asked_at": "2026-12-24T11:20:18+00:00",
+   "cellproof": {
+    "status": "verified",
+    "value": "17.49734116988525048978449482",
+    "unit": "percent",
+    "cells": [
+     "infy26c:p6:t1:r22:c3",
+     "infy26c:p6:t1:r24:c3",
+     "infy26c:p3:t1:r3:c3"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "share_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1169
+   },
+   "replies": [
+    {
+     "text": "fcf = free_cash_flow(operating_cash=cell(\"infy26c:p6:t1:r22:c3\"), capex=cell(\"infy26c:p6:t1:r24:c3\"))\nanswer = share_pct(part=fcf, whole=cell(\"infy26c:p3:t1:r3:c3\"))",
+     "model": "openai/gpt-oss-120b",
+     "input_tokens": 2517,
+     "output_tokens": 426
+    }
+   ],
+   "retrieved": [
+    "infy26c:p2:t1:r4:c3",
+    "infy26c:p3:t1:r19:c3",
+    "infy26c:p3:t1:r3:c3",
+    "infy26c:p6:t1:r10:c3",
+    "infy26c:p6:t1:r11:c3",
+    "infy26c:p6:t1:r12:c3",
+    "infy26c:p6:t1:r13:c3",
+    "infy26c:p6:t1:r14:c3",
+    "infy26c:p6:t1:r20:c3",
+    "infy26c:p6:t1:r22:c3",
+    "infy26c:p6:t1:r24:c3",
+    "infy26c:p6:t1:r28:c3",
+    "infy26c:p6:t1:r29:c3",
+    "infy26c:p6:t1:r34:c3",
+    "infy26c:p6:t1:r36:c3",
+    "infy26c:p6:t1:r37:c3",
+    "infy26c:p6:t1:r39:c3",
+    "infy26c:p6:t1:r3:c3",
+    "infy26c:p6:t1:r42:c3",
+    "infy26c:p6:t1:r50:c3",
+    "infy26c:p6:t1:r5:c3",
+    "infy26c:p6:t1:r6:c3",
+    "infy26c:p6:t1:r7:c3",
+    "infy26c:p6:t1:r8:c3",
+    "infy26c:p6:t1:r9:c3"
+   ],
+   "baseline_b": {
+    "status": "answered",
+    "value": "17.49734116988525048978449482",
+    "unit": "percent",
+    "cells": [
+     "infy26c:p6:t1:r22:c3",
+     "infy26c:p6:t1:r24:c3",
+     "infy26c:p3:t1:r3:c3"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "share_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "answered",
+     "value": "17.49734116988525048978449482",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p6:t1:r22:c3",
+      "infy26c:p6:t1:r24:c3",
+      "infy26c:p3:t1:r3:c3"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "share_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "answered",
+     "value": "17.49734116988525048978449482",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p6:t1:r22:c3",
+      "infy26c:p6:t1:r24:c3",
+      "infy26c:p3:t1:r3:c3"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "share_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "answered",
+     "value": "17.49734116988525048978449482",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p6:t1:r22:c3",
+      "infy26c:p6:t1:r24:c3",
+      "infy26c:p3:t1:r3:c3"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "share_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "answered",
+    "value": "17.47",
+    "unit": "percent",
+    "cells": [],
+    "notes": [],
+    "page": 6,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1742
+   },
+   "baseline_a_reply": "WORKING: Operating cash flow 33,986 (page 6) – Capex 2,727 (page 6) = 31,259; Revenue 1,78,650 (page 3); Share = 31,259 / 1,78,650 × 100 = 17.47%\nSTATUS: ANSWER\nVALUE: 17.47\nUNIT: percent\nPAGE: 6"
+  },
+  {
+   "id": "dev-D3",
+   "doc_id": "infy26c",
+   "question": "How much of the rise in Infosys's gratuity obligation in FY2026 came from the Labour Codes change?",
+   "asked_at": "2026-12-24T11:23:53+00:00",
+   "cellproof": {
+    "status": "verified",
+    "value": "75.75187969924812030075187970",
+    "unit": "percent",
+    "cells": [
+     "infy26c:p45:t1:r10:c2",
+     "infy26c:p45:t1:r14:c2",
+     "infy26c:p45:t1:r5:c2"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "share_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 3202
+   },
+   "replies": [
+    {
+     "text": "movement = movement(closing=cell(\"infy26c:p45:t1:r14:c2\"), opening=cell(\"infy26c:p45:t1:r5:c2\"))\nanswer = share_pct(part=cell(\"infy26c:p45:t1:r10:c2\"), whole=movement)",
+     "model": "openai/gpt-oss-120b",
+     "input_tokens": 3250,
+     "output_tokens": 637
+    },
+    {
+     "text": "move = movement(closing=cell(\"infy26c:p45:t1:r14:c2\"), opening=cell(\"infy26c:p45:t1:r5:c2\"))\nanswer = share_pct(part=cell(\"infy26c:p45:t1:r10:c2\"), whole=move)",
+     "model": "openai/gpt-oss-120b",
+     "input_tokens": 3286,
+     "output_tokens": 644
+    }
+   ],
+   "retrieved": [
+    "infy26c:p3:t1:r19:c3",
+    "infy26c:p41:t1:r12:c2",
+    "infy26c:p45:t1:r10:c2",
+    "infy26c:p45:t1:r10:c4",
+    "infy26c:p45:t1:r11:c2",
+    "infy26c:p45:t1:r11:c4",
+    "infy26c:p45:t1:r12:c2",
+    "infy26c:p45:t1:r12:c4",
+    "infy26c:p45:t1:r13:c2",
+    "infy26c:p45:t1:r13:c4",
+    "infy26c:p45:t1:r14:c2",
+    "infy26c:p45:t1:r14:c4",
+    "infy26c:p45:t1:r16:c2",
+    "infy26c:p45:t1:r16:c4",
+    "infy26c:p45:t1:r17:c2",
+    "infy26c:p45:t1:r17:c4",
+    "infy26c:p45:t1:r18:c2",
+    "infy26c:p45:t1:r18:c4",
+    "infy26c:p45:t1:r20:c2",
+    "infy26c:p45:t1:r20:c4",
+    "infy26c:p45:t1:r21:c2",
+    "infy26c:p45:t1:r21:c4",
+    "infy26c:p45:t1:r22:c2",
+    "infy26c:p45:t1:r22:c4",
+    "infy26c:p45:t1:r23:c2",
+    "infy26c:p45:t1:r23:c4",
+    "infy26c:p45:t1:r24:c2",
+    "infy26c:p45:t1:r24:c4",
+    "infy26c:p45:t1:r26:c2",
+    "infy26c:p45:t1:r26:c4",
+    "infy26c:p45:t1:r27:c2",
+    "infy26c:p45:t1:r27:c4",
+    "infy26c:p45:t1:r5:c2",
+    "infy26c:p45:t1:r5:c4",
+    "infy26c:p45:t1:r6:c2",
+    "infy26c:p45:t1:r6:c4",
+    "infy26c:p45:t1:r7:c2",
+    "infy26c:p45:t1:r7:c4",
+    "infy26c:p45:t1:r8:c2",
+    "infy26c:p45:t1:r8:c4",
+    "infy26c:p45:t1:r9:c2",
+    "infy26c:p45:t1:r9:c4",
+    "infy26c:p45:t2:r3:c2",
+    "infy26c:p45:t2:r3:c4",
+    "infy26c:p45:t2:r5:c2",
+    "infy26c:p45:t2:r5:c4",
+    "infy26c:p45:t2:r6:c2",
+    "infy26c:p45:t2:r6:c4"
+   ],
+   "baseline_b": {
+    "status": "refused",
+    "value": null,
+    "unit": null,
+    "cells": [],
+    "notes": [],
+    "page": null,
+    "function": null,
+    "gate": "G3",
+    "reason": "\"movement\" is the name of a function, so a result cannot use it.",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "refused",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": "G3",
+     "reason": "\"movement\" is the name of a function, so a result cannot use it.",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "refused",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": "G3",
+     "reason": "\"movement\" is the name of a function, so a result cannot use it.",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "refused",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": "G3",
+     "reason": "\"movement\" is the name of a function, so a result cannot use it.",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "answered",
+    "value": "1289",
+    "unit": "INR crore",
+    "cells": [],
+    "notes": [],
+    "page": 3,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1577
+   },
+   "baseline_a_reply": "WORKING: Gratuity obligation end FY2026 = 4,107 – Gratuity obligation end FY2025 = 2,511 → rise = 1,596 INR cr; Labour Codes impact (Exceptional item “Impact of Labour Codes”) = 1,289 INR cr  \nSTATUS: ANSWER\nVALUE: 1289\nUNIT: INR crore\nPAGE: 3"
+  },
+  {
+   "id": "dev-D4",
+   "doc_id": "infy26c",
+   "question": "What was Infosys's standalone revenue in FY2026?",
+   "asked_at": "2026-12-24T11:25:05+00:00",
+   "cellproof": {
+    "status": "refused",
+    "value": null,
+    "unit": null,
+    "cells": [],
+    "notes": [],
+    "page": null,
+    "function": null,
+    "gate": "G8",
+    "reason": "The question asks for standalone figures, but this filing has only consolidated figures.",
+    "no_program": false,
+    "latency_ms": 0
+   },
+   "replies": [],
+   "retrieved": [],
+   "baseline_b": {
+    "status": "refused",
+    "value": null,
+    "unit": null,
+    "cells": [],
+    "notes": [],
+    "page": null,
+    "function": null,
+    "gate": "G8",
+    "reason": "The question asks for standalone figures, but this filing has only consolidated figures.",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "refused",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": "G8",
+     "reason": "The question asks for standalone figures, but this filing has only consolidated figures.",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "refused",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": "G8",
+     "reason": "The question asks for standalone figures, but this filing has only consolidated figures.",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "refused",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": "G8",
+     "reason": "The question asks for standalone figures, but this filing has only consolidated figures.",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "refused",
+    "value": null,
+    "unit": null,
+    "cells": [],
+    "notes": [],
+    "page": null,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 812
+   },
+   "baseline_a_reply": "WORKING: NONE\nSTATUS: NOT_IN_FILING\nVALUE: NONE\nUNIT: NONE\nPAGE: NONE"
+  },
+  {
+   "id": "dev-D5",
+   "doc_id": "infy26c",
+   "question": "What is Profit for the year?",
+   "asked_at": "2026-12-24T11:27:26+00:00",
+   "cellproof": {
+    "status": "verified",
+    "value": "29474",
+    "unit": "INR crore",
+    "cells": [
+     "infy26c:p3:t1:r24:c3"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "value",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 664
+   },
+   "replies": [
+    {
+     "text": "answer = value(of=cell(\"infy26c:p3:t1:r24:c3\"))",
+     "model": "openai/gpt-oss-120b",
+     "input_tokens": 2526,
+     "output_tokens": 150
+    }
+   ],
+   "retrieved": [
+    "infy26c:p2:t1:r13:c3",
+    "infy26c:p2:t1:r14:c3",
+    "infy26c:p2:t1:r24:c3",
+    "infy26c:p2:t1:r40:c3",
+    "infy26c:p2:t1:r50:c3",
+    "infy26c:p3:t1:r17:c3",
+    "infy26c:p3:t1:r19:c3",
+    "infy26c:p3:t1:r20:c3",
+    "infy26c:p3:t1:r22:c3",
+    "infy26c:p3:t1:r23:c3",
+    "infy26c:p3:t1:r24:c3",
+    "infy26c:p3:t1:r27:c3",
+    "infy26c:p3:t1:r33:c3",
+    "infy26c:p3:t1:r35:c3",
+    "infy26c:p3:t1:r36:c3",
+    "infy26c:p3:t1:r4:c3",
+    "infy26c:p41:t1:r18:c2",
+    "infy26c:p45:t2:r4:c2",
+    "infy26c:p45:t2:r4:c4",
+    "infy26c:p45:t2:r6:c2",
+    "infy26c:p45:t2:r6:c4",
+    "infy26c:p45:t3:r6:c2",
+    "infy26c:p45:t3:r6:c4",
+    "infy26c:p6:t1:r12:c3",
+    "infy26c:p6:t1:r13:c3",
+    "infy26c:p6:t1:r21:c3",
+    "infy26c:p6:t1:r3:c3",
+    "infy26c:p6:t1:r5:c3"
+   ],
+   "baseline_b": {
+    "status": "answered",
+    "value": "29474",
+    "unit": "INR crore",
+    "cells": [
+     "infy26c:p3:t1:r24:c3"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "value",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "answered",
+     "value": "29474",
+     "unit": "INR crore",
+     "cells": [
+      "infy26c:p3:t1:r24:c3"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "value",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "answered",
+     "value": "29474",
+     "unit": "INR crore",
+     "cells": [
+      "infy26c:p3:t1:r24:c3"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "value",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "answered",
+     "value": "29474",
+     "unit": "INR crore",
+     "cells": [
+      "infy26c:p3:t1:r24:c3"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "value",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "answered",
+    "value": "29474",
+    "unit": "INR crore",
+    "cells": [],
+    "notes": [],
+    "page": 3,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1227
+   },
+   "baseline_a_reply": "WORKING: Profit for the year 2026 = 29,474 INR crore  \nSTATUS: ANSWER  \nVALUE: 29474  \nUNIT: INR crore  \nPAGE: 3"
+  },
+  {
+   "id": "dev-D6",
+   "doc_id": "infy26c",
+   "question": "By how much did profit for the year grow in FY2026?",
+   "asked_at": "2026-12-24T11:29:49+00:00",
+   "cellproof": {
+    "status": "warning",
+    "value": "10.18317757009345794392523364",
+    "unit": "percent",
+    "cells": [
+     "infy26c:p3:t1:r24:c3",
+     "infy26c:p3:t1:r24:c4"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "growth_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1548
+   },
+   "replies": [
+    {
+     "text": "answer = growth_pct(current=cell(\"infy26c:p3:t1:r24:c3\"), previous=cell(\"infy26c:p3:t1:r24:c4\"))",
+     "model": "openai/gpt-oss-120b",
+     "input_tokens": 3222,
+     "output_tokens": 554
+    }
+   ],
+   "retrieved": [
+    "infy26c:p2:t1:r13:c3",
+    "infy26c:p2:t1:r13:c4",
+    "infy26c:p2:t1:r14:c3",
+    "infy26c:p2:t1:r14:c4",
+    "infy26c:p2:t1:r24:c3",
+    "infy26c:p2:t1:r24:c4",
+    "infy26c:p2:t1:r50:c3",
+    "infy26c:p2:t1:r50:c4",
+    "infy26c:p3:t1:r17:c3",
+    "infy26c:p3:t1:r17:c4",
+    "infy26c:p3:t1:r19:c3",
+    "infy26c:p3:t1:r19:c4",
+    "infy26c:p3:t1:r20:c3",
+    "infy26c:p3:t1:r20:c4",
+    "infy26c:p3:t1:r22:c3",
+    "infy26c:p3:t1:r22:c4",
+    "infy26c:p3:t1:r23:c3",
+    "infy26c:p3:t1:r23:c4",
+    "infy26c:p3:t1:r24:c3",
+    "infy26c:p3:t1:r24:c4",
+    "infy26c:p3:t1:r27:c3",
+    "infy26c:p3:t1:r27:c4",
+    "infy26c:p3:t1:r28:c3",
+    "infy26c:p3:t1:r28:c4",
+    "infy26c:p3:t1:r33:c3",
+    "infy26c:p3:t1:r33:c4",
+    "infy26c:p3:t1:r35:c3",
+    "infy26c:p3:t1:r35:c4",
+    "infy26c:p3:t1:r4:c3",
+    "infy26c:p3:t1:r4:c4",
+    "infy26c:p41:t1:r18:c2",
+    "infy26c:p41:t1:r18:c3",
+    "infy26c:p45:t2:r4:c2",
+    "infy26c:p45:t2:r4:c3",
+    "infy26c:p45:t2:r4:c4",
+    "infy26c:p45:t2:r4:c5",
+    "infy26c:p45:t2:r6:c2",
+    "infy26c:p45:t2:r6:c3",
+    "infy26c:p45:t2:r6:c4",
+    "infy26c:p45:t2:r6:c5",
+    "infy26c:p6:t1:r12:c3",
+    "infy26c:p6:t1:r12:c4",
+    "infy26c:p6:t1:r13:c3",
+    "infy26c:p6:t1:r13:c4",
+    "infy26c:p6:t1:r21:c3",
+    "infy26c:p6:t1:r21:c4",
+    "infy26c:p6:t1:r3:c3",
+    "infy26c:p6:t1:r3:c4",
+    "infy26c:p6:t1:r5:c3",
+    "infy26c:p6:t1:r5:c4"
+   ],
+   "baseline_b": {
+    "status": "answered",
+    "value": "10.18317757009345794392523364",
+    "unit": "percent",
+    "cells": [
+     "infy26c:p3:t1:r24:c3",
+     "infy26c:p3:t1:r24:c4"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "growth_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "answered",
+     "value": "10.18317757009345794392523364",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p3:t1:r24:c3",
+      "infy26c:p3:t1:r24:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "growth_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "answered",
+     "value": "10.18317757009345794392523364",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p3:t1:r24:c3",
+      "infy26c:p3:t1:r24:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "growth_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "answered",
+     "value": "10.18317757009345794392523364",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p3:t1:r24:c3",
+      "infy26c:p3:t1:r24:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "growth_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "answered",
+    "value": "2724",
+    "unit": "INR crore",
+    "cells": [],
+    "notes": [],
+    "page": 3,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1345
+   },
+   "baseline_a_reply": "WORKING: 29,474 - 26,750 = 2,724\nSTATUS: ANSWER\nVALUE: 2724\nUNIT: INR crore\nPAGE: 3"
+  },
+  {
+   "id": "dev-D7",
+   "doc_id": "infy26c",
+   "question": "What percentage of Infosys's total income was contributed by other income, net, in FY2026?",
+   "asked_at": "2026-12-24T11:32:11+00:00",
+   "cellproof": {
+    "status": "verified",
+    "value": "2.362110049625079247097916621",
+    "unit": "percent",
+    "cells": [
+     "infy26c:p3:t1:r4:c3",
+     "infy26c:p3:t1:r5:c3"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "share_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 862
+   },
+   "replies": [
+    {
+     "text": "answer = share_pct(part=cell(\"infy26c:p3:t1:r4:c3\"), whole=cell(\"infy26c:p3:t1:r5:c3\"))",
+     "model": "openai/gpt-oss-120b",
+     "input_tokens": 2456,
+     "output_tokens": 296
+    }
+   ],
+   "retrieved": [
+    "infy26c:p2:t1:r16:c3",
+    "infy26c:p2:t1:r26:c3",
+    "infy26c:p2:t1:r27:c3",
+    "infy26c:p2:t1:r32:c3",
+    "infy26c:p2:t1:r34:c3",
+    "infy26c:p2:t1:r42:c3",
+    "infy26c:p2:t1:r51:c3",
+    "infy26c:p2:t1:r52:c3",
+    "infy26c:p3:t1:r16:c3",
+    "infy26c:p3:t1:r19:c3",
+    "infy26c:p3:t1:r27:c3",
+    "infy26c:p3:t1:r28:c3",
+    "infy26c:p3:t1:r29:c3",
+    "infy26c:p3:t1:r32:c3",
+    "infy26c:p3:t1:r33:c3",
+    "infy26c:p3:t1:r34:c3",
+    "infy26c:p3:t1:r35:c3",
+    "infy26c:p3:t1:r36:c3",
+    "infy26c:p3:t1:r42:c3",
+    "infy26c:p3:t1:r43:c3",
+    "infy26c:p3:t1:r44:c3",
+    "infy26c:p3:t1:r4:c3",
+    "infy26c:p3:t1:r5:c3",
+    "infy26c:p45:t3:r7:c2",
+    "infy26c:p45:t3:r7:c4",
+    "infy26c:p6:t1:r21:c3"
+   ],
+   "baseline_b": {
+    "status": "answered",
+    "value": "2.362110049625079247097916621",
+    "unit": "percent",
+    "cells": [
+     "infy26c:p3:t1:r4:c3",
+     "infy26c:p3:t1:r5:c3"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "share_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "answered",
+     "value": "2.362110049625079247097916621",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p3:t1:r4:c3",
+      "infy26c:p3:t1:r5:c3"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "share_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "answered",
+     "value": "2.362110049625079247097916621",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p3:t1:r4:c3",
+      "infy26c:p3:t1:r5:c3"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "share_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "answered",
+     "value": "2.362110049625079247097916621",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p3:t1:r4:c3",
+      "infy26c:p3:t1:r5:c3"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "share_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "answered",
+    "value": "2.36",
+    "unit": "percent",
+    "cells": [],
+    "notes": [],
+    "page": 3,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1341
+   },
+   "baseline_a_reply": "WORKING: other income net = 4,322 ; total income = 1,82,972 ; (4,322 / 1,82,972) × 100 = 2.36%\nSTATUS: ANSWER\nVALUE: 2.36\nUNIT: percent\nPAGE: 3"
+  },
+  {
+   "id": "dev-D8",
+   "doc_id": "infy26c",
+   "question": "What was Infosys's total income in FY2026?",
+   "asked_at": "2026-12-24T11:34:34+00:00",
+   "cellproof": {
+    "status": "verified",
+    "value": "182972",
+    "unit": "INR crore",
+    "cells": [
+     "infy26c:p3:t1:r5:c3"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "value",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 857
+   },
+   "replies": [
+    {
+     "text": "answer = value(of=cell(\"infy26c:p3:t1:r5:c3\"))",
+     "model": "openai/gpt-oss-120b",
+     "input_tokens": 2358,
+     "output_tokens": 162
+    }
+   ],
+   "retrieved": [
+    "infy26c:p2:t1:r14:c3",
+    "infy26c:p2:t1:r16:c3",
+    "infy26c:p2:t1:r24:c3",
+    "infy26c:p2:t1:r26:c3",
+    "infy26c:p2:t1:r27:c3",
+    "infy26c:p2:t1:r32:c3",
+    "infy26c:p2:t1:r34:c3",
+    "infy26c:p2:t1:r42:c3",
+    "infy26c:p2:t1:r50:c3",
+    "infy26c:p2:t1:r51:c3",
+    "infy26c:p2:t1:r52:c3",
+    "infy26c:p3:t1:r16:c3",
+    "infy26c:p3:t1:r19:c3",
+    "infy26c:p3:t1:r28:c3",
+    "infy26c:p3:t1:r29:c3",
+    "infy26c:p3:t1:r34:c3",
+    "infy26c:p3:t1:r35:c3",
+    "infy26c:p3:t1:r36:c3",
+    "infy26c:p3:t1:r42:c3",
+    "infy26c:p3:t1:r43:c3",
+    "infy26c:p3:t1:r44:c3",
+    "infy26c:p3:t1:r4:c3",
+    "infy26c:p3:t1:r5:c3",
+    "infy26c:p6:t1:r21:c3",
+    "infy26c:p6:t1:r5:c3"
+   ],
+   "baseline_b": {
+    "status": "answered",
+    "value": "182972",
+    "unit": "INR crore",
+    "cells": [
+     "infy26c:p3:t1:r5:c3"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "value",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "answered",
+     "value": "182972",
+     "unit": "INR crore",
+     "cells": [
+      "infy26c:p3:t1:r5:c3"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "value",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "answered",
+     "value": "182972",
+     "unit": "INR crore",
+     "cells": [
+      "infy26c:p3:t1:r5:c3"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "value",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "answered",
+     "value": "182972",
+     "unit": "INR crore",
+     "cells": [
+      "infy26c:p3:t1:r5:c3"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "value",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "answered",
+    "value": "182972",
+    "unit": "INR crore",
+    "cells": [],
+    "notes": [],
+    "page": 3,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1212
+   },
+   "baseline_a_reply": "WORKING: Total income FY2026 = 1,82,972 INR crore (page 3)  \nSTATUS: ANSWER  \nVALUE: 182972  \nUNIT: INR crore  \nPAGE: 3"
+  }
+ ]
+}

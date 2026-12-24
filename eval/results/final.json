@@ -1,0 +1,307 @@
+{
+ "measured": true,
+ "run_at": "2026-12-24T13:33:39+00:00",
+ "commit": "3cb8e85",
+ "model": "openai/gpt-oss-120b",
+ "note": "Baseline A searches the page text and lets the same model calculate. It cites no cells, so its verified accuracy counts only the status and the value, which is an easier test. Baseline B runs CellProof's first program with checks G4 to G8 off and no second try. 2 of the 14 questions were known in advance. CellProof stopped before it asked the model on 5 of 14 questions (L1, L5, L9, L10, T2). Baseline B refused L1, L5, L10 too, because it keeps the rules that read the question. For the same reason it asked for a choice on L9. On T2 CellProof was stopped by a check that is off in Baseline B. No program was written, so Baseline B had nothing to run, and this is counted as a refusal.",
+ "systems": [
+  {
+   "name": "cellproof",
+   "sets": [
+    {
+     "set": "all",
+     "metrics": {
+      "verified_answer_accuracy": {
+       "numerator": 9,
+       "denominator": 14
+      },
+      "wrong_answers_shown": {
+       "numerator": 0,
+       "denominator": 14
+      },
+      "numerical_accuracy": {
+       "numerator": 8,
+       "denominator": 11
+      },
+      "citation_precision": {
+       "numerator": 18,
+       "denominator": 18
+      },
+      "citation_recall": {
+       "numerator": 18,
+       "denominator": 23
+      },
+      "correct_refusals": {
+       "numerator": 3,
+       "denominator": 3
+      },
+      "wrong_refusals": {
+       "numerator": 3,
+       "denominator": 11
+      }
+     }
+    },
+    {
+     "set": "locked",
+     "metrics": {
+      "verified_answer_accuracy": {
+       "numerator": 5,
+       "denominator": 10
+      },
+      "wrong_answers_shown": {
+       "numerator": 0,
+       "denominator": 10
+      },
+      "numerical_accuracy": {
+       "numerator": 5,
+       "denominator": 8
+      },
+      "citation_precision": {
+       "numerator": 9,
+       "denominator": 9
+      },
+      "citation_recall": {
+       "numerator": 9,
+       "denominator": 14
+      },
+      "correct_refusals": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "wrong_refusals": {
+       "numerator": 3,
+       "denominator": 8
+      }
+     }
+    },
+    {
+     "set": "unseen",
+     "metrics": {
+      "verified_answer_accuracy": {
+       "numerator": 4,
+       "denominator": 4
+      },
+      "wrong_answers_shown": {
+       "numerator": 0,
+       "denominator": 4
+      },
+      "numerical_accuracy": {
+       "numerator": 3,
+       "denominator": 3
+      },
+      "citation_precision": {
+       "numerator": 9,
+       "denominator": 9
+      },
+      "citation_recall": {
+       "numerator": 9,
+       "denominator": 9
+      },
+      "correct_refusals": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "wrong_refusals": {
+       "numerator": 0,
+       "denominator": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "baseline_a",
+   "sets": [
+    {
+     "set": "all",
+     "metrics": {
+      "verified_answer_accuracy": {
+       "numerator": 12,
+       "denominator": 14
+      },
+      "wrong_answers_shown": {
+       "numerator": 2,
+       "denominator": 14
+      },
+      "numerical_accuracy": {
+       "numerator": 11,
+       "denominator": 11
+      },
+      "correct_refusals": {
+       "numerator": 1,
+       "denominator": 3
+      },
+      "wrong_refusals": {
+       "numerator": 0,
+       "denominator": 11
+      }
+     }
+    },
+    {
+     "set": "locked",
+     "metrics": {
+      "verified_answer_accuracy": {
+       "numerator": 9,
+       "denominator": 10
+      },
+      "wrong_answers_shown": {
+       "numerator": 1,
+       "denominator": 10
+      },
+      "numerical_accuracy": {
+       "numerator": 8,
+       "denominator": 8
+      },
+      "correct_refusals": {
+       "numerator": 1,
+       "denominator": 2
+      },
+      "wrong_refusals": {
+       "numerator": 0,
+       "denominator": 8
+      }
+     }
+    },
+    {
+     "set": "unseen",
+     "metrics": {
+      "verified_answer_accuracy": {
+       "numerator": 3,
+       "denominator": 4
+      },
+      "wrong_answers_shown": {
+       "numerator": 1,
+       "denominator": 4
+      },
+      "numerical_accuracy": {
+       "numerator": 3,
+       "denominator": 3
+      },
+      "correct_refusals": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "wrong_refusals": {
+       "numerator": 0,
+       "denominator": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "baseline_b",
+   "sets": [
+    {
+     "set": "all",
+     "metrics": {
+      "verified_answer_accuracy": {
+       "numerator": 9,
+       "denominator": 14
+      },
+      "wrong_answers_shown": {
+       "numerator": 0,
+       "denominator": 14
+      },
+      "numerical_accuracy": {
+       "numerator": 9,
+       "denominator": 11
+      },
+      "citation_precision": {
+       "numerator": 20,
+       "denominator": 20
+      },
+      "citation_recall": {
+       "numerator": 20,
+       "denominator": 23
+      },
+      "correct_refusals": {
+       "numerator": 3,
+       "denominator": 3
+      },
+      "wrong_refusals": {
+       "numerator": 2,
+       "denominator": 11
+      }
+     }
+    },
+    {
+     "set": "locked",
+     "metrics": {
+      "verified_answer_accuracy": {
+       "numerator": 6,
+       "denominator": 10
+      },
+      "wrong_answers_shown": {
+       "numerator": 0,
+       "denominator": 10
+      },
+      "numerical_accuracy": {
+       "numerator": 6,
+       "denominator": 8
+      },
+      "citation_precision": {
+       "numerator": 11,
+       "denominator": 11
+      },
+      "citation_recall": {
+       "numerator": 11,
+       "denominator": 14
+      },
+      "correct_refusals": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "wrong_refusals": {
+       "numerator": 2,
+       "denominator": 8
+      }
+     }
+    },
+    {
+     "set": "unseen",
+     "metrics": {
+      "verified_answer_accuracy": {
+       "numerator": 3,
+       "denominator": 4
+      },
+      "wrong_answers_shown": {
+       "numerator": 0,
+       "denominator": 4
+      },
+      "numerical_accuracy": {
+       "numerator": 3,
+       "denominator": 3
+      },
+      "citation_precision": {
+       "numerator": 9,
+       "denominator": 9
+      },
+      "citation_recall": {
+       "numerator": 9,
+       "denominator": 9
+      },
+      "correct_refusals": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "wrong_refusals": {
+       "numerator": 0,
+       "denominator": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "failures": [
+  {
+   "group": "wrong refusal",
+   "count": 5
+  }
+ ],
+ "faults": {
+  "caught": 120,
+  "total": 120
+ }
+}

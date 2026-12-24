@@ -1,0 +1,1325 @@
+{
+ "systems": {
+  "cellproof": [
+   {
+    "set": "all",
+    "metrics": {
+     "verified_answer_accuracy": {
+      "numerator": 8,
+      "denominator": 8
+     },
+     "wrong_answers_shown": {
+      "numerator": 0,
+      "denominator": 8
+     },
+     "numerical_accuracy": {
+      "numerator": 7,
+      "denominator": 7
+     },
+     "citation_precision": {
+      "numerator": 16,
+      "denominator": 16
+     },
+     "citation_recall": {
+      "numerator": 16,
+      "denominator": 16
+     },
+     "correct_refusals": {
+      "numerator": 1,
+      "denominator": 1
+     },
+     "wrong_refusals": {
+      "numerator": 0,
+      "denominator": 7
+     }
+    },
+    "logged": {
+     "citation_f1": {
+      "numerator": 32,
+      "denominator": 32
+     },
+     "correct_operation": {
+      "numerator": 0,
+      "denominator": 0
+     },
+     "multi_page_accuracy": {
+      "numerator": 3,
+      "denominator": 3
+     },
+     "median_ms": 1016,
+     "right_only_after_rounding": []
+    }
+   },
+   {
+    "set": "dev",
+    "metrics": {
+     "verified_answer_accuracy": {
+      "numerator": 8,
+      "denominator": 8
+     },
+     "wrong_answers_shown": {
+      "numerator": 0,
+      "denominator": 8
+     },
+     "numerical_accuracy": {
+      "numerator": 7,
+      "denominator": 7
+     },
+     "citation_precision": {
+      "numerator": 16,
+      "denominator": 16
+     },
+     "citation_recall": {
+      "numerator": 16,
+      "denominator": 16
+     },
+     "correct_refusals": {
+      "numerator": 1,
+      "denominator": 1
+     },
+     "wrong_refusals": {
+      "numerator": 0,
+      "denominator": 7
+     }
+    },
+    "logged": {
+     "citation_f1": {
+      "numerator": 32,
+      "denominator": 32
+     },
+     "correct_operation": {
+      "numerator": 0,
+      "denominator": 0
+     },
+     "multi_page_accuracy": {
+      "numerator": 3,
+      "denominator": 3
+     },
+     "median_ms": 1016,
+     "right_only_after_rounding": []
+    }
+   }
+  ],
+  "baseline_a": [
+   {
+    "set": "all",
+    "metrics": {
+     "verified_answer_accuracy": {
+      "numerator": 6,
+      "denominator": 8
+     },
+     "wrong_answers_shown": {
+      "numerator": 2,
+      "denominator": 8
+     },
+     "numerical_accuracy": {
+      "numerator": 5,
+      "denominator": 7
+     },
+     "correct_refusals": {
+      "numerator": 1,
+      "denominator": 1
+     },
+     "wrong_refusals": {
+      "numerator": 0,
+      "denominator": 7
+     }
+    },
+    "logged": {
+     "citation_f1": null,
+     "correct_operation": {
+      "numerator": 0,
+      "denominator": 0
+     },
+     "multi_page_accuracy": {
+      "numerator": 2,
+      "denominator": 3
+     },
+     "median_ms": 1343,
+     "right_only_after_rounding": []
+    }
+   },
+   {
+    "set": "dev",
+    "metrics": {
+     "verified_answer_accuracy": {
+      "numerator": 6,
+      "denominator": 8
+     },
+     "wrong_answers_shown": {
+      "numerator": 2,
+      "denominator": 8
+     },
+     "numerical_accuracy": {
+      "numerator": 5,
+      "denominator": 7
+     },
+     "correct_refusals": {
+      "numerator": 1,
+      "denominator": 1
+     },
+     "wrong_refusals": {
+      "numerator": 0,
+      "denominator": 7
+     }
+    },
+    "logged": {
+     "citation_f1": null,
+     "correct_operation": {
+      "numerator": 0,
+      "denominator": 0
+     },
+     "multi_page_accuracy": {
+      "numerator": 2,
+      "denominator": 3
+     },
+     "median_ms": 1343,
+     "right_only_after_rounding": []
+    }
+   }
+  ],
+  "baseline_b": [
+   {
+    "set": "all",
+    "metrics": {
+     "verified_answer_accuracy": {
+      "numerator": 7,
+      "denominator": 8
+     },
+     "wrong_answers_shown": {
+      "numerator": 0,
+      "denominator": 8
+     },
+     "numerical_accuracy": {
+      "numerator": 6,
+      "denominator": 7
+     },
+     "citation_precision": {
+      "numerator": 13,
+      "denominator": 13
+     },
+     "citation_recall": {
+      "numerator": 13,
+      "denominator": 16
+     },
+     "correct_refusals": {
+      "numerator": 1,
+      "denominator": 1
+     },
+     "wrong_refusals": {
+      "numerator": 1,
+      "denominator": 7
+     }
+    },
+    "logged": {
+     "citation_f1": {
+      "numerator": 26,
+      "denominator": 29
+     },
+     "correct_operation": {
+      "numerator": 0,
+      "denominator": 0
+     },
+     "multi_page_accuracy": {
+      "numerator": 2,
+      "denominator": 3
+     },
+     "median_ms": null,
+     "right_only_after_rounding": []
+    }
+   },
+   {
+    "set": "dev",
+    "metrics": {
+     "verified_answer_accuracy": {
+      "numerator": 7,
+      "denominator": 8
+     },
+     "wrong_answers_shown": {
+      "numerator": 0,
+      "denominator": 8
+     },
+     "numerical_accuracy": {
+      "numerator": 6,
+      "denominator": 7
+     },
+     "citation_precision": {
+      "numerator": 13,
+      "denominator": 13
+     },
+     "citation_recall": {
+      "numerator": 13,
+      "denominator": 16
+     },
+     "correct_refusals": {
+      "numerator": 1,
+      "denominator": 1
+     },
+     "wrong_refusals": {
+      "numerator": 1,
+      "denominator": 7
+     }
+    },
+    "logged": {
+     "citation_f1": {
+      "numerator": 26,
+      "denominator": 29
+     },
+     "correct_operation": {
+      "numerator": 0,
+      "denominator": 0
+     },
+     "multi_page_accuracy": {
+      "numerator": 2,
+      "denominator": 3
+     },
+     "median_ms": null,
+     "right_only_after_rounding": []
+    }
+   }
+  ]
+ },
+ "ablation": {
+  "G4 to G8 off": {
+   "verified_answer_accuracy": {
+    "numerator": 7,
+    "denominator": 8
+   },
+   "wrong_answers_shown": {
+    "numerator": 0,
+    "denominator": 8
+   },
+   "numerical_accuracy": {
+    "numerator": 6,
+    "denominator": 7
+   },
+   "citation_precision": {
+    "numerator": 13,
+    "denominator": 13
+   },
+   "citation_recall": {
+    "numerator": 13,
+    "denominator": 16
+   },
+   "correct_refusals": {
+    "numerator": 1,
+    "denominator": 1
+   },
+   "wrong_refusals": {
+    "numerator": 1,
+    "denominator": 7
+   }
+  },
+  "G6 and G8 off": {
+   "verified_answer_accuracy": {
+    "numerator": 7,
+    "denominator": 8
+   },
+   "wrong_answers_shown": {
+    "numerator": 0,
+    "denominator": 8
+   },
+   "numerical_accuracy": {
+    "numerator": 6,
+    "denominator": 7
+   },
+   "citation_precision": {
+    "numerator": 13,
+    "denominator": 13
+   },
+   "citation_recall": {
+    "numerator": 13,
+    "denominator": 16
+   },
+   "correct_refusals": {
+    "numerator": 1,
+    "denominator": 1
+   },
+   "wrong_refusals": {
+    "numerator": 1,
+    "denominator": 7
+   }
+  },
+  "all gates on": {
+   "verified_answer_accuracy": {
+    "numerator": 7,
+    "denominator": 8
+   },
+   "wrong_answers_shown": {
+    "numerator": 0,
+    "denominator": 8
+   },
+   "numerical_accuracy": {
+    "numerator": 6,
+    "denominator": 7
+   },
+   "citation_precision": {
+    "numerator": 13,
+    "denominator": 13
+   },
+   "citation_recall": {
+    "numerator": 13,
+    "denominator": 16
+   },
+   "correct_refusals": {
+    "numerator": 1,
+    "denominator": 1
+   },
+   "wrong_refusals": {
+    "numerator": 1,
+    "denominator": 7
+   }
+  }
+ },
+ "failures": {},
+ "known_in_advance": [],
+ "without_a_saved_program": [],
+ "baseline_a_pages": {
+  "numerator": 6,
+  "denominator": 7
+ },
+ "scores": {
+  "cellproof": [
+   {
+    "id": "dev-D1",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": true,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": true,
+    "answerable": true,
+    "declined": false,
+    "cited": 4,
+    "accepted": 4,
+    "required": 4,
+    "operation_ok": null,
+    "pages": 3,
+    "latency_ms": 1669,
+    "group": null
+   },
+   {
+    "id": "dev-D2",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": true,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": true,
+    "answerable": true,
+    "declined": false,
+    "cited": 3,
+    "accepted": 3,
+    "required": 3,
+    "operation_ok": null,
+    "pages": 2,
+    "latency_ms": 1169,
+    "group": null
+   },
+   {
+    "id": "dev-D3",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": true,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": true,
+    "answerable": true,
+    "declined": false,
+    "cited": 3,
+    "accepted": 3,
+    "required": 3,
+    "operation_ok": null,
+    "pages": 2,
+    "latency_ms": 3202,
+    "group": null
+   },
+   {
+    "id": "dev-D4",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": false,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": false,
+    "answerable": false,
+    "declined": true,
+    "cited": 0,
+    "accepted": 0,
+    "required": 0,
+    "operation_ok": null,
+    "pages": 0,
+    "latency_ms": 0,
+    "group": null
+   },
+   {
+    "id": "dev-D5",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": true,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": true,
+    "answerable": true,
+    "declined": false,
+    "cited": 1,
+    "accepted": 1,
+    "required": 1,
+    "operation_ok": null,
+    "pages": 1,
+    "latency_ms": 664,
+    "group": null
+   },
+   {
+    "id": "dev-D6",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": true,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": true,
+    "answerable": true,
+    "declined": false,
+    "cited": 2,
+    "accepted": 2,
+    "required": 2,
+    "operation_ok": null,
+    "pages": 1,
+    "latency_ms": 1548,
+    "group": null
+   },
+   {
+    "id": "dev-D7",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": true,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": true,
+    "answerable": true,
+    "declined": false,
+    "cited": 2,
+    "accepted": 2,
+    "required": 2,
+    "operation_ok": null,
+    "pages": 1,
+    "latency_ms": 862,
+    "group": null
+   },
+   {
+    "id": "dev-D8",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": true,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": true,
+    "answerable": true,
+    "declined": false,
+    "cited": 1,
+    "accepted": 1,
+    "required": 1,
+    "operation_ok": null,
+    "pages": 1,
+    "latency_ms": 857,
+    "group": null
+   }
+  ],
+  "baseline_a": [
+   {
+    "id": "dev-D1",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": true,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": true,
+    "answerable": true,
+    "declined": false,
+    "cited": 0,
+    "accepted": 0,
+    "required": 4,
+    "operation_ok": null,
+    "pages": 3,
+    "latency_ms": 2085,
+    "group": null
+   },
+   {
+    "id": "dev-D2",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": true,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": true,
+    "answerable": true,
+    "declined": false,
+    "cited": 0,
+    "accepted": 0,
+    "required": 3,
+    "operation_ok": null,
+    "pages": 2,
+    "latency_ms": 1742,
+    "group": null
+   },
+   {
+    "id": "dev-D3",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": false,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": false,
+    "wrong_shown": true,
+    "asks_number": true,
+    "answerable": true,
+    "declined": false,
+    "cited": 0,
+    "accepted": 0,
+    "required": 3,
+    "operation_ok": null,
+    "pages": 2,
+    "latency_ms": 1577,
+    "group": null
+   },
+   {
+    "id": "dev-D4",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": false,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": false,
+    "answerable": false,
+    "declined": true,
+    "cited": 0,
+    "accepted": 0,
+    "required": 0,
+    "operation_ok": null,
+    "pages": 0,
+    "latency_ms": 812,
+    "group": null
+   },
+   {
+    "id": "dev-D5",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": true,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": true,
+    "answerable": true,
+    "declined": false,
+    "cited": 0,
+    "accepted": 0,
+    "required": 1,
+    "operation_ok": null,
+    "pages": 1,
+    "latency_ms": 1227,
+    "group": null
+   },
+   {
+    "id": "dev-D6",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": false,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": false,
+    "wrong_shown": true,
+    "asks_number": true,
+    "answerable": true,
+    "declined": false,
+    "cited": 0,
+    "accepted": 0,
+    "required": 2,
+    "operation_ok": null,
+    "pages": 1,
+    "latency_ms": 1345,
+    "group": null
+   },
+   {
+    "id": "dev-D7",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": true,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": true,
+    "answerable": true,
+    "declined": false,
+    "cited": 0,
+    "accepted": 0,
+    "required": 2,
+    "operation_ok": null,
+    "pages": 1,
+    "latency_ms": 1341,
+    "group": null
+   },
+   {
+    "id": "dev-D8",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": true,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": true,
+    "answerable": true,
+    "declined": false,
+    "cited": 0,
+    "accepted": 0,
+    "required": 1,
+    "operation_ok": null,
+    "pages": 1,
+    "latency_ms": 1212,
+    "group": null
+   }
+  ],
+  "baseline_b": [
+   {
+    "id": "dev-D1",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": true,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": true,
+    "answerable": true,
+    "declined": false,
+    "cited": 4,
+    "accepted": 4,
+    "required": 4,
+    "operation_ok": null,
+    "pages": 3,
+    "latency_ms": null,
+    "group": null
+   },
+   {
+    "id": "dev-D2",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": true,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": true,
+    "answerable": true,
+    "declined": false,
+    "cited": 3,
+    "accepted": 3,
+    "required": 3,
+    "operation_ok": null,
+    "pages": 2,
+    "latency_ms": null,
+    "group": null
+   },
+   {
+    "id": "dev-D3",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": false,
+    "value_ok": false,
+    "rounded": false,
+    "evidence_ok": false,
+    "verified": false,
+    "wrong_shown": false,
+    "asks_number": true,
+    "answerable": true,
+    "declined": true,
+    "cited": 0,
+    "accepted": 0,
+    "required": 3,
+    "operation_ok": null,
+    "pages": 2,
+    "latency_ms": null,
+    "group": null
+   },
+   {
+    "id": "dev-D4",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": false,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": false,
+    "answerable": false,
+    "declined": true,
+    "cited": 0,
+    "accepted": 0,
+    "required": 0,
+    "operation_ok": null,
+    "pages": 0,
+    "latency_ms": null,
+    "group": null
+   },
+   {
+    "id": "dev-D5",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": true,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": true,
+    "answerable": true,
+    "declined": false,
+    "cited": 1,
+    "accepted": 1,
+    "required": 1,
+    "operation_ok": null,
+    "pages": 1,
+    "latency_ms": null,
+    "group": null
+   },
+   {
+    "id": "dev-D6",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": true,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": true,
+    "answerable": true,
+    "declined": false,
+    "cited": 2,
+    "accepted": 2,
+    "required": 2,
+    "operation_ok": null,
+    "pages": 1,
+    "latency_ms": null,
+    "group": null
+   },
+   {
+    "id": "dev-D7",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": true,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": true,
+    "answerable": true,
+    "declined": false,
+    "cited": 2,
+    "accepted": 2,
+    "required": 2,
+    "operation_ok": null,
+    "pages": 1,
+    "latency_ms": null,
+    "group": null
+   },
+   {
+    "id": "dev-D8",
+    "set": "dev",
+    "known_in_advance": false,
+    "status_ok": true,
+    "value_ok": true,
+    "rounded": false,
+    "evidence_ok": true,
+    "verified": true,
+    "wrong_shown": false,
+    "asks_number": true,
+    "answerable": true,
+    "declined": false,
+    "cited": 1,
+    "accepted": 1,
+    "required": 1,
+    "operation_ok": null,
+    "pages": 1,
+    "latency_ms": null,
+    "group": null
+   }
+  ]
+ },
+ "faults": {
+  "description": "a test with faults we chose",
+  "programs": 7,
+  "results": [
+   {
+    "kind": "wrong row",
+    "question": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
+    "what": "\"Profit before tax\" (FY2026) replaced by \"Impact of Labour Codes\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "wrong year",
+    "question": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
+    "what": "\"Profit before tax\" (FY2026) replaced by FY2025",
+    "caught_by": "G5"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
+    "what": "\"Profit before tax\" (FY2026) holds 11,767",
+    "caught_by": "G7"
+   },
+   {
+    "kind": "wrong row",
+    "question": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
+    "what": "\"Impact of Labour Codes\" (FY2026) replaced by \"Profit before tax\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
+    "what": "\"Impact of Labour Codes\" (FY2026) holds 39,995",
+    "caught_by": "G6"
+   },
+   {
+    "kind": "wrong row",
+    "question": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
+    "what": "\"Past service cost - plan amendments (Refer to note 2.20.1)\" (FY2026) replaced by \"Service cost\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
+    "what": "\"Past service cost - plan amendments (Refer to note 2.20.1)\" (FY2026) holds (214)",
+    "caught_by": "G7"
+   },
+   {
+    "kind": "wrong row",
+    "question": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
+    "what": "\"Profit before tax\" (FY2025) replaced by \"Current tax\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "wrong year",
+    "question": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
+    "what": "\"Profit before tax\" (FY2025) replaced by FY2026",
+    "caught_by": "G5"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
+    "what": "\"Profit before tax\" (FY2025) holds 12,130",
+    "caught_by": "G7"
+   },
+   {
+    "kind": "swapped ratio",
+    "question": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
+    "what": "share_pct(part=cell(\"infy26c:p45:t1:r10:c2\"), whole=cell(\"infy26c:p3:t1:r19:c3\"))",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "one-off ignored",
+    "question": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
+    "what": "adj_profit uses the reported profit",
+    "caught_by": "G6"
+   },
+   {
+    "kind": "item counted twice",
+    "question": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
+    "what": "an exceptional item is added twice",
+    "caught_by": "G6"
+   },
+   {
+    "kind": "wrong row",
+    "question": "What share of FY2026 revenue did Infosys keep as free cash flow, meaning operating cash flow less capital expenditure?",
+    "what": "\"Net cash generated by operating activities\" (FY2026) replaced by \"Cash generated from operations\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "wrong year",
+    "question": "What share of FY2026 revenue did Infosys keep as free cash flow, meaning operating cash flow less capital expenditure?",
+    "what": "\"Net cash generated by operating activities\" (FY2026) replaced by FY2025",
+    "caught_by": "G2"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "What share of FY2026 revenue did Infosys keep as free cash flow, meaning operating cash flow less capital expenditure?",
+    "what": "\"Net cash generated by operating activities\" (FY2026) holds (2,727)",
+    "caught_by": "G7"
+   },
+   {
+    "kind": "wrong row",
+    "question": "What share of FY2026 revenue did Infosys keep as free cash flow, meaning operating cash flow less capital expenditure?",
+    "what": "\"Expenditure on property, plant and equipment and intangibles, net of sale proceeds (Refer to note 2.2)\" (FY2026) replaced by \"Net cash generated by operating activities\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "wrong year",
+    "question": "What share of FY2026 revenue did Infosys keep as free cash flow, meaning operating cash flow less capital expenditure?",
+    "what": "\"Expenditure on property, plant and equipment and intangibles, net of sale proceeds (Refer to note 2.2)\" (FY2026) replaced by FY2025",
+    "caught_by": "G2"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "What share of FY2026 revenue did Infosys keep as free cash flow, meaning operating cash flow less capital expenditure?",
+    "what": "\"Expenditure on property, plant and equipment and intangibles, net of sale proceeds (Refer to note 2.2)\" (FY2026) holds (944)",
+    "caught_by": "G7"
+   },
+   {
+    "kind": "wrong row",
+    "question": "What share of FY2026 revenue did Infosys keep as free cash flow, meaning operating cash flow less capital expenditure?",
+    "what": "\"Revenue from operations\" (FY2026) replaced by \"Impact of Labour Codes\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "wrong year",
+    "question": "What share of FY2026 revenue did Infosys keep as free cash flow, meaning operating cash flow less capital expenditure?",
+    "what": "\"Revenue from operations\" (FY2026) replaced by FY2025",
+    "caught_by": "G2"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "What share of FY2026 revenue did Infosys keep as free cash flow, meaning operating cash flow less capital expenditure?",
+    "what": "\"Revenue from operations\" (FY2026) holds 4,322",
+    "caught_by": "G7"
+   },
+   {
+    "kind": "swapped ratio",
+    "question": "What share of FY2026 revenue did Infosys keep as free cash flow, meaning operating cash flow less capital expenditure?",
+    "what": "share_pct(part=fcf, whole=cell(\"infy26c:p3:t1:r3:c3\"))",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "wrong row",
+    "question": "How much of the rise in Infosys's gratuity obligation in FY2026 came from the Labour Codes change?",
+    "what": "\"Benefit obligations at the end\" (FY2026) replaced by \"Translation difference\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "wrong year",
+    "question": "How much of the rise in Infosys's gratuity obligation in FY2026 came from the Labour Codes change?",
+    "what": "\"Benefit obligations at the end\" (FY2026) replaced by FY2025",
+    "caught_by": "G2"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "How much of the rise in Infosys's gratuity obligation in FY2026 came from the Labour Codes change?",
+    "what": "\"Benefit obligations at the end\" (FY2026) holds 2,733",
+    "caught_by": "G7"
+   },
+   {
+    "kind": "wrong row",
+    "question": "How much of the rise in Infosys's gratuity obligation in FY2026 came from the Labour Codes change?",
+    "what": "\"Benefit obligations at the beginning\" (FY2026) replaced by \"Transfer\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "wrong year",
+    "question": "How much of the rise in Infosys's gratuity obligation in FY2026 came from the Labour Codes change?",
+    "what": "\"Benefit obligations at the beginning\" (FY2026) replaced by FY2025",
+    "caught_by": "G2"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "How much of the rise in Infosys's gratuity obligation in FY2026 came from the Labour Codes change?",
+    "what": "\"Benefit obligations at the beginning\" (FY2026) holds 3",
+    "caught_by": "G7"
+   },
+   {
+    "kind": "wrong row",
+    "question": "How much of the rise in Infosys's gratuity obligation in FY2026 came from the Labour Codes change?",
+    "what": "\"Past service cost - plan amendments (Refer to note 2.20.1)\" (FY2026) replaced by \"Remeasurements - Actuarial (gains) / losses\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "How much of the rise in Infosys's gratuity obligation in FY2026 came from the Labour Codes change?",
+    "what": "\"Past service cost - plan amendments (Refer to note 2.20.1)\" (FY2026) holds (214)",
+    "caught_by": "G7"
+   },
+   {
+    "kind": "swapped ratio",
+    "question": "How much of the rise in Infosys's gratuity obligation in FY2026 came from the Labour Codes change?",
+    "what": "share_pct(part=cell(\"infy26c:p45:t1:r10:c2\"), whole=rise)",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "wrong row",
+    "question": "By how much did profit before tax grow in FY2026 excluding exceptional items?",
+    "what": "\"Profit before tax\" (FY2026) replaced by \"Impact of Labour Codes\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "wrong year",
+    "question": "By how much did profit before tax grow in FY2026 excluding exceptional items?",
+    "what": "\"Profit before tax\" (FY2026) replaced by FY2025",
+    "caught_by": "G5"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "By how much did profit before tax grow in FY2026 excluding exceptional items?",
+    "what": "\"Profit before tax\" (FY2026) holds 11,767",
+    "caught_by": "G7"
+   },
+   {
+    "kind": "wrong row",
+    "question": "By how much did profit before tax grow in FY2026 excluding exceptional items?",
+    "what": "\"Impact of Labour Codes\" (FY2026) replaced by \"Profit before tax\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "By how much did profit before tax grow in FY2026 excluding exceptional items?",
+    "what": "\"Impact of Labour Codes\" (FY2026) holds 39,995",
+    "caught_by": "G6"
+   },
+   {
+    "kind": "wrong row",
+    "question": "By how much did profit before tax grow in FY2026 excluding exceptional items?",
+    "what": "\"Profit before tax\" (FY2025) replaced by \"Current tax\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "wrong year",
+    "question": "By how much did profit before tax grow in FY2026 excluding exceptional items?",
+    "what": "\"Profit before tax\" (FY2025) replaced by FY2026",
+    "caught_by": "G5"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "By how much did profit before tax grow in FY2026 excluding exceptional items?",
+    "what": "\"Profit before tax\" (FY2025) holds 12,130",
+    "caught_by": "G7"
+   },
+   {
+    "kind": "one-off ignored",
+    "question": "By how much did profit before tax grow in FY2026 excluding exceptional items?",
+    "what": "adjusted_FY2026 uses the reported profit",
+    "caught_by": "G6"
+   },
+   {
+    "kind": "item counted twice",
+    "question": "By how much did profit before tax grow in FY2026 excluding exceptional items?",
+    "what": "an exceptional item is added twice",
+    "caught_by": "G6"
+   },
+   {
+    "kind": "wrong row",
+    "question": "What was the profit before tax margin in FY2026 excluding exceptional items?",
+    "what": "\"Profit before tax\" (FY2026) replaced by \"Impact of Labour Codes\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "wrong year",
+    "question": "What was the profit before tax margin in FY2026 excluding exceptional items?",
+    "what": "\"Profit before tax\" (FY2026) replaced by FY2025",
+    "caught_by": "G2"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "What was the profit before tax margin in FY2026 excluding exceptional items?",
+    "what": "\"Profit before tax\" (FY2026) holds 11,767",
+    "caught_by": "G7"
+   },
+   {
+    "kind": "wrong row",
+    "question": "What was the profit before tax margin in FY2026 excluding exceptional items?",
+    "what": "\"Impact of Labour Codes\" (FY2026) replaced by \"Profit before tax\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "What was the profit before tax margin in FY2026 excluding exceptional items?",
+    "what": "\"Impact of Labour Codes\" (FY2026) holds 39,995",
+    "caught_by": "G6"
+   },
+   {
+    "kind": "wrong row",
+    "question": "What was the profit before tax margin in FY2026 excluding exceptional items?",
+    "what": "\"Revenue from operations\" (FY2026) replaced by \"Profit before exceptional item and tax\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "wrong year",
+    "question": "What was the profit before tax margin in FY2026 excluding exceptional items?",
+    "what": "\"Revenue from operations\" (FY2026) replaced by FY2025",
+    "caught_by": "G2"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "What was the profit before tax margin in FY2026 excluding exceptional items?",
+    "what": "\"Revenue from operations\" (FY2026) holds 4,322",
+    "caught_by": "G7"
+   },
+   {
+    "kind": "swapped ratio",
+    "question": "What was the profit before tax margin in FY2026 excluding exceptional items?",
+    "what": "margin_pct(profit=adjusted_FY2026, revenue=cell(\"infy26c:p3:t1:r3:c3\"))",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "one-off ignored",
+    "question": "What was the profit before tax margin in FY2026 excluding exceptional items?",
+    "what": "adjusted_FY2026 uses the reported profit",
+    "caught_by": "G6"
+   },
+   {
+    "kind": "item counted twice",
+    "question": "What was the profit before tax margin in FY2026 excluding exceptional items?",
+    "what": "an exceptional item is added twice",
+    "caught_by": "G6"
+   },
+   {
+    "kind": "wrong row",
+    "question": "How much did free cash flow change in FY2026?",
+    "what": "\"Net cash generated by operating activities\" (FY2026) replaced by \"Cash generated from operations\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "wrong year",
+    "question": "How much did free cash flow change in FY2026?",
+    "what": "\"Net cash generated by operating activities\" (FY2026) replaced by FY2025",
+    "caught_by": "G5"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "How much did free cash flow change in FY2026?",
+    "what": "\"Net cash generated by operating activities\" (FY2026) holds (2,727)",
+    "caught_by": "G7"
+   },
+   {
+    "kind": "wrong row",
+    "question": "How much did free cash flow change in FY2026?",
+    "what": "\"Expenditure on property, plant and equipment and intangibles, net of sale proceeds (Refer to note 2.2)\" (FY2026) replaced by \"Net cash generated by operating activities\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "wrong year",
+    "question": "How much did free cash flow change in FY2026?",
+    "what": "\"Expenditure on property, plant and equipment and intangibles, net of sale proceeds (Refer to note 2.2)\" (FY2026) replaced by FY2025",
+    "caught_by": "G5"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "How much did free cash flow change in FY2026?",
+    "what": "\"Expenditure on property, plant and equipment and intangibles, net of sale proceeds (Refer to note 2.2)\" (FY2026) holds (944)",
+    "caught_by": "G7"
+   },
+   {
+    "kind": "wrong row",
+    "question": "How much did free cash flow change in FY2026?",
+    "what": "\"Net cash generated by operating activities\" (FY2025) replaced by \"Cash generated from operations\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "wrong year",
+    "question": "How much did free cash flow change in FY2026?",
+    "what": "\"Net cash generated by operating activities\" (FY2025) replaced by FY2026",
+    "caught_by": "G5"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "How much did free cash flow change in FY2026?",
+    "what": "\"Net cash generated by operating activities\" (FY2025) holds (2,237)",
+    "caught_by": "always"
+   },
+   {
+    "kind": "wrong row",
+    "question": "How much did free cash flow change in FY2026?",
+    "what": "\"Expenditure on property, plant and equipment and intangibles, net of sale proceeds (Refer to note 2.2)\" (FY2025) replaced by \"Net cash generated by operating activities\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "wrong year",
+    "question": "How much did free cash flow change in FY2026?",
+    "what": "\"Expenditure on property, plant and equipment and intangibles, net of sale proceeds (Refer to note 2.2)\" (FY2025) replaced by FY2026",
+    "caught_by": "G5"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "How much did free cash flow change in FY2026?",
+    "what": "\"Expenditure on property, plant and equipment and intangibles, net of sale proceeds (Refer to note 2.2)\" (FY2025) holds (1,225)",
+    "caught_by": "G7"
+   },
+   {
+    "kind": "wrong row",
+    "question": "By how much did revenue grow in FY2026?",
+    "what": "\"Revenue from operations\" (FY2026) replaced by \"Impact of Labour Codes\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "wrong year",
+    "question": "By how much did revenue grow in FY2026?",
+    "what": "\"Revenue from operations\" (FY2026) replaced by FY2025",
+    "caught_by": "G5"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "By how much did revenue grow in FY2026?",
+    "what": "\"Revenue from operations\" (FY2026) holds 4,322",
+    "caught_by": "G7"
+   },
+   {
+    "kind": "wrong row",
+    "question": "By how much did revenue grow in FY2026?",
+    "what": "\"Revenue from operations\" (FY2025) replaced by \"Exchange differences on translation of foreign operations\"",
+    "caught_by": "G8"
+   },
+   {
+    "kind": "wrong year",
+    "question": "By how much did revenue grow in FY2026?",
+    "what": "\"Revenue from operations\" (FY2025) replaced by FY2026",
+    "caught_by": "G5"
+   },
+   {
+    "kind": "shifted cell",
+    "question": "By how much did revenue grow in FY2026?",
+    "what": "\"Revenue from operations\" (FY2025) holds 3,600",
+    "caught_by": "G7"
+   }
+  ]
+ }
+}

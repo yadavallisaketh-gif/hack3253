@@ -147,7 +147,69 @@ Some tests are skipped here because they need the PDFs, which are not in this re
 
 ## Results
 
-**Not measured yet. See the [Results page](https://cellproof.onrender.com/#results).**
+**On this test, the simple comparison system (Baseline A) got more questions right than CellProof: 12 of 14 against 9 of 14.** CellProof showed no wrong number. Baseline A showed two.
+
+The final test was run once, on 24 December 2026, with `openai/gpt-oss-120b` on Groq. It paused when Groq's free limit ran out and continued from the saved file. No finished question was asked again.
+
+- **Baseline A** searches the page text and lets the same model calculate. It cites no cells, so only its number and its decision to answer or not are checked. That is an easier test than CellProof's.
+- **Baseline B** is CellProof's first program with checks G4 to G8 off and no second try.
+
+| Measure (all 14 questions) | CellProof | Baseline A | Baseline B |
+| --- | --- | --- | --- |
+| Verified answer accuracy | 9 of 14 | **12 of 14** | 9 of 14 |
+| Wrong answers shown (lower is better) | **0 of 14** | 2 of 14 | **0 of 14** |
+| Numerical accuracy | 8 of 11 | **11 of 11** | 9 of 11 |
+| Citation precision | 18 of 18 | not compared | 20 of 20 |
+| Citation recall | 18 of 23 | not compared | 20 of 23 |
+| Correct refusals (any reply without a number) | 3 of 3 | 1 of 3 | 3 of 3 |
+| Wrong refusals (lower is better) | 3 of 11 | **0 of 11** | 2 of 11 |
+
+| Verified answer accuracy by set | CellProof | Baseline A | Baseline B |
+| --- | --- | --- | --- |
+| Locked (Infosys) | 5 of 10 | **9 of 10** | 6 of 10 |
+| TCS | **4 of 4** | 3 of 4 | 3 of 4 |
+| Both, without T1 and T2, which were known in advance | 7 of 12 | **11 of 12** | 8 of 12 |
+
+#### What CellProof got wrong
+
+All five failures were on Infosys. In none of them did it show a number.
+
+| Question | Should have | CellProof |
+| --- | --- | --- |
+| L1: communication expenses | answered 603 crore | refused: it did not recognise the measure, although it named the right row as the closest |
+| L5: sub-contractor cost as a share of total expenses | answered 10.88% | refused, for the same reason |
+| L7: operating cash flow as a share of revenue | answered 19.02% | refused: check G8 blocked a correct program |
+| L9: employee attrition rate | refused | asked the user to choose a row |
+| L10: "How much did costs go up?" | asked which cost | refused |
+
+Baseline A's two wrong answers were L10 and T2. Both questions can be read in more than one way, and it gave one number without asking.
+
+#### Did the checks help?
+
+The same first programs, with checks switched off:
+
+| | G4 to G8 off | G6 and G8 off | All on |
+| --- | --- | --- | --- |
+| Verified answer accuracy | 9 of 14 | 9 of 14 | 9 of 14 |
+| Wrong answers shown | 0 of 14 | 0 of 14 | 0 of 14 |
+| Wrong refusals | 2 of 11 | 2 of 11 | 3 of 11 |
+
+**On these questions the checks did not stop any wrong number, because the model's programs contained none.** Turning them on lost L7 and gained T2.
+
+This comparison is weaker than it looks. The model was asked on only 9 of the 14 questions. CellProof stopped before asking it on L1, L5, L9, L10 and T2. For the first four, it did not recognise the measure, and that test stayed on in every column and in Baseline B. For T2, a check that is off in those versions and in Baseline B stopped CellProof, so they had no program to run and were counted as refusing.
+
+*The wording of the note in `final.json` was corrected after the test. It first said that CellProof stopped early on 1 question, counting only T2; the right number is 5. No count changed.*
+
+In a separate test we planted 120 mistakes in 11 correct programs, and all 120 were caught. We chose those mistakes ourselves, so this shows that the checks work on mistakes we thought of, not how often a model makes them.
+
+#### What this does not show
+
+- It does not show that CellProof is more accurate than a simple system. Here it was less accurate.
+- It does not show that the checks reduce wrong answers from this model.
+- It does not show how CellProof does on other companies, other pages or other models. Fourteen questions and one run are too few for that.
+- TCS was not unseen, and T1 and T2 were known in advance (see below).
+
+Every reply and score is in [`eval/results`](eval/results).
 
 ### How the test is made
 
@@ -157,9 +219,13 @@ Some tests are skipped here because they need the PDFs, which are not in this re
 | Locked | 10 | The final test, on Infosys |
 | TCS | 4 | The final test, on a second company |
 
-- The questions were drafted with AI help. The answers were worked out by hand from the PDFs and checked by a second person.
-- The locked and TCS questions are fixed by hash (a fingerprint of the file) before any test is run. The final test stops if they have changed.
-- Two of the four TCS questions, T1 and T2, were known in advance, because they were in our plan while we built CellProof.
+- The questions were drafted with AI help.
+- Six answers (D1 to D4, T1 and T2) came from our project plan, which was prepared with AI help. Syed worked out the other 16. ChatGPT checked all 22, and Claude recalculated them from the stored PDF data. **No second person checked them by hand.**
+- The practice questions D5 to D8 were first tried in the app, so they are practice only.
+- Before the files were fixed by hash (a fingerprint of the file), six locked questions were replaced, because they had been tried in the app while the test was being written. The replacements were answered from the PDF.
+- T1 and T2 were known in advance. TCS is a second company, not an unseen one: the code was changed after a first test on it. See [TCS: before and after](docs/TCS_CHANGES.md).
+- The counts, 8 practice, 10 locked and 4 TCS, were chosen before any test, because time was short.
+- The final test stops if the locked or TCS questions have changed since they were fixed.
 
 ### A second company: TCS
 
@@ -204,6 +270,12 @@ Writing programs, citing cells and checking claims are not our inventions. **Cel
 - The values are hidden from the AI, so it cannot copy or change one.
 - Footnotes and one-off items are part of the checks.
 - When a question has more than one meaning, it asks you instead of guessing.
+
+## Team
+
+- **Saketh, product lead:** directed, built and deployed the working prototype, using Claude Code.
+- **Syed, testing lead:** worked out the answers for 16 of the 22 test questions, and supported Saketh during the build.
+- **AI tools used:** Claude and Claude Code for planning, code and review; ChatGPT for checking the test answers.
 
 ## Licence and credits
 
