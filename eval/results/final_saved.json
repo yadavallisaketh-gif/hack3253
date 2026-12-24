@@ -95,6 +95,1527 @@
     "latency_ms": 862
    },
    "baseline_a_reply": "WORKING: Communication expenses FY2026 = 603 INR crore  \nSTATUS: ANSWER  \nVALUE: 603  \nUNIT: INR crore  \nPAGE: 3"
+  },
+  {
+   "id": "locked-L2",
+   "doc_id": "infy26c",
+   "question": "What was Infosys's finance cost in FY2025?",
+   "asked_at": "2026-12-24T11:41:18+00:00",
+   "cellproof": {
+    "status": "verified",
+    "value": "416",
+    "unit": "INR crore",
+    "cells": [
+     "infy26c:p3:t1:r14:c4"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "value",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1030
+   },
+   "replies": [
+    {
+     "text": "answer = value(of=cell(\"infy26c:p3:t1:r14:c4\"))",
+     "model": "openai/gpt-oss-120b",
+     "input_tokens": 1861,
+     "output_tokens": 408
+    }
+   ],
+   "retrieved": [
+    "infy26c:p3:t1:r10:c4",
+    "infy26c:p3:t1:r14:c4",
+    "infy26c:p3:t1:r19:c4",
+    "infy26c:p3:t1:r8:c4",
+    "infy26c:p41:t1:r11:c3",
+    "infy26c:p41:t1:r12:c3",
+    "infy26c:p41:t1:r13:c3",
+    "infy26c:p45:t1:r10:c3",
+    "infy26c:p45:t1:r10:c5",
+    "infy26c:p45:t1:r7:c3",
+    "infy26c:p45:t1:r7:c5",
+    "infy26c:p45:t2:r3:c3",
+    "infy26c:p45:t2:r3:c5",
+    "infy26c:p45:t2:r6:c3",
+    "infy26c:p45:t2:r6:c5",
+    "infy26c:p6:t1:r8:c4"
+   ],
+   "baseline_b": {
+    "status": "answered",
+    "value": "416",
+    "unit": "INR crore",
+    "cells": [
+     "infy26c:p3:t1:r14:c4"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "value",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "answered",
+     "value": "416",
+     "unit": "INR crore",
+     "cells": [
+      "infy26c:p3:t1:r14:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "value",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "answered",
+     "value": "416",
+     "unit": "INR crore",
+     "cells": [
+      "infy26c:p3:t1:r14:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "value",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "answered",
+     "value": "416",
+     "unit": "INR crore",
+     "cells": [
+      "infy26c:p3:t1:r14:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "value",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "answered",
+    "value": "416",
+    "unit": "INR crore",
+    "cells": [],
+    "notes": [],
+    "page": 3,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 767
+   },
+   "baseline_a_reply": "WORKING: Finance cost FY2025 = 416 INR crore (Consolidated Statement of Profit and Loss, FY2025 column)  \nSTATUS: ANSWER  \nVALUE: 416  \nUNIT: INR crore  \nPAGE: 3"
+  },
+  {
+   "id": "locked-L3",
+   "doc_id": "infy26c",
+   "question": "By what percentage did Infosys's trade receivables grow in FY2026?",
+   "asked_at": "2026-12-24T11:43:39+00:00",
+   "cellproof": {
+    "status": "verified",
+    "value": "13.08171256178188587200718916",
+    "unit": "percent",
+    "cells": [
+     "infy26c:p2:t1:r20:c3",
+     "infy26c:p2:t1:r20:c4"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "growth_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1110
+   },
+   "replies": [
+    {
+     "text": "answer = growth_pct(current=cell(\"infy26c:p2:t1:r20:c3\"), previous=cell(\"infy26c:p2:t1:r20:c4\"))",
+     "model": "openai/gpt-oss-120b",
+     "input_tokens": 1286,
+     "output_tokens": 345
+    }
+   ],
+   "retrieved": [
+    "infy26c:p2:t1:r20:c3",
+    "infy26c:p2:t1:r20:c4",
+    "infy26c:p2:t1:r46:c3",
+    "infy26c:p2:t1:r46:c4",
+    "infy26c:p6:t1:r12:c3",
+    "infy26c:p6:t1:r12:c4",
+    "infy26c:p6:t1:r16:c3",
+    "infy26c:p6:t1:r16:c4",
+    "infy26c:p6:t1:r18:c3",
+    "infy26c:p6:t1:r18:c4"
+   ],
+   "baseline_b": {
+    "status": "answered",
+    "value": "13.08171256178188587200718916",
+    "unit": "percent",
+    "cells": [
+     "infy26c:p2:t1:r20:c3",
+     "infy26c:p2:t1:r20:c4"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "growth_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "answered",
+     "value": "13.08171256178188587200718916",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p2:t1:r20:c3",
+      "infy26c:p2:t1:r20:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "growth_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "answered",
+     "value": "13.08171256178188587200718916",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p2:t1:r20:c3",
+      "infy26c:p2:t1:r20:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "growth_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "answered",
+     "value": "13.08171256178188587200718916",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p2:t1:r20:c3",
+      "infy26c:p2:t1:r20:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "growth_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "answered",
+    "value": "13.08",
+    "unit": "percent",
+    "cells": [],
+    "notes": [],
+    "page": 2,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 854
+   },
+   "baseline_a_reply": "WORKING: 35,234 - 31,158 = 4,076; 4,076 / 31,158 *100 = 13.08%\nSTATUS: ANSWER\nVALUE: 13.08\nUNIT: percent\nPAGE: 2"
+  },
+  {
+   "id": "locked-L4",
+   "doc_id": "infy26c",
+   "question": "By how many crore rupees did Infosys's total assets rise in FY2026?",
+   "asked_at": "2026-12-24T11:46:01+00:00",
+   "cellproof": {
+    "status": "verified",
+    "value": "7064",
+    "unit": "INR crore",
+    "cells": [
+     "infy26c:p2:t1:r27:c3",
+     "infy26c:p2:t1:r27:c4"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "change",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 864
+   },
+   "replies": [
+    {
+     "text": "answer = change(current=cell(\"infy26c:p2:t1:r27:c3\"), previous=cell(\"infy26c:p2:t1:r27:c4\"))",
+     "model": "openai/gpt-oss-120b",
+     "input_tokens": 3096,
+     "output_tokens": 280
+    }
+   ],
+   "retrieved": [
+    "infy26c:p2:t1:r10:c3",
+    "infy26c:p2:t1:r10:c4",
+    "infy26c:p2:t1:r11:c3",
+    "infy26c:p2:t1:r11:c4",
+    "infy26c:p2:t1:r12:c3",
+    "infy26c:p2:t1:r12:c4",
+    "infy26c:p2:t1:r16:c3",
+    "infy26c:p2:t1:r16:c4",
+    "infy26c:p2:t1:r19:c3",
+    "infy26c:p2:t1:r19:c4",
+    "infy26c:p2:t1:r20:c3",
+    "infy26c:p2:t1:r20:c4",
+    "infy26c:p2:t1:r22:c3",
+    "infy26c:p2:t1:r22:c4",
+    "infy26c:p2:t1:r23:c3",
+    "infy26c:p2:t1:r23:c4",
+    "infy26c:p2:t1:r25:c3",
+    "infy26c:p2:t1:r25:c4",
+    "infy26c:p2:t1:r26:c3",
+    "infy26c:p2:t1:r26:c4",
+    "infy26c:p2:t1:r27:c3",
+    "infy26c:p2:t1:r27:c4",
+    "infy26c:p2:t1:r32:c3",
+    "infy26c:p2:t1:r32:c4",
+    "infy26c:p2:t1:r34:c3",
+    "infy26c:p2:t1:r34:c4",
+    "infy26c:p2:t1:r42:c3",
+    "infy26c:p2:t1:r42:c4",
+    "infy26c:p2:t1:r51:c3",
+    "infy26c:p2:t1:r51:c4",
+    "infy26c:p2:t1:r52:c3",
+    "infy26c:p2:t1:r52:c4",
+    "infy26c:p2:t1:r8:c3",
+    "infy26c:p2:t1:r8:c4",
+    "infy26c:p3:t1:r16:c3",
+    "infy26c:p3:t1:r16:c4",
+    "infy26c:p3:t1:r19:c3",
+    "infy26c:p3:t1:r19:c4",
+    "infy26c:p3:t1:r35:c3",
+    "infy26c:p3:t1:r35:c4",
+    "infy26c:p3:t1:r36:c3",
+    "infy26c:p3:t1:r36:c4",
+    "infy26c:p3:t1:r42:c3",
+    "infy26c:p3:t1:r42:c4",
+    "infy26c:p3:t1:r43:c3",
+    "infy26c:p3:t1:r43:c4",
+    "infy26c:p3:t1:r44:c3",
+    "infy26c:p3:t1:r44:c4",
+    "infy26c:p3:t1:r5:c3",
+    "infy26c:p3:t1:r5:c4"
+   ],
+   "baseline_b": {
+    "status": "answered",
+    "value": "7064",
+    "unit": "INR crore",
+    "cells": [
+     "infy26c:p2:t1:r27:c3",
+     "infy26c:p2:t1:r27:c4"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "change",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "answered",
+     "value": "7064",
+     "unit": "INR crore",
+     "cells": [
+      "infy26c:p2:t1:r27:c3",
+      "infy26c:p2:t1:r27:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "change",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "answered",
+     "value": "7064",
+     "unit": "INR crore",
+     "cells": [
+      "infy26c:p2:t1:r27:c3",
+      "infy26c:p2:t1:r27:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "change",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "answered",
+     "value": "7064",
+     "unit": "INR crore",
+     "cells": [
+      "infy26c:p2:t1:r27:c3",
+      "infy26c:p2:t1:r27:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "change",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "answered",
+    "value": "7064",
+    "unit": "INR crore",
+    "cells": [],
+    "notes": [],
+    "page": 2,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1107
+   },
+   "baseline_a_reply": "WORKING: 155,967 - 148,903 = 7,064\nSTATUS: ANSWER\nVALUE: 7064\nUNIT: INR crore\nPAGE: 2"
+  },
+  {
+   "id": "locked-L5",
+   "doc_id": "infy26c",
+   "question": "What share of Infosys's total expenses was the cost of technical sub-contractors in FY2026?",
+   "asked_at": "2026-12-24T11:47:12+00:00",
+   "cellproof": {
+    "status": "refused",
+    "value": null,
+    "unit": null,
+    "cells": [],
+    "notes": [],
+    "page": null,
+    "function": null,
+    "gate": "G8",
+    "reason": "CellProof does not recognise the measure in this question. The closest row is \"Cost of technical sub-contractors\".",
+    "no_program": false,
+    "latency_ms": 1
+   },
+   "replies": [],
+   "retrieved": [],
+   "baseline_b": {
+    "status": "refused",
+    "value": null,
+    "unit": null,
+    "cells": [],
+    "notes": [],
+    "page": null,
+    "function": null,
+    "gate": "G8",
+    "reason": "CellProof does not recognise the measure in this question. The closest row is \"Cost of technical sub-contractors\".",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "refused",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": "G8",
+     "reason": "CellProof does not recognise the measure in this question. The closest row is \"Cost of technical sub-contractors\".",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "refused",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": "G8",
+     "reason": "CellProof does not recognise the measure in this question. The closest row is \"Cost of technical sub-contractors\".",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "refused",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": "G8",
+     "reason": "CellProof does not recognise the measure in this question. The closest row is \"Cost of technical sub-contractors\".",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "answered",
+    "value": "10.88",
+    "unit": "percent",
+    "cells": [],
+    "notes": [],
+    "page": 3,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1360
+   },
+   "baseline_a_reply": "WORKING: 15,421 / 141,688 = 10.884% → 10.88%\nSTATUS: ANSWER\nVALUE: 10.88\nUNIT: percent\nPAGE: 3"
+  },
+  {
+   "id": "locked-L6",
+   "doc_id": "infy26c",
+   "question": "What was Infosys's net profit margin on revenue in FY2025?",
+   "asked_at": "2026-12-24T11:49:35+00:00",
+   "cellproof": {
+    "status": "verified",
+    "value": "16.41204981900730106141481072",
+    "unit": "percent",
+    "cells": [
+     "infy26c:p3:t1:r24:c4",
+     "infy26c:p3:t1:r3:c4"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "margin_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 923
+   },
+   "replies": [
+    {
+     "text": "answer = margin_pct(profit=cell(\"infy26c:p3:t1:r24:c4\"), revenue=cell(\"infy26c:p3:t1:r3:c4\"))",
+     "model": "openai/gpt-oss-120b",
+     "input_tokens": 2446,
+     "output_tokens": 335
+    }
+   ],
+   "retrieved": [
+    "infy26c:p2:t1:r13:c4",
+    "infy26c:p2:t1:r14:c4",
+    "infy26c:p2:t1:r24:c4",
+    "infy26c:p3:t1:r17:c4",
+    "infy26c:p3:t1:r19:c4",
+    "infy26c:p3:t1:r20:c4",
+    "infy26c:p3:t1:r22:c4",
+    "infy26c:p3:t1:r23:c4",
+    "infy26c:p3:t1:r24:c4",
+    "infy26c:p3:t1:r27:c4",
+    "infy26c:p3:t1:r32:c4",
+    "infy26c:p3:t1:r35:c4",
+    "infy26c:p3:t1:r3:c4",
+    "infy26c:p3:t1:r4:c4",
+    "infy26c:p41:t1:r18:c3",
+    "infy26c:p45:t2:r4:c3",
+    "infy26c:p45:t2:r4:c5",
+    "infy26c:p6:t1:r12:c4",
+    "infy26c:p6:t1:r16:c4",
+    "infy26c:p6:t1:r20:c4",
+    "infy26c:p6:t1:r21:c4",
+    "infy26c:p6:t1:r34:c4",
+    "infy26c:p6:t1:r3:c4",
+    "infy26c:p6:t1:r42:c4",
+    "infy26c:p6:t1:r50:c4",
+    "infy26c:p6:t1:r5:c4"
+   ],
+   "baseline_b": {
+    "status": "answered",
+    "value": "16.41204981900730106141481072",
+    "unit": "percent",
+    "cells": [
+     "infy26c:p3:t1:r24:c4",
+     "infy26c:p3:t1:r3:c4"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "margin_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "answered",
+     "value": "16.41204981900730106141481072",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p3:t1:r24:c4",
+      "infy26c:p3:t1:r3:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "margin_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "answered",
+     "value": "16.41204981900730106141481072",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p3:t1:r24:c4",
+      "infy26c:p3:t1:r3:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "margin_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "answered",
+     "value": "16.41204981900730106141481072",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p3:t1:r24:c4",
+      "infy26c:p3:t1:r3:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "margin_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "answered",
+    "value": "16.41",
+    "unit": "percent",
+    "cells": [],
+    "notes": [],
+    "page": 3,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1389
+   },
+   "baseline_a_reply": "WORKING: Profit for FY2025 = 26,750 INR cr; Revenue FY2025 = 162,990 INR cr; Margin = 26,750 / 162,990 = 0.16412 → 16.41 %  \nSTATUS: ANSWER  \nVALUE: 16.41  \nUNIT: percent  \nPAGE: 3"
+  },
+  {
+   "id": "locked-L7",
+   "doc_id": "infy26c",
+   "question": "What was Infosys's operating cash flow as a share of revenue in FY2026?",
+   "asked_at": "2026-12-24T11:53:08+00:00",
+   "cellproof": {
+    "status": "refused",
+    "value": null,
+    "unit": null,
+    "cells": [],
+    "notes": [],
+    "page": null,
+    "function": null,
+    "gate": "G8",
+    "reason": "\"Net cash generated by operating activities\" (FY2026) is not a known part of \"Revenue from operations\" (FY2026).",
+    "no_program": false,
+    "latency_ms": 1813
+   },
+   "replies": [
+    {
+     "text": "answer = share_pct(part=cell(\"infy26c:p6:t1:r22:c3\"), whole=cell(\"infy26c:p3:t1:r3:c3\"))",
+     "model": "openai/gpt-oss-120b",
+     "input_tokens": 2492,
+     "output_tokens": 296
+    },
+    {
+     "text": "answer = share_pct(part=cell(\"infy26c:p6:t1:r22:c3\"), whole=cell(\"infy26c:p3:t1:r3:c3\"))",
+     "model": "openai/gpt-oss-120b",
+     "input_tokens": 2560,
+     "output_tokens": 281
+    }
+   ],
+   "retrieved": [
+    "infy26c:p3:t1:r19:c3",
+    "infy26c:p3:t1:r3:c3",
+    "infy26c:p6:t1:r10:c3",
+    "infy26c:p6:t1:r11:c3",
+    "infy26c:p6:t1:r12:c3",
+    "infy26c:p6:t1:r13:c3",
+    "infy26c:p6:t1:r14:c3",
+    "infy26c:p6:t1:r16:c3",
+    "infy26c:p6:t1:r20:c3",
+    "infy26c:p6:t1:r22:c3",
+    "infy26c:p6:t1:r24:c3",
+    "infy26c:p6:t1:r25:c3",
+    "infy26c:p6:t1:r26:c3",
+    "infy26c:p6:t1:r27:c3",
+    "infy26c:p6:t1:r28:c3",
+    "infy26c:p6:t1:r32:c3",
+    "infy26c:p6:t1:r37:c3",
+    "infy26c:p6:t1:r39:c3",
+    "infy26c:p6:t1:r3:c3",
+    "infy26c:p6:t1:r50:c3",
+    "infy26c:p6:t1:r5:c3",
+    "infy26c:p6:t1:r6:c3",
+    "infy26c:p6:t1:r7:c3",
+    "infy26c:p6:t1:r8:c3",
+    "infy26c:p6:t1:r9:c3"
+   ],
+   "baseline_b": {
+    "status": "answered",
+    "value": "19.02378953260565351245452001",
+    "unit": "percent",
+    "cells": [
+     "infy26c:p6:t1:r22:c3",
+     "infy26c:p3:t1:r3:c3"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "share_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "answered",
+     "value": "19.02378953260565351245452001",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p6:t1:r22:c3",
+      "infy26c:p3:t1:r3:c3"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "share_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "answered",
+     "value": "19.02378953260565351245452001",
+     "unit": "percent",
+     "cells": [
+      "infy26c:p6:t1:r22:c3",
+      "infy26c:p3:t1:r3:c3"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "share_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "refused",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": "G8",
+     "reason": "\"Net cash generated by operating activities\" (FY2026) is not a known part of \"Revenue from operations\" (FY2026).",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "answered",
+    "value": "19.02",
+    "unit": "percent",
+    "cells": [],
+    "notes": [],
+    "page": 6,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1431
+   },
+   "baseline_a_reply": "WORKING: Net cash generated by operating activities 33,986 ÷ Revenue 178,650 = 0.1902  \nSTATUS: ANSWER\nVALUE: 19.02\nUNIT: percent\nPAGE: 6"
+  },
+  {
+   "id": "locked-L8",
+   "doc_id": "infy26c",
+   "question": "By how much did Infosys's pension benefit obligation increase during FY2026?",
+   "asked_at": "2026-12-24T11:55:30+00:00",
+   "cellproof": {
+    "status": "verified",
+    "value": "564",
+    "unit": "INR crore",
+    "cells": [
+     "infy26c:p45:t1:r14:c4",
+     "infy26c:p45:t1:r5:c4"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "movement",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 946
+   },
+   "replies": [
+    {
+     "text": "answer = movement(closing=cell(\"infy26c:p45:t1:r14:c4\"), opening=cell(\"infy26c:p45:t1:r5:c4\"))",
+     "model": "openai/gpt-oss-120b",
+     "input_tokens": 3269,
+     "output_tokens": 322
+    }
+   ],
+   "retrieved": [
+    "infy26c:p45:t1:r10:c2",
+    "infy26c:p45:t1:r10:c4",
+    "infy26c:p45:t1:r11:c2",
+    "infy26c:p45:t1:r11:c4",
+    "infy26c:p45:t1:r12:c2",
+    "infy26c:p45:t1:r12:c4",
+    "infy26c:p45:t1:r13:c2",
+    "infy26c:p45:t1:r13:c4",
+    "infy26c:p45:t1:r14:c2",
+    "infy26c:p45:t1:r14:c4",
+    "infy26c:p45:t1:r16:c2",
+    "infy26c:p45:t1:r16:c4",
+    "infy26c:p45:t1:r17:c2",
+    "infy26c:p45:t1:r17:c4",
+    "infy26c:p45:t1:r18:c2",
+    "infy26c:p45:t1:r18:c4",
+    "infy26c:p45:t1:r22:c2",
+    "infy26c:p45:t1:r22:c4",
+    "infy26c:p45:t1:r24:c2",
+    "infy26c:p45:t1:r24:c4",
+    "infy26c:p45:t1:r26:c2",
+    "infy26c:p45:t1:r26:c4",
+    "infy26c:p45:t1:r27:c2",
+    "infy26c:p45:t1:r27:c4",
+    "infy26c:p45:t1:r5:c2",
+    "infy26c:p45:t1:r5:c4",
+    "infy26c:p45:t1:r6:c2",
+    "infy26c:p45:t1:r6:c4",
+    "infy26c:p45:t1:r7:c2",
+    "infy26c:p45:t1:r7:c4",
+    "infy26c:p45:t1:r8:c2",
+    "infy26c:p45:t1:r8:c4",
+    "infy26c:p45:t1:r9:c2",
+    "infy26c:p45:t1:r9:c4",
+    "infy26c:p45:t2:r3:c2",
+    "infy26c:p45:t2:r3:c4",
+    "infy26c:p45:t2:r4:c2",
+    "infy26c:p45:t2:r4:c4",
+    "infy26c:p45:t2:r5:c2",
+    "infy26c:p45:t2:r5:c4",
+    "infy26c:p45:t2:r6:c2",
+    "infy26c:p45:t2:r6:c4",
+    "infy26c:p45:t3:r5:c2",
+    "infy26c:p45:t3:r5:c4",
+    "infy26c:p45:t3:r6:c2",
+    "infy26c:p45:t3:r6:c4",
+    "infy26c:p45:t3:r7:c2",
+    "infy26c:p45:t3:r7:c4"
+   ],
+   "baseline_b": {
+    "status": "answered",
+    "value": "564",
+    "unit": "INR crore",
+    "cells": [
+     "infy26c:p45:t1:r14:c4",
+     "infy26c:p45:t1:r5:c4"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "movement",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "answered",
+     "value": "564",
+     "unit": "INR crore",
+     "cells": [
+      "infy26c:p45:t1:r14:c4",
+      "infy26c:p45:t1:r5:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "movement",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "answered",
+     "value": "564",
+     "unit": "INR crore",
+     "cells": [
+      "infy26c:p45:t1:r14:c4",
+      "infy26c:p45:t1:r5:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "movement",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "answered",
+     "value": "564",
+     "unit": "INR crore",
+     "cells": [
+      "infy26c:p45:t1:r14:c4",
+      "infy26c:p45:t1:r5:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "movement",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "answered",
+    "value": "564",
+    "unit": "INR crore",
+    "cells": [],
+    "notes": [],
+    "page": 45,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1120
+   },
+   "baseline_a_reply": "WORKING: 1,747 – 1,183 = 564 INR crore (pension benefit obligations at end of FY2026 vs FY2025)  \nSTATUS: ANSWER  \nVALUE: 564  \nUNIT: INR crore  \nPAGE: 45"
+  },
+  {
+   "id": "locked-L9",
+   "doc_id": "infy26c",
+   "question": "What was Infosys's employee attrition rate in FY2026?",
+   "asked_at": "2026-12-24T11:56:41+00:00",
+   "cellproof": {
+    "status": "needs_choice",
+    "value": null,
+    "unit": null,
+    "cells": [],
+    "notes": [],
+    "page": null,
+    "function": null,
+    "gate": "G8",
+    "reason": "CellProof does not recognise the measure in this question. Choose one of these rows.",
+    "no_program": false,
+    "latency_ms": 8
+   },
+   "replies": [],
+   "retrieved": [],
+   "baseline_b": {
+    "status": "needs_choice",
+    "value": null,
+    "unit": null,
+    "cells": [],
+    "notes": [],
+    "page": null,
+    "function": null,
+    "gate": "G8",
+    "reason": "CellProof does not recognise the measure in this question. Choose one of these rows.",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "needs_choice",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": "G8",
+     "reason": "CellProof does not recognise the measure in this question. Choose one of these rows.",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "needs_choice",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": "G8",
+     "reason": "CellProof does not recognise the measure in this question. Choose one of these rows.",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "needs_choice",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": "G8",
+     "reason": "CellProof does not recognise the measure in this question. Choose one of these rows.",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "refused",
+    "value": null,
+    "unit": null,
+    "cells": [],
+    "notes": [],
+    "page": null,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 713
+   },
+   "baseline_a_reply": "WORKING: NONE\nSTATUS: NOT_IN_FILING\nVALUE: NONE\nUNIT: NONE\nPAGE: NONE"
+  },
+  {
+   "id": "locked-L10",
+   "doc_id": "infy26c",
+   "question": "How much did Infosys's costs go up in FY2026?",
+   "asked_at": "2026-12-24T11:57:52+00:00",
+   "cellproof": {
+    "status": "refused",
+    "value": null,
+    "unit": null,
+    "cells": [],
+    "notes": [],
+    "page": null,
+    "function": null,
+    "gate": "G8",
+    "reason": "CellProof does not recognise the measure in this question.",
+    "no_program": false,
+    "latency_ms": 1
+   },
+   "replies": [],
+   "retrieved": [],
+   "baseline_b": {
+    "status": "refused",
+    "value": null,
+    "unit": null,
+    "cells": [],
+    "notes": [],
+    "page": null,
+    "function": null,
+    "gate": "G8",
+    "reason": "CellProof does not recognise the measure in this question.",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "refused",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": "G8",
+     "reason": "CellProof does not recognise the measure in this question.",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "refused",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": "G8",
+     "reason": "CellProof does not recognise the measure in this question.",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "refused",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": "G8",
+     "reason": "CellProof does not recognise the measure in this question.",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "answered",
+    "value": "12706",
+    "unit": "INR crore",
+    "cells": [],
+    "notes": [],
+    "page": 3,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1439
+   },
+   "baseline_a_reply": "WORKING: FY2026 total expenses = 95,094 + 15,421 + 2,097 + 15,722 + 603 + 2,090 + 4,902 + 416 + 5,343 = 141,688; FY2025 total expenses = 85,950 + 12,937 + 1,894 + 15,911 + 620 + 1,655 + 4,812 + 416 + 4,787 = 128,982; Increase = 141,688 – 128,982 = 12,706 INR crore\nSTATUS: ANSWER\nVALUE: 12706\nUNIT: INR crore\nPAGE: 3"
+  },
+  {
+   "id": "unseen-T1",
+   "doc_id": "tcs26c",
+   "question": "By how much did TCS's profit before tax grow in FY2026 excluding exceptional items?",
+   "asked_at": "2026-12-24T12:00:15+00:00",
+   "cellproof": {
+    "status": "verified",
+    "value": "7.166582479986530131178154322",
+    "unit": "percent",
+    "cells": [
+     "tcs26c:p2:t1:r17:c3",
+     "tcs26c:p2:t1:r14:c3",
+     "tcs26c:p2:t1:r16:c3",
+     "tcs26c:p2:t1:r15:c3",
+     "tcs26c:p2:t1:r17:c4"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "growth_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1432
+   },
+   "replies": [
+    {
+     "text": "adj = add_back(base=cell(\"tcs26c:p2:t1:r17:c3\"), items=[cell(\"tcs26c:p2:t1:r14:c3\"), cell(\"tcs26c:p2:t1:r16:c3\"), cell(\"tcs26c:p2:t1:r15:c3\")])\nanswer = growth_pct(current=adj, previous=cell(\"tcs26c:p2:t1:r17:c4\"))",
+     "model": "openai/gpt-oss-120b",
+     "input_tokens": 3265,
+     "output_tokens": 685
+    }
+   ],
+   "retrieved": [
+    "tcs26c:p1:t1:r16:c3",
+    "tcs26c:p1:t1:r16:c4",
+    "tcs26c:p1:t1:r17:c3",
+    "tcs26c:p1:t1:r17:c4",
+    "tcs26c:p1:t1:r31:c3",
+    "tcs26c:p1:t1:r31:c4",
+    "tcs26c:p1:t1:r48:c3",
+    "tcs26c:p1:t1:r48:c4",
+    "tcs26c:p2:t1:r12:c3",
+    "tcs26c:p2:t1:r12:c4",
+    "tcs26c:p2:t1:r14:c3",
+    "tcs26c:p2:t1:r14:c4",
+    "tcs26c:p2:t1:r15:c3",
+    "tcs26c:p2:t1:r15:c4",
+    "tcs26c:p2:t1:r16:c3",
+    "tcs26c:p2:t1:r16:c4",
+    "tcs26c:p2:t1:r17:c3",
+    "tcs26c:p2:t1:r17:c4",
+    "tcs26c:p2:t1:r19:c3",
+    "tcs26c:p2:t1:r19:c4",
+    "tcs26c:p2:t1:r20:c3",
+    "tcs26c:p2:t1:r20:c4",
+    "tcs26c:p2:t1:r21:c3",
+    "tcs26c:p2:t1:r21:c4",
+    "tcs26c:p2:t1:r25:c3",
+    "tcs26c:p2:t1:r25:c4",
+    "tcs26c:p2:t1:r26:c3",
+    "tcs26c:p2:t1:r26:c4",
+    "tcs26c:p2:t1:r27:c3",
+    "tcs26c:p2:t1:r27:c4",
+    "tcs26c:p2:t1:r29:c3",
+    "tcs26c:p2:t1:r29:c4",
+    "tcs26c:p2:t1:r30:c3",
+    "tcs26c:p2:t1:r30:c4",
+    "tcs26c:p2:t1:r31:c3",
+    "tcs26c:p2:t1:r31:c4",
+    "tcs26c:p2:t1:r32:c3",
+    "tcs26c:p2:t1:r32:c4",
+    "tcs26c:p2:t1:r33:c3",
+    "tcs26c:p2:t1:r33:c4",
+    "tcs26c:p6:t1:r10:c2",
+    "tcs26c:p6:t1:r10:c3",
+    "tcs26c:p6:t1:r21:c2",
+    "tcs26c:p6:t1:r21:c3",
+    "tcs26c:p6:t1:r34:c2",
+    "tcs26c:p6:t1:r34:c3"
+   ],
+   "baseline_b": {
+    "status": "answered",
+    "value": "7.166582479986530131178154322",
+    "unit": "percent",
+    "cells": [
+     "tcs26c:p2:t1:r17:c3",
+     "tcs26c:p2:t1:r14:c3",
+     "tcs26c:p2:t1:r16:c3",
+     "tcs26c:p2:t1:r15:c3",
+     "tcs26c:p2:t1:r17:c4"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "growth_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "answered",
+     "value": "7.166582479986530131178154322",
+     "unit": "percent",
+     "cells": [
+      "tcs26c:p2:t1:r17:c3",
+      "tcs26c:p2:t1:r14:c3",
+      "tcs26c:p2:t1:r16:c3",
+      "tcs26c:p2:t1:r15:c3",
+      "tcs26c:p2:t1:r17:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "growth_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "answered",
+     "value": "7.166582479986530131178154322",
+     "unit": "percent",
+     "cells": [
+      "tcs26c:p2:t1:r17:c3",
+      "tcs26c:p2:t1:r14:c3",
+      "tcs26c:p2:t1:r16:c3",
+      "tcs26c:p2:t1:r15:c3",
+      "tcs26c:p2:t1:r17:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "growth_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "answered",
+     "value": "7.166582479986530131178154322",
+     "unit": "percent",
+     "cells": [
+      "tcs26c:p2:t1:r17:c3",
+      "tcs26c:p2:t1:r14:c3",
+      "tcs26c:p2:t1:r16:c3",
+      "tcs26c:p2:t1:r15:c3",
+      "tcs26c:p2:t1:r17:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "growth_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "answered",
+    "value": "7.17",
+    "unit": "percent",
+    "cells": [],
+    "notes": [],
+    "page": 2,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1311
+   },
+   "baseline_a_reply": "WORKING: (70,013‑65,331)/65,331*100=7.17% on PDF page 2  \nSTATUS: ANSWER  \nVALUE: 7.17  \nUNIT: percent  \nPAGE: 2"
+  },
+  {
+   "id": "unseen-T2",
+   "doc_id": "tcs26c",
+   "question": "By how much did TCS's profit before tax grow in FY2026 excluding non-recurring items?",
+   "asked_at": "2026-12-24T12:01:26+00:00",
+   "cellproof": {
+    "status": "needs_choice",
+    "value": null,
+    "unit": null,
+    "cells": [],
+    "notes": [],
+    "page": null,
+    "function": null,
+    "gate": "G6",
+    "reason": "The notes describe only \"Statutory impact of new Labour Codes\" as non-recurring, not every exceptional item. Choose what should be left out.",
+    "no_program": false,
+    "latency_ms": 22
+   },
+   "replies": [],
+   "retrieved": [],
+   "baseline_b": {
+    "status": "refused",
+    "value": null,
+    "unit": null,
+    "cells": [],
+    "notes": [],
+    "page": null,
+    "function": null,
+    "gate": null,
+    "reason": "No program was saved.",
+    "no_program": true,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "refused",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": null,
+     "reason": "No program was saved.",
+     "no_program": true,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "refused",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": null,
+     "reason": "No program was saved.",
+     "no_program": true,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "needs_choice",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": "G6",
+     "reason": "The notes describe only \"Statutory impact of new Labour Codes\" as non-recurring, not every exceptional item.",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "answered",
+    "value": "7.17",
+    "unit": "percent",
+    "cells": [],
+    "notes": [],
+    "page": 2,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1253
+   },
+   "baseline_a_reply": "WORKING: FY2026 profit before exceptional items and tax = 70,013 INR cr; FY2025 profit before tax = 65,331 INR cr; growth = (70,013‑65,331)/65,331 × 100 = 7.17 %  \nSTATUS: ANSWER  \nVALUE: 7.17  \nUNIT: percent  \nPAGE: 2"
+  },
+  {
+   "id": "unseen-T3",
+   "doc_id": "tcs26c",
+   "question": "By what percentage did TCS's revenue from operations grow in FY2026?",
+   "asked_at": "2026-12-24T12:12:02+00:00",
+   "cellproof": {
+    "status": "verified",
+    "value": "4.581237956478826902288856512",
+    "unit": "percent",
+    "cells": [
+     "tcs26c:p2:t1:r2:c3",
+     "tcs26c:p2:t1:r2:c4"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "growth_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 811
+   },
+   "replies": [
+    {
+     "text": "answer = growth_pct(current=cell(\"tcs26c:p2:t1:r2:c3\"), previous=cell(\"tcs26c:p2:t1:r2:c4\"))",
+     "model": "openai/gpt-oss-120b",
+     "input_tokens": 3005,
+     "output_tokens": 283
+    }
+   ],
+   "retrieved": [
+    "tcs26c:p1:t1:r49:c3",
+    "tcs26c:p1:t1:r49:c4",
+    "tcs26c:p1:t1:r55:c3",
+    "tcs26c:p1:t1:r55:c4",
+    "tcs26c:p2:t1:r2:c3",
+    "tcs26c:p2:t1:r2:c4",
+    "tcs26c:p2:t1:r32:c3",
+    "tcs26c:p2:t1:r32:c4",
+    "tcs26c:p6:t1:r30:c2",
+    "tcs26c:p6:t1:r30:c3",
+    "tcs26c:p6:t1:r33:c2",
+    "tcs26c:p6:t1:r33:c3",
+    "tcs26c:p6:t1:r35:c2",
+    "tcs26c:p6:t1:r35:c3",
+    "tcs26c:p6:t1:r37:c2",
+    "tcs26c:p6:t1:r37:c3",
+    "tcs26c:p6:t1:r38:c2",
+    "tcs26c:p6:t1:r38:c3",
+    "tcs26c:p6:t1:r39:c2",
+    "tcs26c:p6:t1:r39:c3",
+    "tcs26c:p6:t1:r3:c2",
+    "tcs26c:p6:t1:r3:c3",
+    "tcs26c:p6:t1:r42:c2",
+    "tcs26c:p6:t1:r42:c3",
+    "tcs26c:p6:t1:r43:c2",
+    "tcs26c:p6:t1:r43:c3",
+    "tcs26c:p6:t1:r44:c2",
+    "tcs26c:p6:t1:r44:c3",
+    "tcs26c:p6:t1:r46:c2",
+    "tcs26c:p6:t1:r46:c3",
+    "tcs26c:p6:t1:r47:c2",
+    "tcs26c:p6:t1:r47:c3",
+    "tcs26c:p6:t1:r48:c2",
+    "tcs26c:p6:t1:r48:c3",
+    "tcs26c:p6:t1:r49:c2",
+    "tcs26c:p6:t1:r49:c3",
+    "tcs26c:p6:t1:r50:c2",
+    "tcs26c:p6:t1:r50:c3",
+    "tcs26c:p6:t1:r51:c2",
+    "tcs26c:p6:t1:r51:c3",
+    "tcs26c:p6:t1:r52:c2",
+    "tcs26c:p6:t1:r52:c3",
+    "tcs26c:p6:t1:r53:c2",
+    "tcs26c:p6:t1:r53:c3",
+    "tcs26c:p6:t1:r54:c2",
+    "tcs26c:p6:t1:r54:c3",
+    "tcs26c:p6:t1:r55:c2",
+    "tcs26c:p6:t1:r55:c3",
+    "tcs26c:p6:t1:r57:c2",
+    "tcs26c:p6:t1:r57:c3"
+   ],
+   "baseline_b": {
+    "status": "answered",
+    "value": "4.581237956478826902288856512",
+    "unit": "percent",
+    "cells": [
+     "tcs26c:p2:t1:r2:c3",
+     "tcs26c:p2:t1:r2:c4"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "growth_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "answered",
+     "value": "4.581237956478826902288856512",
+     "unit": "percent",
+     "cells": [
+      "tcs26c:p2:t1:r2:c3",
+      "tcs26c:p2:t1:r2:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "growth_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "answered",
+     "value": "4.581237956478826902288856512",
+     "unit": "percent",
+     "cells": [
+      "tcs26c:p2:t1:r2:c3",
+      "tcs26c:p2:t1:r2:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "growth_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "answered",
+     "value": "4.581237956478826902288856512",
+     "unit": "percent",
+     "cells": [
+      "tcs26c:p2:t1:r2:c3",
+      "tcs26c:p2:t1:r2:c4"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "growth_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": null,
+   "baseline_a_reply": null
   }
  ]
 }
