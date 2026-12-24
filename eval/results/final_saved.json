@@ -1,0 +1,100 @@
+{
+ "name": "final",
+ "service": "groq",
+ "model": "openai/gpt-oss-120b",
+ "prompt_version": "m4-2",
+ "commit": "3cb8e85",
+ "started_at": "2026-12-24T11:40:06+00:00",
+ "finished_at": null,
+ "records": [
+  {
+   "id": "locked-L1",
+   "doc_id": "infy26c",
+   "question": "What were Infosys's communication expenses in FY2026?",
+   "asked_at": "2026-12-24T11:40:06+00:00",
+   "cellproof": {
+    "status": "refused",
+    "value": null,
+    "unit": null,
+    "cells": [],
+    "notes": [],
+    "page": null,
+    "function": null,
+    "gate": "G8",
+    "reason": "CellProof does not recognise the measure in this question. The closest row is \"Communication expenses\".",
+    "no_program": false,
+    "latency_ms": 2
+   },
+   "replies": [],
+   "retrieved": [],
+   "baseline_b": {
+    "status": "refused",
+    "value": null,
+    "unit": null,
+    "cells": [],
+    "notes": [],
+    "page": null,
+    "function": null,
+    "gate": "G8",
+    "reason": "CellProof does not recognise the measure in this question. The closest row is \"Communication expenses\".",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "refused",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": "G8",
+     "reason": "CellProof does not recognise the measure in this question. The closest row is \"Communication expenses\".",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "refused",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": "G8",
+     "reason": "CellProof does not recognise the measure in this question. The closest row is \"Communication expenses\".",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "refused",
+     "value": null,
+     "unit": null,
+     "cells": [],
+     "notes": [],
+     "page": null,
+     "function": null,
+     "gate": "G8",
+     "reason": "CellProof does not recognise the measure in this question. The closest row is \"Communication expenses\".",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "answered",
+    "value": "603",
+    "unit": "INR crore",
+    "cells": [],
+    "notes": [],
+    "page": 3,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 862
+   },
+   "baseline_a_reply": "WORKING: Communication expenses FY2026 = 603 INR crore  \nSTATUS: ANSWER  \nVALUE: 603  \nUNIT: INR crore  \nPAGE: 3"
+  }
+ ]
+}
