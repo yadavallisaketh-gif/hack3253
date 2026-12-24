@@ -20,6 +20,10 @@ _NAMES = {
     "total_non_current_assets": "total non-current assets",
     "total_non_current_liabilities": "total non-current liabilities",
     "depreciation_amortization": "depreciation and amortization",
+    "technical_subcontractor_cost": "cost of technical sub-contractors",
+    "software_package_cost": "cost of software packages",
+    "consultancy_and_professional_charges": "consultancy and professional charges",
+    "equipment_and_software_licence_cost": "cost of equipment and software licences",
     "gratuity_past_service": "gratuity past service cost",
     "obligation_opening": "benefit obligation at the start",
     "obligation_closing": "benefit obligation",
@@ -28,7 +32,8 @@ _NAMES = {
 _PLURAL = {
     "total_expenses", "trade_receivables", "total_current_assets", "total_assets",
     "total_non_current_assets", "total_current_liabilities", "total_non_current_liabilities",
-    "cash_and_equivalents",
+    "cash_and_equivalents", "communication_expenses", "travel_expenses", "other_expenses",
+    "consultancy_and_professional_charges", "trade_payables",
 }  # fmt: skip
 
 

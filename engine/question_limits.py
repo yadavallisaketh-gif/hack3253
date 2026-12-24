@@ -27,6 +27,8 @@ _ARTICLE_TEXT = "the a an its their this that these those and or financial other
 _ARTICLES = frozenset(_ARTICLE_TEXT.split())
 # Checked in capital letters, because "us" is also an ordinary word.
 _US = re.compile(r"\bU\.?S\.?A?\b(?P<money>\s?(?:\$|dollars?))?")
+# Tax paid in cash is another row than the tax expense of the year.
+_PAID = re.compile(r"\b(?:pay|pays|paid|paying|payments?)\b")
 _PLAIN_TEXT = """
     report reported reporting record recorded earn earned generate generated make post posted book
     booked produce produced achieve achieved deliver delivered incur incurred spend spent pay paid
@@ -71,6 +73,9 @@ def unshown_limit(intent: Intent, filing: Filing) -> str | None:
     shown = _shown(intent, filing) | _PLAIN
     company = re.escape(normalise(filing.document.company))
     for clause in words.clauses_of(intent.question):
+        paid = _PAID.search(clause)
+        if paid and any(p.metric == "total_tax_expense" for p in intent.parts):
+            return paid.group()
         if words.EXPLAIN.search(clause):
             continue  # answered with sentences from the notes, not with a figure
         text = re.sub(rf"\b{company}\b", " ", words.KNOWN.sub(" ", clause))
@@ -109,6 +114,8 @@ def _unshown_in(tokens: list[str], shown: set[str]) -> list[str]:
 _SUM = re.compile(
     r"\b(?:less|minus|plus|than|times|divided|multiplied|ratio|difference between|sum of|combined)\b"
 )
+# "Income before tax expense" is another figure than tax expense itself.
+_NET_OF = re.compile(rf"\b(?:before|after|net of) (?:the |any |all |its )?{_METRIC}\b")
 _AND_MEASURE = re.compile(rf"\b(?:and|or|plus) (?:the |its )?{_METRIC}\b")
 
 
@@ -121,6 +128,8 @@ def unknown_sum(intent: Intent) -> str | None:
         text = mark_metrics(clause, _METRIC)
         left_out = words.ANY_LEFT_OUT.search(text)
         if left_out and intent.adjustment == "exclude_named" and _AND_MEASURE.search(left_out.group()):
+            return clause
+        if _NET_OF.search(text) and all(p.metric != "free_cash_flow" for p in intent.parts):
             return clause
         looked_up = all(p.operation in ("lookup", "explain", "total") for p in intent.parts)
         if looked_up and text.count(_METRIC) > 1 and _SUM.search(text):

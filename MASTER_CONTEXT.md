@@ -211,6 +211,14 @@ error codes              question_empty, question_too_long, invalid_request (422
 
 Runs are saved in `data/runs.db`, never in `data/cellproof.db`. `RUNS_DB` can name another file. Stored answers are in `data/saved_answers.json`; `scripts/save_answers.py` makes them from real runs.
 
+## Clarifications (added 24 December 2026, after the final test)
+
+22. More pairs for `share_pct`, besides those in Clarification 5: each expense row (`EXPENSES` in `core/vocabulary.py`) / `total_expenses` or `revenue`, and `operating_cash` / `revenue`.
+23. `trade_payables` is the balance under a "current liabilities" heading. The row of the same name in a cash flow statement is a movement, so its metric is `unknown`.
+24. "Costs" or "expenses" alone needs a choice. Those choices have no `display`, and neither do the choices for a measure that the offered rows do not print, such as "attrition rate".
+25. A measure after "before", "after" or "net of" is refused, except in free cash flow, because it asks for another figure than the measure itself.
+26. The final test belongs to commit `b71a411`. Later code must not change `eval/results`.
+
 ## Coding standards
 
 Type hints everywhere. Pydantic models between modules. Files under about 300 lines. `snake_case` in Python and JSON, `PascalCase` for React components. `ruff` clean. Plain error messages that say what to do. No new dependency without a reason in the pull request or commit. Small commits that describe the change.

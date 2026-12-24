@@ -211,6 +211,31 @@ In a separate test we planted 120 mistakes in 11 correct programs, and all 120 w
 
 Every reply and score is in [`eval/results`](eval/results).
 
+#### After the test
+
+**The score was not measured again. It stays 9 of 14.** After the test we fixed faults that it had shown us, so nothing below counts as a result.
+
+- **More row names.** CellProof now knows the ordinary expense rows of both filings, such as communication expenses, travel expenses, sub-contractor cost and other expenses, and also trade payables and total tax expense.
+- **More shares.** Each expense row can be a share of total expenses or of revenue, and operating cash flow can be a share of revenue.
+- **"Costs" alone asks which cost.** It offers rows to choose from and shows no number.
+- **No figure beside a guess.** When no row prints the measure asked for, such as cost of revenue, the rows it offers no longer show their figures.
+- **Two checks are stricter.** "Profit before finance cost" used to be answered with the finance cost itself. It is now refused. A question about tax *paid* is not answered with the tax expense.
+- **The stored cells.** Only the measure name of 26 cells changed. No value, label, unit, year or place did.
+
+The model was not asked any question again. The employee attrition rate (L9) still leads to a choice of rows instead of the plain refusal the test wanted.
+
+To rebuild the figures of the final test, use the code from before this fix, commit `b71a411`. No AI is called:
+
+```powershell
+git checkout b71a411
+```
+
+```powershell
+.venv\Scripts\python -m eval.run_eval --rebuild final
+```
+
+Afterwards, `git switch -` brings you back. With newer code, some saved programs give another outcome. That is not a new result.
+
 ### How the test is made
 
 | Set | Questions | Purpose |
@@ -251,7 +276,7 @@ To see it yourself, choose TCS as the filing. Its three example buttons ask T1 (
 - **Chosen pages only.** Five pages of each filing: Infosys PDF pages 2, 3, 6, 41 and 45, and TCS PDF pages 1, 2, 6, 61 and 62.
 - **A small test.** With 14 final questions, one different answer changes the result noticeably.
 - **No upload.** A new filing has to be prepared on a laptop first.
-- **A fixed vocabulary.** It refuses rows whose wording it does not know. For TCS, that includes operating cash flow (TCS, PDF page 6).
+- **A fixed vocabulary.** It knows the main rows and the ordinary expense rows, and refuses rows whose wording it does not know. For TCS, that includes operating cash flow (TCS, PDF page 6), so its share of revenue is refused too.
 - **Financial filings only.** It does not read legal documents.
 - **The checks can miss things.** They catch the mistakes we thought of. Open the cell before you rely on a number.
 

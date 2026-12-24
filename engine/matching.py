@@ -3,8 +3,9 @@
 import re
 
 from core.models import UNKNOWN, Cell
-from core.vocabulary import EXCEPTIONAL, metrics_in, normalise
+from core.vocabulary import EXCEPTIONAL, EXPENSES, metrics_in, normalise
 from engine.filing import Filing
+from engine.question_words import GOES
 
 _COMMON_TEXT = """
     a an and any are as at be been but by came come comes company compared did do does due
@@ -18,6 +19,7 @@ _COMMON_TEXT = """
     off offs time exceptional without fy refer note
 """
 _COMMON = frozenset(_COMMON_TEXT.split())
+_ANY_COST = re.compile(r"\b(?:costs?|expenses?)\b")
 
 
 def content_words(text: str) -> set[str]:
@@ -92,6 +94,18 @@ def plan_columns(filing: Filing) -> list[tuple[str, str]]:
             place = (cell.table_id, cell.col_path.split(" > ")[0])
             seen.setdefault(place, set()).add(cell.metric)
     return [place for place, ends in seen.items() if len(ends) == 2]
+
+
+def cost_rows(text: str, filing: Filing, year: str) -> list[Cell]:
+    """Return the expense rows, total first, when the text says only "costs" or "expenses"."""
+    bare = GOES.sub(" ", normalise(text))
+    if not _ANY_COST.search(bare) or content_words(bare) - content_words(filing.document.company):
+        return []
+    rows: dict[str, Cell] = {}
+    for cell in filing.cells:
+        if cell.metric in EXPENSES | {"total_expenses"} and cell.period == year and cell.row_label:
+            rows.setdefault(cell.metric, cell)
+    return sorted(rows.values(), key=lambda c: c.metric != "total_expenses")
 
 
 def closest_rows(text: str, filing: Filing, year: str) -> list[Cell]:

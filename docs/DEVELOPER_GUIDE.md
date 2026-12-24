@@ -129,6 +129,20 @@ pytest -q
 ruff check .
 ```
 
+### After a change to the vocabulary
+
+The name of each cell's measure is stored in the database. After a change to `core/vocabulary.py`, name the stored cells again. No PDF is needed. The first command only shows what would change:
+
+```powershell
+python -m scripts.update_metrics
+```
+
+```powershell
+python -m scripts.update_metrics --write
+```
+
+It writes only the column `metric`, compares every column before and after, and undoes everything if another column would change.
+
 ### How each number is checked
 
 Docling reads the tables. Then every number is read a second time from the printed page:

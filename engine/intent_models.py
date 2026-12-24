@@ -57,6 +57,7 @@ class Intent(BaseModel):
     parts: list[Part] = []
     messages: list[str] = []
     choices: list[Choice] = []
+    choices_show_figures: bool = True
     refusal: Refusal | None = None
 
 

@@ -33,7 +33,7 @@ Run everything from the repository root. On Windows, write `.venv\Scripts\python
 | `python -m eval.validate` | Checks every question. The first time all is well, it writes `eval/hashes.json` |
 | `python -m eval.run_eval --set dev` | Runs the practice questions |
 | `python -m eval.run_eval --final` | Runs the locked and unseen questions, once |
-| `python -m eval.run_eval --rebuild final` | Works out every figure again from the saved run. No AI calls, so anyone can check it. If only the wording of the note is different, it updates the note |
+| `python -m eval.run_eval --rebuild final` | Works out every figure again from the saved run. No AI calls, so anyone can check it. For `final`, use the code of commit `b71a411`: the engine was changed after the test. If only the wording of the note is different, it updates the note |
 | `python -m eval.faults` | Breaks correct programs and counts how many the checks catch. No AI calls |
 
 Add `--service gemini` to use Gemma instead of the default, `openai/gpt-oss-120b` on Groq. One run uses one model from start to end. There are about 70 seconds between two AI calls, so allow about 3 minutes for each question. If a run stops, run the same command again: finished questions are not asked again.

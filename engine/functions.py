@@ -11,7 +11,7 @@ from decimal import Context, Decimal, localcontext
 
 from core.models import UNKNOWN, Cell
 from core.numbers import is_dash
-from core.vocabulary import EXCEPTIONAL, normalise
+from core.vocabulary import EXCEPTIONAL, EXPENSES, normalise
 from engine.gates import (
     ALL_GATES,
     ALWAYS_ON,
@@ -33,13 +33,13 @@ BEFORE_EXCEPTIONAL = "profit_before_exceptional"
 PROFITS = {AFTER_EXCEPTIONAL, BEFORE_EXCEPTIONAL, "profit_for_year"}
 SHARE_PAIRS = {
     ("free_cash_flow", "revenue"),
-    ("employee_cost", "total_expenses"),
+    ("operating_cash", "revenue"),
     ("revenue", "total_income"),
     ("other_income", "total_income"),
     ("trade_receivables", "total_current_assets"),
     ("goodwill", "total_assets"),
     ("total_current_assets", "total_assets"),
-}
+} | {(expense, whole) for expense in EXPENSES for whole in ("total_expenses", "revenue")}
 # These results finish a calculation. Using one inside another would change its meaning.
 FINISHED = {"growth_pct", "change", "share_pct", "margin_pct"}
 
