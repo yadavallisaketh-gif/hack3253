@@ -3,7 +3,7 @@
  "run_at": "2026-12-24T13:33:39+00:00",
  "commit": "3cb8e85",
  "model": "openai/gpt-oss-120b",
- "note": "Baseline A searches the page text and lets the same model calculate. It cites no cells, so its verified accuracy counts only the status and the value, which is an easier test. Baseline B runs CellProof's first program with checks G4 to G8 off and no second try. 2 of the 14 questions were known in advance. For 1 question(s) CellProof stopped before it asked the model. Baseline B has no program for them, and this is counted as a refusal.",
+ "note": "Baseline A searches the page text and lets the same model calculate. It cites no cells, so its verified accuracy counts only the status and the value, which is an easier test. Baseline B runs CellProof's first program with checks G4 to G8 off and no second try. 2 of the 14 questions were known in advance. CellProof stopped before it asked the model on 5 of 14 questions (L1, L5, L9, L10, T2). Baseline B refused L1, L5, L10 too, because it keeps the rules that read the question. For the same reason it asked for a choice on L9. On T2 CellProof was stopped by a check that is off in Baseline B. No program was written, so Baseline B had nothing to run, and this is counted as a refusal.",
  "systems": [
   {
    "name": "cellproof",

@@ -6,7 +6,7 @@ import pytest
 
 from engine.model_client import ModelServiceError
 from eval import run_eval
-from eval.report import SavedRun, evaluate, for_website, lines_for
+from eval.report import SavedRun, evaluate, for_website, lines_for, stopped_early_note
 from eval.run_eval import ask_all, planted_faults, replay_differences, start_or_continue
 from eval.schema import as_line
 from eval.systems import PatientClient, StopRun, run_cellproof
@@ -133,6 +133,22 @@ def test_a_question_stopped_by_the_rules_has_no_program(tmp_path) -> None:
     assert (record.baseline_b.status, record.baseline_b.no_program) == ("refused", True)
 
 
+def test_the_note_counts_every_question_where_no_model_was_asked(finished) -> None:
+    assert "on 1 of 3 questions (3)" in stopped_early_note(finished)
+    assert stopped_early_note(finished.model_copy(update={"records": finished.records[:2]})) is None
+    first, second, third = (record.model_copy(deep=True) for record in finished.records)
+    for number, (record, status) in enumerate(
+        [(first, "refused"), (second, "needs_choice"), (third, "refused")], start=1
+    ):
+        record.id, record.replies, record.baseline_b.status = f"locked-L{number}", [], status
+    third.baseline_b.no_program = True
+    note = stopped_early_note(finished.model_copy(update={"records": [first, second, third]}))
+    assert "on 3 of 3 questions (L1, L2, L3)" in note
+    assert "Baseline B refused L1 too" in note
+    assert "asked for a choice on L2" in note
+    assert "On L3 CellProof was stopped by a check that is off" in note
+
+
 def test_stored_answers_are_never_used(filing) -> None:
     from tests.saved_client import D2
 
@@ -153,9 +169,16 @@ def test_rebuild_needs_no_model_and_finds_a_changed_figure(finished, tmp_path, m
     run_eval.write_json(tmp_path / "dev.json", website)
     assert run_eval.rebuild("dev", tmp_path, tmp_path) == 0
     assert "are the same as dev.json" in capsys.readouterr().out
+    # Only another note: the note is updated.
+    run_eval.write_json(tmp_path / "dev.json", {**website, "note": "Old words."})
+    assert run_eval.rebuild("dev", tmp_path, tmp_path) == 0
+    assert json.loads((tmp_path / "dev.json").read_text(encoding="utf-8")) == website
+    # Another figure: nothing is written, not even the note.
     website["systems"][0]["sets"][0]["metrics"]["numerical_accuracy"]["numerator"] += 1
+    website["note"] = "Old words."
     run_eval.write_json(tmp_path / "dev.json", website)
     assert run_eval.rebuild("dev", tmp_path, tmp_path) == 1
+    assert json.loads((tmp_path / "dev.json").read_text(encoding="utf-8")) == website
 
 
 # The final test ---------------------------------------------------------------------------------

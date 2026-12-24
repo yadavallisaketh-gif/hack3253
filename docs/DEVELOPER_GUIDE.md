@@ -15,7 +15,7 @@ Type a question on the home page, read the answer, and click any number to see i
 | `GET /api/runs/{id}` | A saved run |
 | `GET /api/cells/{id}` | One number from the filing, with its place on the page |
 | `GET /api/pages/{doc_id}/{pdf_page}.png` | The image of a page |
-| `GET /api/eval` | The final test results. Nothing is measured yet, so it says `{"measured": false}`. |
+| `GET /api/eval` | The final test results, from `eval/results/final.json`: the counts for CellProof and both baselines, the failure groups, the planted mistakes and a note. Without that file it says `{"measured": false}`. |
 
 The Infosys data is 377 checked numbers from five pages. See [Ask a question](#ask-a-question-milestone-4).
 

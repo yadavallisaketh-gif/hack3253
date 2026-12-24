@@ -33,7 +33,7 @@ Run everything from the repository root. On Windows, write `.venv\Scripts\python
 | `python -m eval.validate` | Checks every question. The first time all is well, it writes `eval/hashes.json` |
 | `python -m eval.run_eval --set dev` | Runs the practice questions |
 | `python -m eval.run_eval --final` | Runs the locked and unseen questions, once |
-| `python -m eval.run_eval --rebuild final` | Works out every figure again from the saved run. No AI calls, so anyone can check it |
+| `python -m eval.run_eval --rebuild final` | Works out every figure again from the saved run. No AI calls, so anyone can check it. If only the wording of the note is different, it updates the note |
 | `python -m eval.faults` | Breaks correct programs and counts how many the checks catch. No AI calls |
 
 Add `--service gemini` to use Gemma instead of the default, `openai/gpt-oss-120b` on Groq. One run uses one model from start to end. There are about 70 seconds between two AI calls, so allow about 3 minutes for each question. If a run stops, run the same command again: finished questions are not asked again.
@@ -61,7 +61,7 @@ All of them use the same model in one run.
   - It reads the text that our database already holds, not the PDF. That text is cleaner than most text search gets, which helps it.
   - It sees only the pieces that fit in the prompt, and it has one try.
   - It names a page but no cell. So it is compared on answers and refusals only, and its "verified answer accuracy" counts the status and the value without evidence. That is an easier test than CellProof's.
-- **Baseline B**: CellProof's first program for each question, run again with checks G4 to G8 off and no retry. The fixed rules that read the question, and the search, are still there. If CellProof stopped before it asked the model, there is no program. That counts as a refusal, which can make Baseline B look better than it is.
+- **Baseline B**: CellProof's first program for each question, run again with checks G4 to G8 off and no retry. The fixed rules that read the question, and the search, are still there. If those rules stop a question, Baseline B gives the same reply as CellProof. If a check that is off in Baseline B stopped it before the model was asked, there is no program to run. That counts as a refusal, which can make Baseline B look better than it is.
 - **Checks switched off (ablation)**: the same first programs with G4 to G8 off, with G6 and G8 off, and with all on. "All on" has no retry, so it can differ from CellProof.
 
 ## The measures

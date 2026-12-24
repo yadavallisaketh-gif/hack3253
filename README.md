@@ -196,9 +196,9 @@ The same first programs, with checks switched off:
 
 **On these questions the checks did not stop any wrong number, because the model's programs contained none.** Turning them on lost L7 and gained T2.
 
-This comparison is weaker than it looks. The model was asked on only 9 of the 14 questions. CellProof stopped before asking it on L1, L5, L9, L10 and T2. For the first four, it did not recognise the measure, and that test stayed on in every column and in Baseline B. For T2 the versions with checks off had no program to run, so they were counted as refusing.
+This comparison is weaker than it looks. The model was asked on only 9 of the 14 questions. CellProof stopped before asking it on L1, L5, L9, L10 and T2. For the first four, it did not recognise the measure, and that test stayed on in every column and in Baseline B. For T2, a check that is off in those versions and in Baseline B stopped CellProof, so they had no program to run and were counted as refusing.
 
-*The automatic note in `final.json` says CellProof stopped early on 1 question. That counts only T2; the right number is 5. The counts in the tables are not affected, and we left the file as the test wrote it.*
+*The wording of the note in `final.json` was corrected after the test. It first said that CellProof stopped early on 1 question, counting only T2; the right number is 5. No count changed.*
 
 In a separate test we planted 120 mistakes in 11 correct programs, and all 120 were caught. We chose those mistakes ourselves, so this shows that the checks work on mistakes we thought of, not how often a model makes them.
 

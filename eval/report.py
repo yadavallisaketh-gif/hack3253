@@ -140,8 +140,44 @@ def evaluate(
     )  # fmt: skip
 
 
-def note_for(details: Details, total: int) -> str:
+def short(records: Iterable[Record]) -> str:
+    """Name the questions without their set: L1, L5, T2."""
+    return ", ".join(r.id.rsplit("-", 1)[-1] for r in records)
+
+
+def stopped_early_note(run: SavedRun) -> str | None:
+    """Name the questions where no model was asked, and say why Baseline B gave no answer there.
+
+    An empty list of replies means that no model was asked. `no_program` alone is not enough: it
+    leaves out the questions that the rules for reading the question also stop in Baseline B.
+    """
+    stopped = [r for r in run.records if not r.replies]
+    if not stopped:
+        return None
+    parts = [
+        (
+            f"CellProof stopped before it asked the model on {len(stopped)} of {len(run.records)} "
+            f"questions ({short(stopped)})."
+        )
+    ]
+    by_rules = [r for r in stopped if not r.baseline_b.no_program]
+    if refused := [r for r in by_rules if r.baseline_b.status == "refused"]:
+        parts.append(
+            f"Baseline B refused {short(refused)} too, because it keeps the rules that read the question."
+        )
+    if asked := [r for r in by_rules if r.baseline_b.status == "needs_choice"]:
+        parts.append(f"For the same reason it asked for a choice on {short(asked)}.")
+    if without := [r for r in stopped if r.baseline_b.no_program]:
+        parts.append(
+            f"On {short(without)} CellProof was stopped by a check that is off in Baseline B. "
+            "No program was written, so Baseline B had nothing to run, and this is counted as a refusal."
+        )
+    return " ".join(parts)
+
+
+def note_for(run: SavedRun, details: Details) -> str:
     """Say what a reader must know to judge the figures fairly."""
+    total = len(run.records)
     notes = [
         (
             "Baseline A searches the page text and lets the same model calculate. It cites no cells, "
@@ -151,11 +187,8 @@ def note_for(details: Details, total: int) -> str:
     ]
     if known := len(details.known_in_advance):
         notes.append(f"{known} of the {total} questions were known in advance.")
-    if without := len(details.without_a_saved_program):
-        notes.append(
-            f"For {without} question(s) CellProof stopped before it asked the model. Baseline B has "
-            "no program for them, and this is counted as a refusal."
-        )
+    if stopped := stopped_early_note(run):
+        notes.append(stopped)
     if rounded := {
         name for found in details.systems.values() for one in found
         for name in one.logged.right_only_after_rounding
@@ -169,11 +202,10 @@ def note_for(details: Details, total: int) -> str:
 
 def for_website(run: SavedRun, details: Details, names: Sequence[str]) -> dict[str, Any]:
     """Return the shape that MASTER_CONTEXT.md gives for GET /api/eval."""
-    total = len(details.scores["cellproof"])
     failures = Counter(details.failures.values())
     return {
         "measured": True, "run_at": run.finished_at, "commit": run.commit, "model": run.model,
-        "note": note_for(details, total),
+        "note": note_for(run, details),
         "systems": [
             {"name": name, "sets": [
                 {"set": one.set, "metrics": {k: c.model_dump() for k, c in one.metrics.items()}}
@@ -226,5 +258,5 @@ def lines_for(run: SavedRun, details: Details) -> list[str]:
         said = record.cellproof
         shown = f"{said.value} {said.unit}" if said.value is not None else said.reason
         lines.append(f"  {question_id}: {group}. CellProof said {said.status}: {shown}")
-    lines += ["", *describe(details.faults), "", note_for(details, len(run.records))]
+    lines += ["", *describe(details.faults), "", note_for(run, details)]
     return lines

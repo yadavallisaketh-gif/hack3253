@@ -212,7 +212,10 @@ def replay_differences(run: SavedRun, filings: Mapping[str, Filing]) -> list[str
 
 
 def rebuild(name: str, results: Path = RESULTS, folder: Path = EVAL) -> int:
-    """Work out every figure again. Nothing is written, and no model is called."""
+    """Work out every figure again. No model is called.
+
+    If the wording of the note is the only difference, the note is updated. A figure never is.
+    """
     run = load_run(results / f"{name}_saved.json")
     if run is None or run.finished_at is None:
         raise StopRun(f"There is no finished {name} run to rebuild.")
@@ -228,10 +231,14 @@ def rebuild(name: str, results: Path = RESULTS, folder: Path = EVAL) -> int:
     if not stored.exists():
         print(f"There is no {stored.name} to compare with.")
         return 1
-    if json.loads(stored.read_text(encoding="utf-8")) != website:
+    before = json.loads(stored.read_text(encoding="utf-8"))
+    if {**before, "note": None} != {**website, "note": None}:
         print(f"The rebuilt figures are NOT the same as {stored.name}.")
         return 1
     print(f"The rebuilt figures are the same as {stored.name}.")
+    if before.get("note") != website["note"]:
+        write_json(stored, website)
+        print("Only the wording of the note was different. It has been updated.")
     return 0
 
 
