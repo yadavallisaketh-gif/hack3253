@@ -158,7 +158,7 @@ Some tests are skipped here because they need the PDFs, which are not in this re
 | TCS | 4 | The final test, on a second company |
 
 - The questions were drafted with AI help.
-- One team member worked out the answers. ChatGPT checked all 22, and Claude recalculated them from the stored PDF data. **No second person checked them by hand.**
+- Six answers (D1 to D4, T1 and T2) came from our project plan, which was prepared with AI help. Syed worked out the other 16. ChatGPT checked all 22, and Claude recalculated them from the stored PDF data. **No second person checked them by hand.**
 - The practice questions D5 to D8 were first tried in the app, so they are practice only.
 - Before the files were fixed by hash (a fingerprint of the file), six locked questions were replaced, because they had been tried in the app while the test was being written. The replacements were answered from the PDF.
 - T1 and T2 were known in advance. TCS is a second company, not an unseen one: the code was changed after a first test on it. See [TCS: before and after](docs/TCS_CHANGES.md).
@@ -208,6 +208,12 @@ Writing programs, citing cells and checking claims are not our inventions. **Cel
 - The values are hidden from the AI, so it cannot copy or change one.
 - Footnotes and one-off items are part of the checks.
 - When a question has more than one meaning, it asks you instead of guessing.
+
+## Team
+
+- **Saketh, product lead:** directed, built and deployed the working prototype, using Claude Code.
+- **Syed, testing lead:** worked out the answers for 16 of the 22 test questions, and supported Saketh during the build.
+- **AI tools used:** Claude and Claude Code for planning, code and review; ChatGPT for checking the test answers.
 
 ## Licence and credits
 

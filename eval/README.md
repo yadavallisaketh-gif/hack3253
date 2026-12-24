@@ -11,7 +11,7 @@ This folder measures CellProof against two simpler systems on 22 questions. **Th
 | `unseen` (TCS) | 4 | The final test, on a second company. The files keep the name `unseen` from our first plan, but TCS is no longer unseen |
 
 - The questions were drafted with AI help.
-- One team member worked out the answers. ChatGPT checked all 22, and Claude recalculated them from the stored PDF data. **No second person checked them by hand.**
+- Six answers (D1 to D4, T1 and T2) came from our project plan, which was prepared with AI help. Syed worked out the other 16. ChatGPT checked all 22, and Claude recalculated them from the stored PDF data. **No second person checked them by hand.**
 - The practice questions D5 to D8 were first tried in the app, so they are practice only.
 - Before the files were fixed by hash (a fingerprint of the file), six locked questions were replaced, because they had been tried in the app while the test was being written. The replacements were answered from the PDF.
 - T1 and T2 were known in advance. TCS is a second company, not an unseen one: the code was changed after a first test on it. See [TCS: before and after](../docs/TCS_CHANGES.md).

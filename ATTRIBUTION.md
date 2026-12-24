@@ -79,8 +79,15 @@ CellProof is not connected with or approved by Infosys or TCS.
 
 We used their ideas as background. No code or data from these papers is in this repository.
 
+## Team
+
+- **Saketh, product lead:** directed, built and deployed the working prototype, using Claude Code.
+- **Syed, testing lead:** worked out the answers for 16 of the 22 test questions, and supported Saketh during the build.
+- **AI tools used:** Claude and Claude Code for planning, code and review; ChatGPT for checking the test answers.
+
 ## AI tools
 
 - **Claude** by Anthropic helped with planning and review.
 - **Claude Code** by Anthropic wrote most of the code, tests and documents from the team's instructions, and helped to review them.
-- The test questions were drafted with AI help. The expected answers were worked out by hand from the PDFs.
+- **ChatGPT** by OpenAI checked the answers to all 22 test questions.
+- The test questions were drafted with AI help. Six answers (D1 to D4, T1 and T2) came from our project plan, which was prepared with AI help. Syed worked out the other 16. ChatGPT checked all 22, and Claude recalculated them from the stored PDF data. **No second person checked them by hand.**
