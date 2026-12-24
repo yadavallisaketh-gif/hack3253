@@ -22,6 +22,8 @@ COPY engine/ engine/
 COPY api/ api/
 # Only the files the app reads. .dockerignore keeps everything else out.
 COPY data/ data/
+# The final test result, for the Results page. Until final.json exists, the page says "Not measured yet".
+COPY eval/results/ eval/results/
 COPY --from=web /web/dist web/dist
 
 RUN useradd --no-create-home appuser

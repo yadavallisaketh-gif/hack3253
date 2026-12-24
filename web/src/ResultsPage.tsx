@@ -45,7 +45,7 @@ function Measured({ result }: { result: Evaluation }) {
   const rows = METRICS.map(([metric, label]) => ({ key: metric, label, set, metric }));
   rows.push({
     key: "unseen",
-    label: "Verified answer accuracy, unseen company",
+    label: "Second company (TCS): verified answer accuracy",
     set: "unseen",
     metric: ACCURACY,
   });
@@ -96,6 +96,10 @@ function Measured({ result }: { result: Evaluation }) {
           ))}
         </tbody>
       </table>
+      <p>
+        The code was changed after a first test on TCS, so this is not a score on an unseen company.
+        See docs/TCS_CHANGES.md.
+      </p>
 
       {result.failures && (
         <>

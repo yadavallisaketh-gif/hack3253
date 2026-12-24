@@ -14,7 +14,7 @@ HAS_INGEST_TOOLS = all(
 collect_ignore = (
     []
     if HAS_INGEST_TOOLS
-    else ["test_geometry.py", "test_second_read.py", "test_store.py"]
+    else ["test_drawn_signs.py", "test_geometry.py", "test_second_read.py", "test_store.py"]
 )
 
 

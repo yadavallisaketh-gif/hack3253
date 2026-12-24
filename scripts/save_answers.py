@@ -4,7 +4,7 @@ Run it from the repository root:  python scripts/save_answers.py
 It needs GEMINI_API_KEY or GROQ_API_KEY. Set MODEL_ORDER to choose which model is asked first.
 
 An answer is stored only if a model wrote its program just now and every gate passed. D4 is a
-refusal that needs no model, so it is stored when the rules refuse it as expected.
+refusal and T2 is a choice. They need no model, so they are stored when the rules give that status.
 """
 
 import argparse
@@ -22,8 +22,7 @@ from engine.filing import load_filing
 from engine.model_client import ModelServiceError, default_client
 from engine.saved_answers import SAVED_ANSWERS, load_saved
 
-DOC_ID = "infy26c"
-NEEDS_NO_MODEL = "D4"
+NEEDS_NO_MODEL = {"D4": "refused", "T2": "needs_choice"}
 QUESTIONS = {
     "D1": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring "
     "charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
@@ -32,12 +31,18 @@ QUESTIONS = {
     "D3": "How much of the rise in Infosys's gratuity obligation in FY2026 came from the Labour "
     "Codes change?",
     "D4": "What was Infosys's standalone revenue in FY2026?",
+    "T1": "By how much did TCS's profit before tax grow in FY2026 excluding exceptional items?",
+    "T2": "By how much did TCS's profit before tax grow in FY2026 excluding non-recurring items?",
 }
 
 
+def doc_of(name: str) -> str:
+    return "tcs26c" if name.startswith("T") else "infy26c"
+
+
 def may_be_stored(name: str, answer: Answer) -> bool:
-    if name == NEEDS_NO_MODEL:
-        return answer.status == "refused" and answer.model is None
+    if name in NEEDS_NO_MODEL:
+        return answer.status == NEEDS_NO_MODEL[name] and answer.model is None
     passed = all(gate.state == "pass" for gate in answer.gates)
     return answer.status == "verified" and passed and bool(answer.model) and not answer.saved_answer
 
@@ -49,16 +54,16 @@ def main() -> int:
     args = parser.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    filing, client = load_filing(DOC_ID), default_client()
+    client = default_client()
     kept = {entry.question: entry.model_dump(mode="json") for entry in load_saved()}
     missing, asked = [], False
     for name in args.names:
         question = QUESTIONS[name]
-        if asked and name != NEEDS_NO_MODEL:
+        if asked and name not in NEEDS_NO_MODEL:
             time.sleep(args.wait)
-        asked = asked or name != NEEDS_NO_MODEL
+        asked = asked or name not in NEEDS_NO_MODEL
         try:
-            answer = answer_question(question, filing, client)
+            answer = answer_question(question, load_filing(doc_of(name)), client)
         except ModelServiceError as error:
             print(f"{name}: not stored. {error}")
             missing.append(name)
@@ -70,7 +75,7 @@ def main() -> int:
             continue
         when = datetime.now(UTC).isoformat(timespec="seconds")
         kept[question] = {
-            "doc_id": DOC_ID, "question": question, "saved_at": when,
+            "doc_id": doc_of(name), "question": question, "saved_at": when,
             "answer": answer.model_dump(mode="json"),
         }  # fmt: skip
         ordered = [kept[q] for q in QUESTIONS.values() if q in kept]

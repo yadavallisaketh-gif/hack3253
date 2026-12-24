@@ -1,5 +1,5 @@
 # Laptop-only tools that turn a PDF into data/cellproof.db. The hosted app does not need these.
-# Install the CPU build of PyTorch first (see README).
+# Install the CPU build of PyTorch first (see docs/DEVELOPER_GUIDE.md).
 docling==2.159.1
 pdfplumber==0.11.11
 pypdfium2==5.16.0

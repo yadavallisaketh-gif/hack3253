@@ -8,6 +8,45 @@
     "printed_offset": 1,
     "demo_pages": [2, 3, 6, 41, 45],
     "filing_defined_metrics": [{"metric": "days_sales_outstanding", "pdf_page": 26}],
+    "examples": [
+      {
+        "label": "Profit growth without one-offs",
+        "question": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?"
+      },
+      {
+        "label": "Free cash flow share of revenue",
+        "question": "What share of FY2026 revenue did Infosys keep as free cash flow, meaning operating cash flow less capital expenditure?"
+      },
+      {
+        "label": "A question it refuses",
+        "question": "What was Infosys's standalone revenue in FY2026?"
+      }
+    ],
     "source_url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf"
+  },
+  {
+    "id": "tcs26c",
+    "company": "TCS",
+    "title": "Consolidated financial statements FY2026",
+    "basis": "consolidated",
+    "currency": "INR",
+    "printed_offset": 0,
+    "demo_pages": [1, 2, 6, 61, 62],
+    "filing_defined_metrics": [],
+    "examples": [
+      {
+        "label": "Profit growth without one-offs",
+        "question": "By how much did TCS's profit before tax grow in FY2026 excluding exceptional items?"
+      },
+      {
+        "label": "A question with two meanings",
+        "question": "By how much did TCS's profit before tax grow in FY2026 excluding non-recurring items?"
+      },
+      {
+        "label": "A question it refuses",
+        "question": "What was TCS's standalone revenue in FY2026?"
+      }
+    ],
+    "source_url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2025-26/q4/IND%20AS/Consolidated.pdf"
   }
 ]

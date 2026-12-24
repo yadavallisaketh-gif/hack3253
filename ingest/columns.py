@@ -15,6 +15,12 @@ _UNIT_NOTE = re.compile(
     r"^\(?\s*(?:all )?(?:amounts?\s+)?in\s+(?:\u20b9|rs|inr|us|usd|\$|crore)",
     re.IGNORECASE,
 )
+# The whole text is a unit, such as "( crore)", or a bracket that was split from one.
+_ONLY_A_UNIT = re.compile(
+    r"[(\s)]*(?:(?:in\s+)?(?:\u20b9|rs\.?|inr|usd|us\s?\$|\$)?\s*(?:in\s+)?"
+    r"(?:crore|lakh|million|billion|thousand)s?[\s)]*)?",
+    re.IGNORECASE,
+)
 
 
 # ---- Titles ---------------------------------------------------------------------------------
@@ -25,7 +31,7 @@ def title_above(words: list[Word], top: float, floor: float) -> str:
     paragraphs: list[list[Word]] = []
     last: list[Word] = []
     for line in group_lines([w for w in words if floor <= w.mid_y < top]):
-        if _UNIT_NOTE.match(text_of(line)):
+        if is_unit_note(text_of(line)):
             continue
         close = last and line[0].box.y0 - last[0].box.y1 < 0.6 * line[0].height
         if close and is_bold(line) == is_bold(last):
@@ -46,8 +52,8 @@ def title_above(words: list[Word], top: float, floor: float) -> str:
 
 
 def is_unit_note(text: str) -> bool:
-    """True for text such as "(In \u20b9 crore)"."""
-    return _UNIT_NOTE.match(text) is not None
+    """True for text such as "(In \u20b9 crore)" or "( crore)"."""
+    return bool(_UNIT_NOTE.match(text) or _ONLY_A_UNIT.fullmatch(text))
 
 
 def text_of(words: Iterable[Word]) -> str:
@@ -132,7 +138,7 @@ def column_paths(
     """Rebuild each column's headings, top level first, from the printed header words."""
     lines = []
     for printed in group_lines(header):
-        kept = [p for p in split_phrases(printed) if not _UNIT_NOTE.match(text_of(p))]
+        kept = [p for p in split_phrases(printed) if not is_unit_note(text_of(p))]
         lines.append([(text_of(p), union([w.box for w in p])) for p in kept])
     wide = dict(extents)
     for line in lines:

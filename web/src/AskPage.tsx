@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnswerCard } from "./AnswerCard";
 import { type ApiProblem, asProblem, askQuestion, getMock, problemFrom } from "./api";
-import { examplesFor } from "./examples";
 import { STATUS_WORDS } from "./format";
 import { PageSheet } from "./PageSheet";
 import { PageViewer } from "./PageViewer";
@@ -111,7 +110,7 @@ export function AskPage({ filing }: { filing: DocumentView | null }) {
             question={question}
             onChange={setQuestion}
             onSend={ask}
-            examples={filing ? examplesFor(filing) : []}
+            examples={filing?.examples ?? []}
             busy={busy || !filing}
           />
           <p className="spoken" aria-live="polite">

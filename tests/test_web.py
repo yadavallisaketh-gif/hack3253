@@ -27,7 +27,7 @@ def mock(state: str) -> dict:
     [
         answer_models.Answer, answer_models.CellView, answer_models.ResultView,
         answer_models.NoteView, gates.GateResult, intent_models.Choice, intent_models.Refusal,
-        schemas.DocumentView, schemas.ErrorDetail,
+        schemas.DocumentView, schemas.Example, schemas.ErrorDetail,
     ],
     ids=lambda model: model.__name__,
 )  # fmt: skip
@@ -76,4 +76,17 @@ def test_the_docker_image_gets_only_what_it_needs() -> None:
     lines = (ROOT / "Dockerfile").read_text(encoding="utf-8").splitlines()
     copied = [line for line in lines if line.startswith("COPY")]
     assert "COPY --from=web /web/dist web/dist" in copied
-    assert not any(re.search(r"\b(ingest|tests|eval)\b", line) for line in copied)
+    assert "COPY eval/results/ eval/results/" in copied
+    others = [line for line in copied if line != "COPY eval/results/ eval/results/"]
+    assert not any(re.search(r"\b(ingest|tests|eval)\b", line) for line in others)
+
+
+def test_only_the_final_result_of_the_test_goes_into_the_image() -> None:
+    """The questions, expected answers and saved replies of the test must stay out."""
+    text = (ROOT / ".dockerignore").read_text(encoding="utf-8")
+    rules = [line for line in text.splitlines() if "eval" in line and not line.startswith("#")]
+    assert rules == [
+        "!eval", "eval/*", "!eval/results", "eval/results/*",
+        "!eval/results/.gitkeep", "!eval/results/final.json",
+    ]  # fmt: skip
+    assert (ROOT / "eval" / "results" / ".gitkeep").is_file()

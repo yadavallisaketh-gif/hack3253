@@ -30,6 +30,13 @@ class HealthResponse(BaseModel):
     model: str
 
 
+class Example(BaseModel):
+    """An example question of a filing, shown as a button."""
+
+    label: str = Field(min_length=1)
+    question: str = Field(min_length=1, max_length=MAX_QUESTION)
+
+
 class DocumentView(BaseModel):
     """One filing. `pages` are the PDF pages that have an image."""
 
@@ -43,6 +50,7 @@ class DocumentView(BaseModel):
     printed_offset: int
     years: list[str]
     pages: list[int]
+    examples: list[Example]
 
 
 class CellDetail(CellView):
