@@ -1,0 +1,120 @@
+{
+ "measured": true,
+ "run_at": "2026-12-24T11:35:45+00:00",
+ "commit": "9e9ce3c",
+ "model": "openai/gpt-oss-120b",
+ "note": "Baseline A searches the page text and lets the same model calculate. It cites no cells, so its verified accuracy counts only the status and the value, which is an easier test. Baseline B runs CellProof's first program with checks G4 to G8 off and no second try.",
+ "systems": [
+  {
+   "name": "cellproof",
+   "sets": [
+    {
+     "set": "dev",
+     "metrics": {
+      "verified_answer_accuracy": {
+       "numerator": 8,
+       "denominator": 8
+      },
+      "wrong_answers_shown": {
+       "numerator": 0,
+       "denominator": 8
+      },
+      "numerical_accuracy": {
+       "numerator": 7,
+       "denominator": 7
+      },
+      "citation_precision": {
+       "numerator": 16,
+       "denominator": 16
+      },
+      "citation_recall": {
+       "numerator": 16,
+       "denominator": 16
+      },
+      "correct_refusals": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "wrong_refusals": {
+       "numerator": 0,
+       "denominator": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "baseline_a",
+   "sets": [
+    {
+     "set": "dev",
+     "metrics": {
+      "verified_answer_accuracy": {
+       "numerator": 6,
+       "denominator": 8
+      },
+      "wrong_answers_shown": {
+       "numerator": 2,
+       "denominator": 8
+      },
+      "numerical_accuracy": {
+       "numerator": 5,
+       "denominator": 7
+      },
+      "correct_refusals": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "wrong_refusals": {
+       "numerator": 0,
+       "denominator": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "baseline_b",
+   "sets": [
+    {
+     "set": "dev",
+     "metrics": {
+      "verified_answer_accuracy": {
+       "numerator": 7,
+       "denominator": 8
+      },
+      "wrong_answers_shown": {
+       "numerator": 0,
+       "denominator": 8
+      },
+      "numerical_accuracy": {
+       "numerator": 6,
+       "denominator": 7
+      },
+      "citation_precision": {
+       "numerator": 13,
+       "denominator": 13
+      },
+      "citation_recall": {
+       "numerator": 13,
+       "denominator": 16
+      },
+      "correct_refusals": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "wrong_refusals": {
+       "numerator": 1,
+       "denominator": 7
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "faults": {
+  "caught": 71,
+  "total": 71
+ }
+}
