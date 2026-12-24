@@ -37,6 +37,7 @@ _MOVES = (
     r"|decline|declines|declined|growth|grow|grew|difference)"
 )
 MOVED = re.compile(rf"\b{_MOVES}\b")
+GOES = re.compile(r"\b(?:go|goes|going|gone|went) (?:up|down)\b")
 # "%" is read as "percent". Either order: "what percent did it rise", "how much did it rise in %".
 GROWTH = re.compile(
     r"\b(?:grow|grew|grown|growth|growing|yoy|year on year)\b"

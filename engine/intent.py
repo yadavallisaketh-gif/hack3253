@@ -20,6 +20,7 @@ from engine.matching import (
     best_exceptional_row,
     closest_rows,
     content_words,
+    cost_rows,
     linked_cell,
     plain_label,
     plan_columns,
@@ -400,6 +401,10 @@ class _Reader:
         )  # fmt: skip
 
     def _not_recognised(self, text: str) -> Stop:
+        costs = cost_rows(text, self.filing, self.intent.year)
+        if len(costs) > 1:
+            self.intent.choices_show_figures = False
+            return self._which_cost(costs, text)
         rows = closest_rows(text, self.filing, self.intent.year)
         answerable = [c for c in rows if metric_of(c.row_label) != UNKNOWN or c.metric == EXCEPTIONAL]
         reason = "CellProof does not recognise the measure in this question."
@@ -407,11 +412,31 @@ class _Reader:
             reason += f' The closest row is "{plain_label(rows[0].row_label)}".'
         if not answerable:
             return Stop(reason, gate="G8", suggestion="Use the words printed in the filing.")
+        # "Profit" may be any row that says profit. "Attrition rate" is no row, so the figure of
+        # a row that shares another word with it must not stand beside it.
+        asked = content_words(text) - content_words(self.filing.document.company)
+        known = not any(metric == UNKNOWN for _, metric in metrics_in(text))
+        self.intent.choices_show_figures = known and len(answerable) > 1 and all(
+            asked <= content_words(c.row_label) for c in answerable
+        )  # fmt: skip
         grows = words.GROWTH.search(text)
         form = "By how much did {label} grow in {year}?" if grows else "What was {label} in {year}?"
         return Stop(
             f"{reason} Choose one of these rows.", status="needs_choice", gate="G8",
             choices=self._choices(answerable, form),
+        )  # fmt: skip
+
+    def _which_cost(self, rows: list[Cell], text: str) -> Stop:
+        """Ask which expense row "costs" stands for, and keep the question about its move."""
+        form = "What was {label} in {year}?"
+        if year_before(self.intent.year) in self.filing.years:
+            if words.GROWTH.search(text):
+                form = "By how much did {label} grow in {year}?"
+            elif words.MOVED.search(text) or words.GOES.search(text):
+                form = "By how much did {label} change in {year}?"
+        return Stop(
+            "The filing prints more than one kind of cost. Choose one of these rows, or name another.",
+            status="needs_choice", gate="G8", choices=self._choices(rows, form),
         )  # fmt: skip
 
     def _choices(self, cells: list[Cell], form: str) -> list[Choice]:

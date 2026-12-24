@@ -68,12 +68,12 @@ def all_gates(known: list[GateResult], refusal: Refusal | None) -> list[GateResu
     ]
 
 
-def fill_choices(choices: list[Choice], filing: Filing) -> list[Choice]:
+def fill_choices(choices: list[Choice], filing: Filing, figures: bool = True) -> list[Choice]:
     """Work out the figure for each choice by rule. It stays null if any gate refuses it."""
     filled = []
     for choice in choices[:MAX_CHOICES]:
         shown = None
-        if found := rule_program.answer_by_rule(choice.question, filing):
+        if figures and (found := rule_program.answer_by_rule(choice.question, filing)):
             step = next(step for step in found[2].matched if step)
             shown = display(step.result)
         filled.append(choice.model_copy(update={"display": shown}))
@@ -257,7 +257,9 @@ class _Builder:
         return {
             "status": "needs_choice", "refusal": None, "gates": gates,
             "headline": " ".join(t for t in (refusal.reason, refusal.suggestion) if t),
-            "choices": fill_choices(self.intent.choices, self.filing),
+            "choices": fill_choices(
+                self.intent.choices, self.filing, self.intent.choices_show_figures
+            ),
         }  # fmt: skip
 
 

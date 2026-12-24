@@ -40,6 +40,38 @@ VOCABULARY: dict[str, tuple[str, ...]] = {
         "depreciation and amortization expenses", "depreciation and amortisation expenses",
     ),
     "finance_cost": ("finance cost", "finance costs"),
+    "communication_expenses": (
+        "communication expenses", "communication expense", "communication cost",
+        "communication costs", "communication charges",
+    ),
+    "travel_expenses": (
+        "travel expenses", "travel expense", "travel cost", "travel costs", "travelling expenses",
+        "travelling expense", "traveling expenses", "traveling expense",
+    ),
+    "technical_subcontractor_cost": (
+        "cost of technical sub contractors", "cost of technical subcontractors",
+        "technical sub contractor cost", "technical sub contractor costs",
+        "technical subcontractor cost", "technical subcontractor costs",
+        "cost of sub contractors", "cost of subcontractors", "sub contractor cost",
+        "sub contractor costs", "subcontractor cost", "subcontractor costs",
+        "sub contracting cost", "sub contracting costs", "subcontracting cost", "subcontracting costs",
+    ),
+    "software_package_cost": (
+        "cost of software packages and others", "cost of software packages",
+        "cost of software package", "software package cost", "software package costs",
+    ),
+    "consultancy_and_professional_charges": (
+        "consultancy and professional charges", "consultancy and professional fees",
+        "consultancy and professional expenses", "professional and consultancy charges",
+        "professional and consultancy fees",
+    ),
+    "equipment_and_software_licence_cost": (
+        "cost of equipment and software licences", "cost of equipment and software licenses",
+        "cost of equipment and software licence", "cost of equipment and software license",
+        "equipment and software licence cost", "equipment and software licence costs",
+        "equipment and software license cost", "equipment and software license costs",
+    ),
+    "other_expenses": ("other expenses",),
     "total_expenses": ("total expenses", "total expense"),
     "profit_before_exceptional": (
         "profit before exceptional item and tax", "profit before exceptional item",
@@ -48,6 +80,11 @@ VOCABULARY: dict[str, tuple[str, ...]] = {
     "profit_before_tax": ("profit before tax", "profit before taxes", "pbt"),
     "current_tax": ("current tax",),
     "deferred_tax": ("deferred tax",),
+    "total_tax_expense": (
+        "total tax expense", "total tax expenses", "tax expense", "tax expenses",
+        "income tax expense", "income tax expenses", "total income tax expense",
+        "total income tax expenses",
+    ),
     "profit_for_year": ("profit for the year", "net profit", "profit after tax", "pat"),
     "operating_cash": (
         "operating cash flow", "operating cash flows", "operating cash",
@@ -64,6 +101,7 @@ VOCABULARY: dict[str, tuple[str, ...]] = {
         "expenditure on property plant and equipment and intangibles",
     ),
     "trade_receivables": ("trade receivables",),
+    "trade_payables": ("trade payables", "trade payable"),
     "cash_and_equivalents": ("cash and cash equivalents",),
     "goodwill": ("goodwill",),
     "total_current_assets": ("total current assets",),
@@ -93,7 +131,7 @@ VOCABULARY: dict[str, tuple[str, ...]] = {
 _NOT_THESE = (
     "cost of revenue", "unbilled revenue", "trade receivables and unbilled revenue",
     "deferred revenue", "unearned revenue", "total equity and liabilities",
-    "total equity attributable", "deferred tax assets", "deferred tax liabilities",
+    "non trade payables", "total equity attributable", "deferred tax assets", "deferred tax liabilities",
     "current tax assets", "current tax liabilities", "other income tax",
     "net cash generated from operating activities before tax",
 )  # fmt: skip
@@ -120,6 +158,7 @@ QUESTION_WORDS: dict[str, tuple[str, ...]] = {
         "cash generated from operating activities",
     ),
     "capex": ("capital expenditures", "capital spending"),
+    "trade_payables": ("accounts payable",),
     "free_cash_flow": ("fcf",),
     "total_current_assets": ("current assets",),
     "total_current_liabilities": ("current liabilities",),
@@ -145,6 +184,16 @@ _QUESTION_PART_YEAR = re.compile(
     r"\bq[1-4]\b|\bh[12]\b|\bquarter(?:s|ly)?\b|\bhalf[- ]year|\bmonths?\b",
     re.IGNORECASE,
 )
+
+# The rows that a statement of profit and loss lists under "Expenses".
+EXPENSES = frozenset(
+    {
+        "employee_cost", "technical_subcontractor_cost", "travel_expenses", "software_package_cost",
+        "communication_expenses", "consultancy_and_professional_charges",
+        "equipment_and_software_licence_cost", "depreciation_amortization", "finance_cost",
+        "other_expenses",
+    }
+)  # fmt: skip
 
 # These rows close everything above them on an income statement.
 PROFIT_LINES = frozenset(
@@ -216,6 +265,11 @@ def cell_metric(row_label: str, headings: list[str], col_path: str) -> str:
     if metric == "gratuity_past_service":
         place = normalise(" ".join([row_label, *headings, col_path]))
         return metric if "gratuity" in place else UNKNOWN
+    if metric == "trade_payables":
+        # A cash flow statement prints how far they moved, under the same name as the balance.
+        place = normalise(" ".join(headings))
+        balance = "current liabilities" in place and not re.search(r"\bchanges?\b", place)
+        return metric if balance else UNKNOWN
     return metric
 
 
