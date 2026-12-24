@@ -1,0 +1,3 @@
+# The hashes are of the exact bytes, so Windows must not change the line endings.
+*.jsonl text eol=lf
+*.json text eol=lf
