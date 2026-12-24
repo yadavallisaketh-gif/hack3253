@@ -5,7 +5,7 @@
  "prompt_version": "m4-2",
  "commit": "3cb8e85",
  "started_at": "2026-12-24T11:40:06+00:00",
- "finished_at": null,
+ "finished_at": "2026-12-24T13:33:39+00:00",
  "records": [
   {
    "id": "locked-L1",
@@ -1614,8 +1614,157 @@
      "latency_ms": null
     }
    },
-   "baseline_a": null,
-   "baseline_a_reply": null
+   "baseline_a": {
+    "status": "answered",
+    "value": "4.58",
+    "unit": "percent",
+    "cells": [],
+    "notes": [],
+    "page": 2,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 1540
+   },
+   "baseline_a_reply": "WORKING: Revenue FY2026 = 267,021 cr; Revenue FY2025 = 255,324 cr; Growth = (267,021‑255,324)/255,324 × 100 = 4.58%  \nSTATUS: ANSWER  \nVALUE: 4.58  \nUNIT: percent  \nPAGE: 2"
+  },
+  {
+   "id": "unseen-T4",
+   "doc_id": "tcs26c",
+   "question": "What share of TCS's total expenses was employee benefit expenses in FY2026?",
+   "asked_at": "2026-12-24T13:03:20+00:00",
+   "cellproof": {
+    "status": "verified",
+    "value": "76.95447097959386326398887841",
+    "unit": "percent",
+    "cells": [
+     "tcs26c:p2:t1:r6:c3",
+     "tcs26c:p2:t1:r11:c3"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "share_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 940
+   },
+   "replies": [
+    {
+     "text": "part = value(of=cell(\"tcs26c:p2:t1:r6:c3\"))\nwhole = value(of=cell(\"tcs26c:p2:t1:r11:c3\"))\nanswer = share_pct(part=part, whole=whole)",
+     "model": "openai/gpt-oss-120b",
+     "input_tokens": 2253,
+     "output_tokens": 286
+    }
+   ],
+   "retrieved": [
+    "tcs26c:p1:t1:r19:c3",
+    "tcs26c:p1:t1:r33:c3",
+    "tcs26c:p1:t1:r34:c3",
+    "tcs26c:p1:t1:r40:c3",
+    "tcs26c:p1:t1:r47:c3",
+    "tcs26c:p1:t1:r50:c3",
+    "tcs26c:p1:t1:r58:c3",
+    "tcs26c:p1:t1:r60:c3",
+    "tcs26c:p2:t1:r10:c3",
+    "tcs26c:p2:t1:r11:c3",
+    "tcs26c:p2:t1:r14:c3",
+    "tcs26c:p2:t1:r19:c3",
+    "tcs26c:p2:t1:r20:c3",
+    "tcs26c:p2:t1:r21:c3",
+    "tcs26c:p2:t1:r25:c3",
+    "tcs26c:p2:t1:r4:c3",
+    "tcs26c:p2:t1:r6:c3",
+    "tcs26c:p2:t1:r7:c3",
+    "tcs26c:p2:t1:r8:c3",
+    "tcs26c:p2:t1:r9:c3",
+    "tcs26c:p61:t1:r2:c2",
+    "tcs26c:p61:t1:r4:c2",
+    "tcs26c:p6:t1:r17:c2",
+    "tcs26c:p6:t1:r20:c2",
+    "tcs26c:p6:t1:r56:c2"
+   ],
+   "baseline_b": {
+    "status": "answered",
+    "value": "76.95447097959386326398887841",
+    "unit": "percent",
+    "cells": [
+     "tcs26c:p2:t1:r6:c3",
+     "tcs26c:p2:t1:r11:c3"
+    ],
+    "notes": [],
+    "page": null,
+    "function": "share_pct",
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": null
+   },
+   "ablation": {
+    "G4 to G8 off": {
+     "status": "answered",
+     "value": "76.95447097959386326398887841",
+     "unit": "percent",
+     "cells": [
+      "tcs26c:p2:t1:r6:c3",
+      "tcs26c:p2:t1:r11:c3"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "share_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "G6 and G8 off": {
+     "status": "answered",
+     "value": "76.95447097959386326398887841",
+     "unit": "percent",
+     "cells": [
+      "tcs26c:p2:t1:r6:c3",
+      "tcs26c:p2:t1:r11:c3"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "share_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    },
+    "all gates on": {
+     "status": "answered",
+     "value": "76.95447097959386326398887841",
+     "unit": "percent",
+     "cells": [
+      "tcs26c:p2:t1:r6:c3",
+      "tcs26c:p2:t1:r11:c3"
+     ],
+     "notes": [],
+     "page": null,
+     "function": "share_pct",
+     "gate": null,
+     "reason": "",
+     "no_program": false,
+     "latency_ms": null
+    }
+   },
+   "baseline_a": {
+    "status": "answered",
+    "value": "76.95",
+    "unit": "percent",
+    "cells": [],
+    "notes": [],
+    "page": 2,
+    "function": null,
+    "gate": null,
+    "reason": "",
+    "no_program": false,
+    "latency_ms": 2167
+   },
+   "baseline_a_reply": "WORKING: Employee benefit expenses = 154,994 INR cr; Total expenses = 201,410 INR cr; Share = 154,994 / 201,410 × 100 = 76.95 %  \nSTATUS: ANSWER  \nVALUE: 76.95  \nUNIT: percent  \nPAGE: 2"
   }
  ]
 }
