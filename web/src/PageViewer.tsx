@@ -5,28 +5,30 @@ import type { BBox, DocumentView } from "./types";
 
 const ZOOMS = [1, 1.5, 2, 2.5, 3];
 const FLASH_MS = 2000;
-/** On a phone a whole page is too small to read, so it opens larger. */
-const firstZoom = () => (window.innerWidth < 600 ? 2.5 : 1);
+/** Space around a box, as a fraction of the page. Rows are close, so it must not reach the next. */
+const PAD_X = 0.004;
+const PAD_Y = 0.0015;
 
 interface Props {
   filing: DocumentView;
   page: number;
   places: Place[];
   target: Target | null;
+  firstZoom?: number;
 }
 
-/** Percentages of the page plus a few pixels around, so the box is right at any size. */
+/** Percentages of the page, so the box is right at any size. */
 function boxStyle({ x0, y0, x1, y1 }: BBox) {
   const percent = (fraction: number) => `${fraction * 100}%`;
   return {
-    left: `calc(${percent(x0)} - var(--box-pad))`,
-    top: `calc(${percent(y0)} - var(--box-pad))`,
-    width: `calc(${percent(x1 - x0)} + 2 * var(--box-pad))`,
-    height: `calc(${percent(y1 - y0)} + 2 * var(--box-pad))`,
+    left: percent(x0 - PAD_X),
+    top: percent(y0 - PAD_Y),
+    width: percent(x1 - x0 + 2 * PAD_X),
+    height: percent(y1 - y0 + 2 * PAD_Y),
   };
 }
 
-export function PageViewer({ filing, page, places, target }: Props) {
+export function PageViewer({ filing, page, places, target, firstZoom = 1 }: Props) {
   const image = pageImage(filing.id, page);
   const frame = useRef<HTMLDivElement>(null);
   const keepCentre = useRef<{ x: number; y: number } | null>(null);

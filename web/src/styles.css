@@ -17,7 +17,6 @@
   --s3: 24px;
   --s4: 32px;
   --touch: 44px;
-  --box-pad: 3px;
   --header: 64px;
 }
 
@@ -160,6 +159,9 @@ textarea {
   border-radius: 4px;
   background: var(--paper);
   resize: vertical;
+  /* Grows with the text where the browser can do this. */
+  field-sizing: content;
+  min-height: 114px;
 }
 .under-question {
   display: flex;
@@ -199,6 +201,7 @@ textarea {
   cursor: pointer;
 }
 .button-main {
+  flex: none;
   background: var(--accent);
   color: var(--paper);
   padding-inline: var(--s3);
@@ -377,7 +380,9 @@ textarea {
 details {
   border-top: 1px solid var(--line);
 }
-.sources + details,
+.sources + details {
+  border-top: 0;
+}
 .match + details,
 .refusal + details,
 .choices + details,
@@ -393,7 +398,11 @@ summary {
 .ticks {
   display: inline-flex;
   gap: 4px;
-  margin: 0 var(--s1);
+  margin-right: var(--s1);
+  vertical-align: middle;
+}
+.ticks + span {
+  display: inline-block;
 }
 .tick {
   width: 20px;
@@ -484,8 +493,7 @@ pre {
 .box {
   position: absolute;
   pointer-events: none;
-  outline: 3px solid transparent;
-  outline-offset: 2px;
+  outline: 2px solid transparent;
   transition: outline-color 300ms;
 }
 /* Multiply keeps the printed digits fully black under the yellow. */
@@ -555,6 +563,12 @@ tbody th {
 }
 
 @media (max-width: 599px) {
+  .header {
+    column-gap: var(--s1);
+  }
+  .tagline {
+    font-size: 14px;
+  }
   table {
     font-size: 14px;
     line-height: 20px;
@@ -566,7 +580,8 @@ tbody th {
 }
 
 @media (min-width: 900px) {
-  .header {
+  .header,
+  .example-data {
     padding-inline: var(--s3);
   }
   .filing {

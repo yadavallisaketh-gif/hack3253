@@ -19,6 +19,7 @@ type Phase =
 
 const LOADING = "Finding the cells and checking them. The first answer can take a minute.";
 const FIRST_PAGE = 3; // the profit and loss statement in most annual filings
+const PHONE_ZOOM = 2.5; // a whole page is too small to read on a phone
 
 /** The state named in the address, as in ?state=refused, or null for the normal app. */
 function stateInAddress(): ViewState | null {
@@ -136,7 +137,13 @@ export function AskPage({ filing }: { filing: DocumentView | null }) {
       </main>
       {!wide && sheetOpen && filing && target && (
         <PageSheet onClose={() => setSheetOpen(false)}>
-          <PageViewer filing={filing} page={target.page} places={places} target={target} />
+          <PageViewer
+            filing={filing}
+            page={target.page}
+            places={places}
+            target={target}
+            firstZoom={window.innerWidth < 600 ? PHONE_ZOOM : 1}
+          />
         </PageSheet>
       )}
     </>

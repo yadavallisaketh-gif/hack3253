@@ -8,11 +8,11 @@ Built for AICUXORA 2027, problem statement PS-05.
 
 ## What works today
 
-You can ask questions through the web address `/api/ask`. There is no page for typing questions yet; that is Milestone 5.
+Type a question on the home page, read the answer, and click any number to see its exact cell on the page of the filing. The Results page shows the test results once they are measured.
 
 | Address | What it does |
 | --- | --- |
-| `/` | The home page |
+| `/` | The interface: Ask and Results |
 | `GET /api/health` | The status, version and first model. It does not contact the model. |
 | `GET /api/documents` | The filings you can ask about |
 | `POST /api/ask` | Answers a question |
@@ -25,7 +25,7 @@ The data is 377 checked numbers from five pages of one filing. See [Ask a questi
 
 ## Run it on Windows
 
-You need Python 3.11. Open PowerShell in this folder and run these one at a time:
+You need Python 3.11, and Node 22.12 or newer to build the interface. Open PowerShell in this folder and run these one at a time:
 
 ```powershell
 py -3.11 -m venv .venv
@@ -36,10 +36,30 @@ py -3.11 -m venv .venv
 ```
 
 ```powershell
+npm --prefix web ci
+```
+
+```powershell
+npm --prefix web run build
+```
+
+```powershell
 .venv\Scripts\python -m uvicorn api.main:app --port 8000
 ```
 
+Without the two `npm` commands the website still starts, but the home page shows only the name. Restart it after the first build.
+
 Open <http://localhost:8000>. Press Ctrl+C in PowerShell to stop the website.
+
+## Change the interface (Milestone 5)
+
+The interface is in `web/`: React, TypeScript and plain CSS. Keep the website running in one PowerShell window. In a second one, start the version that updates while you type, then open the address it prints:
+
+```powershell
+npm --prefix web run dev
+```
+
+Add `?state=` to the address to see each state without asking a question: `empty`, `loading`, `verified`, `warning`, `needs_choice`, `refused`, `error` or `saved`, for example <http://localhost:8000/?state=refused>. These views read `web/public/mock/` and always say "Example data". They are copies of real answers.
 
 ## Run the tests
 

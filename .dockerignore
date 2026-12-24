@@ -10,5 +10,9 @@ data/*
 !data/cellproof.db
 !data/saved_answers.json
 !data/pages
+# The interface is built inside Docker, from its source.
+!web
+web/node_modules
+web/dist
 **/__pycache__
 **/*.pyc
