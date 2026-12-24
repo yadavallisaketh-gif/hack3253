@@ -10,6 +10,13 @@ data/*
 !data/cellproof.db
 !data/saved_answers.json
 !data/pages
+# Of the test, only its final result. The questions and expected answers stay out.
+!eval
+eval/*
+!eval/results
+eval/results/*
+!eval/results/.gitkeep
+!eval/results/final.json
 # The interface is built inside Docker, from its source.
 !web
 web/node_modules

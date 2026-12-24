@@ -2,40 +2,114 @@
 
 **No cell, no number.**
 
-CellProof answers questions about the numbers in one financial PDF filing at a time. Every number it shows comes from a cited cell in the filing. If the evidence cannot be checked, it refuses and says why.
+CellProof answers questions about the numbers in a company's financial filing, and every number it shows opens the exact cell it came from. If it cannot check the evidence, it shows no number and says why.
+
+**Try it: <https://cellproof.onrender.com>** (the first visit can take about a minute, because the free server sleeps when nobody uses it)
 
 Built for AICUXORA 2027, problem statement PS-05.
 
-## What works today
+![An answer beside page 3 of the Infosys filing, with the cells it used highlighted](docs/images/infosys-answer.png)
 
-Type a question on the home page, read the answer, and click any number to see its exact cell on the page of the filing. The Results page shows the test results once they are measured.
+*The main question, answered. Right: PDF page 3 of the Infosys consolidated financial statements FY2026, with the cited cells highlighted.*
 
-| Address | What it does |
+## Try this first
+
+1. **Open the [live link](https://cellproof.onrender.com)** and keep "Infosys" as the filing. Click **Profit growth without one-offs**. It asks:
+   > By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring charge? What was the charge, why is it non-recurring, and how much of it was gratuity?
+2. **Read the answer.** Profit before tax grew **9.77%** without the charge, and 6.35% as reported (Infosys, PDF page 3). The charge was ₹1,289 crore (Infosys, PDF page 3), and 93.8% of it was gratuity (Infosys, PDF pages 3 and 45). The reason is quoted word for word from the notes (Infosys, PDF page 41).
+3. **Click 1,289 under "Built from".** The page of the filing opens beside the answer, with that cell outlined. Every number works this way.
+
+If the AI services are busy, you see a stored answer to the same question. It is labelled "Saved answer" with its date.
+
+Then click **A question it refuses**:
+
+![CellProof refuses to give Infosys's standalone revenue and says why](docs/images/infosys-refusal.png)
+
+*The filing has only consolidated figures, so a question about standalone revenue gets a reason and no number. Right: Infosys, PDF page 3.*
+
+## How it works
+
+The AI chooses **which cells** to use and **which sum** to do. It never sees the values and never does the sum.
+
+```mermaid
+flowchart TD
+    subgraph laptop["Prepared once, on a laptop"]
+        pdf["PDF filing"] --> docling["Docling finds the tables"]
+        docling --> second["Every number is read<br/>a second time from the page"]
+        second --> db[("cellproof.db<br/>and page images")]
+    end
+
+    q["Your question"] --> rules["Fixed rules read the question"]
+    rules -- "cannot be answered" --> refuse["Refused, with the reason"]
+    rules -- "more than one meaning" --> choice["You choose the meaning"]
+    rules -- "clear" --> search["Search finds the rows and notes"]
+    db --> search
+    search -- "figure not found" --> refuse
+    search -- "only asks why" --> quote["Sentences quoted from the notes"]
+    search --> prompt["Prompt with the values hidden"]
+
+    prompt --> gemma["1st AI model: gemma-4-31b-it"]
+    gemma -- "service fails, or no reply<br/>in about 30 seconds" --> gpt["2nd AI model:<br/>openai/gpt-oss-120b"]
+    gpt -- "service fails too" --> stored{"Is there a stored answer<br/>to this question?"}
+    stored -- "yes" --> saved["Stored answer,<br/>labelled with its date"]
+    stored -- "no" --> error["Error message, no number"]
+
+    gemma --> program["A short program<br/>that names cells"]
+    gpt --> program
+    program --> calc["Our calculator runs it<br/>Checks G1 to G5"]
+    db --> calc
+    calc --> meaning["Checks G6 to G8"]
+    meaning -- "pass" --> answer["Answer, with its cells"]
+    calc -- "fail" --> retry{"Can a second try help?"}
+    meaning -- "fail" --> retry
+    retry -- "yes, once" --> prompt
+    retry -- "no" --> refuse
+```
+
+- **Order of the models:** Gemma is asked first, then gpt-oss on Groq if its key is set. The setting `MODEL_ORDER` can swap them. Only a failed service causes a switch, never a wrong program.
+- **Stored answers** exist for six known questions. They come from real runs and are used only when no AI service answers. One is not used if a cell it cites has changed.
+- **The code:** `ingest/` prepares a filing, `engine/` answers, `api/` is the web server and `web/` is the page you see.
+
+These two lines of the stored program work out the profit growth above. They name cells and hold no numbers from the filing:
+
+```text
+adj_profit = add_back(base=cell("infy26c:p3:t1:r20:c3"), items=[cell("infy26c:p3:t1:r19:c3")])
+answer = growth_pct(current=adj_profit, previous=cell("infy26c:p3:t1:r20:c4"))
+```
+
+### The eight checks
+
+| Check | Name in the app | What it makes sure of |
+| --- | --- | --- |
+| G1 | No typed numbers | The AI wrote no number and no operator such as `+` or `/`. |
+| G2 | Every cell exists | Each cell is real, holds a value and was found for this question. |
+| G3 | Valid program | The program is small and uses only our nine functions, in the right way. |
+| G4 | Units agree | Currency and scale are known and the same. |
+| G5 | Years fit | The years are known and fit the sum, such as one year apart for growth. |
+| G6 | Notes and one-off items | Footnotes, one-off items, restated years and figures that disagree lead to a warning, a choice or a refusal. |
+| G7 | Second read of the page | The value, row label and column heading of each cell were confirmed by the second read. |
+| G8 | Same meaning as the question | The program answers what was asked: the same measure, year and kind of sum. |
+
+### What the AI sees
+
+| It sees | It never sees |
 | --- | --- |
-| `/` | The interface: Ask and Results |
-| `GET /api/health` | The status, version and first model. It does not contact the model. |
-| `GET /api/documents` | The filings you can ask about |
-| `POST /api/ask` | Answers a question |
-| `GET /api/runs/{id}` | A saved run |
-| `GET /api/cells/{id}` | One number from the filing, with its place on the page |
-| `GET /api/pages/{doc_id}/{pdf_page}.png` | The image of a page |
-| `GET /api/eval` | The final test results. Nothing is measured yet, so it says `{"measured": false}`. |
-
-The Infosys data is 377 checked numbers from five pages. See [Ask a question](#ask-a-question-milestone-4).
-
-### The second company: TCS
-
-TCS tested CellProof on a filing that the code had never seen. It was added through `data/registry.json` only, with the code frozen ([docs/PARSER_FREEZE.md](docs/PARSER_FREEZE.md)).
-
-- **First result, code frozen:** 0 of 2 known questions right. The numbers were read correctly, but one question was refused because the unit was not found, and one asked for a choice with a false reason. No wrong number was shown.
-- **After general fixes to the reader:** 2 of 2 right. TCS is no longer unseen, so this does not count as a test on a new company.
-- **Known limits:** some balance sheet totals and the operating cash row of TCS cannot be used.
-
-[docs/TCS_CHANGES.md](docs/TCS_CHANGES.md) has both results and every change. To get the PDF, run `python data/download.py tcs26c`.
+| Your question, with digits hidden except years | Any value from the filing's tables |
+| Row labels, headings, years, units and cell ids | The PDF or the page images |
+| Whether a cell has a value: yes or no | The result of the sum |
+| Sentences from linked notes, with every digit shown as `#` | The figures inside those sentences |
 
 ## Run it on Windows
 
-You need Python 3.11, and Node 22.12 or newer to build the interface. Open PowerShell in this folder and run these one at a time:
+You need Git, Python 3.11, and Node 22.12 or newer. In PowerShell, run these one at a time:
+
+```powershell
+git clone https://github.com/yadavallisaketh-gif/hack3253.git
+```
+
+```powershell
+cd hack3253
+```
 
 ```powershell
 py -3.11 -m venv .venv
@@ -57,23 +131,9 @@ npm --prefix web run build
 .venv\Scripts\python -m uvicorn api.main:app --port 8000
 ```
 
-Without the two `npm` commands the website still starts, but the home page shows only the name. Restart it after the first build.
+Open <http://localhost:8000>. No key is needed: without one you get the stored answers, choices and refusals. To ask other questions, [set your own keys](docs/DEVELOPER_GUIDE.md#check-your-gemini-api-key).
 
-Open <http://localhost:8000>. Press Ctrl+C in PowerShell to stop the website.
-
-## Change the interface (Milestone 5)
-
-The interface is in `web/`: React, TypeScript and plain CSS. Keep the website running in one PowerShell window. In a second one, start the version that updates while you type, then open the address it prints:
-
-```powershell
-npm --prefix web run dev
-```
-
-Add `?state=` to the address to see each state without asking a question: `empty`, `loading`, `verified`, `warning`, `needs_choice`, `refused`, `error` or `saved`, for example <http://localhost:8000/?state=refused>. These views read `web/public/mock/` and always say "Example data". They are copies of real answers.
-
-## Run the tests
-
-Install the test tools once. They are not in `requirements.txt` because the hosted website does not need them.
+**Run the tests.** Press Ctrl+C to stop the website, then:
 
 ```powershell
 .venv\Scripts\python -m pip install pytest==9.2.0 httpx2==2.18.1 ruff==0.17.8
@@ -83,183 +143,68 @@ Install the test tools once. They are not in `requirements.txt` because the host
 .venv\Scripts\python -m pytest
 ```
 
-```powershell
-.venv\Scripts\python -m ruff check .
-```
+Some tests are skipped here because they need the PDFs, which are not in this repository. The [developer guide](docs/DEVELOPER_GUIDE.md) explains how to get them, and how to add pages, change the interface and use Docker.
 
-## Prepare a filing (Milestone 1)
+## Results
 
-This part runs on a laptop only. It reads chosen pages of a PDF and fills `data/cellproof.db` and `data/pages/`. Both are already in the repository, so you need this only to rebuild them or to add pages.
+**Not measured yet. See the [Results page](https://cellproof.onrender.com/#results).**
 
-Install the tools once. This downloads about 1 GB:
+### How the test is made
 
-```powershell
-py -3.11 -m venv .venv
-```
+| Set | Questions | Purpose |
+| --- | --- | --- |
+| Practice | 8 | Finding faults while building. Never reported as the result. |
+| Locked | 10 | The final test, on Infosys |
+| TCS | 4 | The final test, on a second company |
 
-```powershell
-.venv\Scripts\activate
-```
+- The questions were drafted with AI help. The answers were worked out by hand from the PDFs and checked by a second person.
+- The locked and TCS questions are fixed by hash (a fingerprint of the file) before any test is run. The final test stops if they have changed.
+- Two of the four TCS questions, T1 and T2, were known in advance, because they were in our plan while we built CellProof.
 
-```powershell
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-```
+### A second company: TCS
 
-```powershell
-pip install -r requirements.txt -r requirements-ingest.txt httpx2==2.18.1
-```
+We froze the code before opening the TCS filing, then asked the two known questions.
 
-Get the PDF. If the website blocks the download, the command prints a link and the exact place to save the file:
+| When | T1 and T2 | What happened |
+| --- | --- | --- |
+| Code frozen | **0 of 2 right** | No wrong number was shown. T1 was refused because the unit was not found. T2 asked for a choice, but gave a false reason. |
+| After a general fix | **2 of 2 right** | The reader now handles units, headings and note numbers that a PDF prints in other ways. No company name was added to the code. |
 
-```powershell
-python data/download.py infy26c
-```
+**Only the first row counts as a test on an unseen company.** The fix was made after we had looked at the TCS filing, so the second row shows only that the fix worked. [TCS: before and after](docs/TCS_CHANGES.md) has every detail.
 
-Read the pages. The first run also downloads Docling's models. Each page then takes about 20 seconds and up to 1.5 GB of memory:
+![The TCS answer, with three exceptional items highlighted on the page](docs/images/tcs-answer.png)
 
-```powershell
-python -m ingest.cli --doc infy26c --pages demo
-```
+*T1 after the fix: 7.17% growth without exceptional items, 0.24% as reported. Right: TCS, PDF page 2.*
 
-Use `--pages 2,3` for chosen PDF pages or `--pages all` for the whole filing. Running it again replaces a page and never doubles it.
+To see it yourself, choose TCS as the filing. Its three example buttons ask T1 ("Profit growth without one-offs"), T2 ("A question with two meanings") and a question it refuses.
 
-Check the result:
+## Honest limits
 
-```powershell
-pytest -q
-```
+- **Two companies, one industry.** Infosys and TCS are both Indian IT services companies. We have not tried others.
+- **Digital PDFs only.** Scanned pages cannot be read.
+- **Chosen pages only.** Five pages of each filing: Infosys PDF pages 2, 3, 6, 41 and 45, and TCS PDF pages 1, 2, 6, 61 and 62.
+- **A small test.** With 14 final questions, one different answer changes the result noticeably.
+- **No upload.** A new filing has to be prepared on a laptop first.
+- **A fixed vocabulary.** It refuses rows whose wording it does not know. For TCS, that includes operating cash flow (TCS, PDF page 6).
+- **Financial filings only.** It does not read legal documents.
+- **The checks can miss things.** They catch the mistakes we thought of. Open the cell before you rely on a number.
 
-```powershell
-ruff check .
-```
+## Prior work
 
-### How each number is checked
-
-Docling reads the tables. Then every number is read a second time from the printed page:
-
-| Check | Question |
+| Work | What it does |
 | --- | --- |
-| `value_ok` | Does the text inside the cell's box give the same number? |
-| `row_ok` | Do the words to the left match the row's label? |
-| `col_ok` | Does the heading above show the year the cell claims? |
+| [FinQA](https://arxiv.org/abs/2109.00122) (2021) | A dataset of questions on financial reports, with the calculation for each answer written as a program |
+| [PAL: Program-aided Language Models](https://arxiv.org/abs/2211.10435) (2022) | The model writes a program, and a Python interpreter does the calculation |
+| [RSAT](https://arxiv.org/abs/2605.00199) (2026) | Trains small models to cite table cells for each step of their reasoning |
+| [VeriFin](https://arxiv.org/abs/2608.10213) (2026), **the closest** | Checks numerical claims about filings against tagged data (XBRL) and formulas, using a logic solver |
 
-`debug/infy26c/3.png` shows PDF page 3 with a box around each number: green when all three pass, red otherwise. Debug images stay on your computer.
+Writing programs, citing cells and checking claims are not our inventions. **CellProof adds this combination:**
 
-A dash is stored as a dash with no value, never as 0. If a year or unit is not clear, it is stored as `unknown`.
+- It starts from the PDF page itself, and each number opens its cell on that page.
+- The values are hidden from the AI, so it cannot copy or change one.
+- Footnotes and one-off items are part of the checks.
+- When a question has more than one meaning, it asks you instead of guessing.
 
-## How a calculation is checked (Milestone 2)
+## Licence and credits
 
-The AI model will write a short program that names cells but never contains a number:
-
-```text
-adjusted = add_back(base=cell("infy26c:p3:t1:r20:c3"), items=[cell("infy26c:p3:t1:r19:c3")])
-answer = growth_pct(current=adjusted, previous=cell("infy26c:p3:t1:r20:c4"))
-```
-
-`engine/calculator.py` reads the program piece by piece and does the sums itself. It never runs the text as code. The program is refused, with a reason, if any check fails:
-
-| Gate | What it checks |
-| --- | --- |
-| G1 | No typed numbers and no operators such as `+` or `/` |
-| G2 | Every cell exists, holds a value and was found for this question |
-| G3 | Only the nine allowed functions, used correctly, in a small program |
-| G4 | Currency and scale are known and the same |
-| G5 | Years are known and fit: one year apart for growth, the same year for shares |
-
-The functions in `engine/functions.py` also refuse sums that mix different measures or add back the same item twice.
-
-## From a question to a program (Milestone 3)
-
-1. **Rules read the question** (`engine/intent.py`). They find the year, the measure and what to leave out. They refuse at once, with no AI call, if the filing cannot answer.
-2. **Search finds the rows** (`engine/retrieve.py`): about 25 rows and the notes linked to them.
-3. **The AI model writes a program** (`engine/planner.py`). It sees ids, labels, years and whether a cell has a value. It never sees a value, and every digit in a note is replaced by `#`.
-4. **The calculator checks and runs it.** If a check fails, the model gets one more try. Then the question is refused.
-
-See the prompt for a question. This does not call the AI model:
-
-```powershell
-.venv\Scripts\python scripts\try_question.py "What was revenue in FY2026?" --show-prompt
-```
-
-Ask for real. This needs your Gemini API key, see [below](#check-your-gemini-api-key):
-
-```powershell
-.venv\Scripts\python scripts\try_question.py "What was revenue in FY2026?"
-```
-
-Gemma is asked first. If its service fails, for example because it is overloaded or takes more than 30 seconds, the backup model on Groq answers instead, and the output says so. The backup needs `GROQ_API_KEY`. A wrong program never causes a switch. To use one service only, add `--service gemini` (which waits up to 90 seconds) or `--service groq`. Every AI attempt is also saved in the folder `runs/`, which stays on your computer.
-
-## Ask a question (Milestone 4)
-
-Set your key ([see below](#check-your-gemini-api-key)) and start the website in one PowerShell window. Then open a second window in this folder:
-
-```powershell
-$body = @{ doc_id = "infy26c"; question = "By how much did profit before tax grow in FY2026 excluding exceptional items?" } | ConvertTo-Json
-```
-
-```powershell
-Invoke-RestMethod http://localhost:8000/api/ask -Method Post -ContentType "application/json" -Body $body | ConvertTo-Json -Depth 8
-```
-
-The `status` is one of these:
-
-| Status | Meaning |
-| --- | --- |
-| `verified` | Every check passed |
-| `warning` | The figure is right as printed, but read the warning beside it |
-| `needs_choice` | The question has more than one meaning. Send one of the `choices` back. |
-| `refused` | CellProof will not show a number, and says why |
-
-Three more checks run after the sums:
-
-| Gate | What it checks |
-| --- | --- |
-| G6 | Footnotes, exceptional items, restated years, and figures that disagree |
-| G7 | Every number, row label and column heading was confirmed when the page was read twice |
-| G8 | The program answers what was asked: the same measure, year and kind of sum |
-
-**Which model answers.** Gemma is asked first and gets about 30 seconds. If its service fails, the model on Groq is asked, but only when `GROQ_API_KEY` is set. If both fail, a demo question gets its stored answer, marked `saved_answer: true` with its date. Any other question gets an error, never an invented answer. To ask the faster Groq model first:
-
-```powershell
-$env:MODEL_ORDER = "groq,gemini"
-```
-
-**Stored answers.** They are in `data/saved_answers.json`. Make them again from real runs after any change to the data, the checks or the prompt. This takes about five minutes:
-
-```powershell
-.venv\Scripts\python scripts\save_answers.py
-```
-
-**Saved runs.** Each question is saved in `data/runs.db`, which stays on your computer. Set `RUNS_DB` to use another file.
-
-## Check your Gemini API key
-
-Set the key for this PowerShell window only. Paste your own key between the quotes:
-
-```powershell
-$env:GEMINI_API_KEY = "your-key-here"
-```
-
-```powershell
-.venv\Scripts\python scripts\check_model.py
-```
-
-A line starting with `OK` means the key and model work. A line starting with `FAILED` says what went wrong. The script never prints your key.
-
-Never put your key in a file that goes to GitHub, or in a chat.
-
-## Run it with Docker (optional)
-
-```powershell
-docker build -t cellproof .
-```
-
-```powershell
-docker run --rm -p 8000:8000 cellproof
-```
-
-The app starts without any key, but then it can only refuse, ask, or give stored answers. To pass on the keys set in this PowerShell window, add `-e GEMINI_API_KEY -e GROQ_API_KEY` before `cellproof`.
-
-## Licence
-
-MIT, see [LICENSE](LICENSE). Tools and sources are listed in [ATTRIBUTION.md](ATTRIBUTION.md).
+The code is under the MIT licence, see [LICENSE](LICENSE). The filings belong to Infosys and TCS, and their pages are shown with credit. [ATTRIBUTION.md](ATTRIBUTION.md) lists every library, model, source and AI tool.

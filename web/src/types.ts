@@ -89,6 +89,11 @@ export interface Answer {
   latency_ms: number;
 }
 
+export interface Example {
+  label: string;
+  question: string;
+}
+
 export interface DocumentView {
   id: string;
   company: string;
@@ -100,6 +105,7 @@ export interface DocumentView {
   printed_offset: number;
   years: string[];
   pages: number[];
+  examples: Example[];
 }
 
 export interface ErrorDetail {

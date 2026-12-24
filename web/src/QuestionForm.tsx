@@ -1,5 +1,5 @@
 import { type FormEvent, type KeyboardEvent, useState } from "react";
-import type { Example } from "./examples";
+import type { Example } from "./types";
 
 const LONGEST = 300;
 
