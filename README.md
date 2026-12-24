@@ -21,7 +21,16 @@ Type a question on the home page, read the answer, and click any number to see i
 | `GET /api/pages/{doc_id}/{pdf_page}.png` | The image of a page |
 | `GET /api/eval` | The final test results. Nothing is measured yet, so it says `{"measured": false}`. |
 
-The data is 377 checked numbers from five pages of one filing. See [Ask a question](#ask-a-question-milestone-4).
+The Infosys data is 377 checked numbers from five pages. See [Ask a question](#ask-a-question-milestone-4).
+
+### The second company: TCS
+
+TCS was added through `data/registry.json` only, after the code was frozen ([docs/PARSER_FREEZE.md](docs/PARSER_FREEZE.md)). It tests CellProof on a filing that the code had never seen.
+
+- **Works:** the numbers and years of the profit and loss statement, and all three exceptional items.
+- **Does not work yet:** calculations are refused, because the unit is stored as `unknown`. The PDF draws the rupee sign as a shape, not as a letter. The numbered notes and some balance sheet totals are not read correctly either.
+
+`tests/test_tcs.py` lists each failure as an expected failure with its reason. To get the PDF, run `python data/download.py tcs26c`.
 
 ## Run it on Windows
 
