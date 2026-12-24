@@ -84,3 +84,5 @@ Both are stored in `data/saved_answers.json`.
 - **Operating cash on TCS PDF page 6.** "Net cash flows generated from operating activities" is not recognised, so free cash flow cannot be worked out for TCS.
 
 `tests/test_tcs.py` keeps both as expected failures.
+
+Tests after the change: 722 passed, 4 expected failures, none skipped. `tests/test_answer.py` now expects six stored answers instead of four.
