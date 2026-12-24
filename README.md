@@ -157,9 +157,13 @@ Some tests are skipped here because they need the PDFs, which are not in this re
 | Locked | 10 | The final test, on Infosys |
 | TCS | 4 | The final test, on a second company |
 
-- The questions were drafted with AI help. The answers were worked out by hand from the PDFs and checked by a second person.
-- The locked and TCS questions are fixed by hash (a fingerprint of the file) before any test is run. The final test stops if they have changed.
-- Two of the four TCS questions, T1 and T2, were known in advance, because they were in our plan while we built CellProof.
+- The questions were drafted with AI help.
+- One team member worked out the answers. ChatGPT checked all 22, and Claude recalculated them from the stored PDF data. **No second person checked them by hand.**
+- The practice questions D5 to D8 were first tried in the app, so they are practice only.
+- Before the files were fixed by hash (a fingerprint of the file), six locked questions were replaced, because they had been tried in the app while the test was being written. The replacements were answered from the PDF.
+- T1 and T2 were known in advance. TCS is a second company, not an unseen one: the code was changed after a first test on it. See [TCS: before and after](docs/TCS_CHANGES.md).
+- The counts, 8 practice, 10 locked and 4 TCS, were chosen before any test, because time was short.
+- The final test stops if the locked or TCS questions have changed since they were fixed.
 
 ### A second company: TCS
 

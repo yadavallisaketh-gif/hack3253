@@ -1,18 +1,27 @@
 # The evaluation
 
-This folder measures CellProof against two simpler systems on questions that two people wrote and checked by hand. **Nothing has been measured until `eval/results/final.json` exists.**
+This folder measures CellProof against two simpler systems on 22 questions. **There is no final result until `eval/results/final.json` exists.**
 
-## How many questions, and why so few
+## The questions
 
 | Set | Questions | Used for |
 | --- | --- | --- |
 | `dev` (Practice) | 8 | Finding faults. It may be run as often as you like. Its result is never reported as the final result. |
 | `locked` | 10 | The final test, on the Infosys filing |
-| `unseen` (TCS) | 4 | The final test, on a company that was not used to build CellProof |
+| `unseen` (TCS) | 4 | The final test, on a second company. The files keep the name `unseen` from our first plan, but TCS is no longer unseen |
 
-We chose these smaller counts **before any test was run, because time is short**. With 14 final questions, one different answer changes a figure by about 7 points. So read the counts, such as "11 of 14", and not only the percentages.
+- The questions were drafted with AI help.
+- One team member worked out the answers. ChatGPT checked all 22, and Claude recalculated them from the stored PDF data. **No second person checked them by hand.**
+- The practice questions D5 to D8 were first tried in the app, so they are practice only.
+- Before the files were fixed by hash (a fingerprint of the file), six locked questions were replaced, because they had been tried in the app while the test was being written. The replacements were answered from the PDF.
+- T1 and T2 were known in advance. TCS is a second company, not an unseen one: the code was changed after a first test on it. See [TCS: before and after](../docs/TCS_CHANGES.md).
+- The counts, 8 practice, 10 locked and 4 TCS, were chosen before any test, because time was short.
 
-T1 and T2 are marked `known_in_advance`: they were in our plan while we built CellProof. The report also gives the figures without them.
+With 14 final questions, one different answer changes a figure by about 7 points. So read the counts, such as "11 of 14", and not only the percentages.
+
+T1 and T2 are marked `known_in_advance`, and the report also gives the figures without them.
+
+The checker wants two different names under "Written by" and "Checked by". Here the second name is an AI, so passing that check does not mean that a second person looked.
 
 ## Commands
 
