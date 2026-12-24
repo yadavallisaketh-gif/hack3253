@@ -1,3 +1,13 @@
+# Stage 1: build the interface. Nothing of Node is in the final image.
+FROM node:22-slim AS web
+
+WORKDIR /web
+COPY web/package.json web/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY web/ ./
+RUN npm run build
+
+# Stage 2: the app that is hosted.
 FROM python:3.11-slim
 
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
@@ -12,6 +22,7 @@ COPY engine/ engine/
 COPY api/ api/
 # Only the files the app reads. .dockerignore keeps everything else out.
 COPY data/ data/
+COPY --from=web /web/dist web/dist
 
 RUN useradd --no-create-home appuser
 USER appuser
