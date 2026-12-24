@@ -215,6 +215,7 @@ def enrich_table(
     printed_page: int,
     number: int,
     parser: str,
+    filing_currency: str = UNKNOWN,
 ) -> EnrichedTable | None:
     """Return the table with full cells, or None when it holds no numbers.
 
@@ -291,7 +292,7 @@ def enrich_table(
     if not generic:
         title = label_head
     near = text_of(w for w in words if floor < w.mid_y < body_top)
-    unit, currency = unit_of(near)
+    unit, currency = unit_of(near, filing_currency)
     table = Table(
         id=ids.table_id(doc_id, pdf_page, number), doc_id=doc_id, pdf_page=pdf_page,
         printed_page=printed_page, title=title, statement=statement_of(title),

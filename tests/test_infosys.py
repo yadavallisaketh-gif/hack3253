@@ -102,7 +102,8 @@ def test_gratuity_cost_is_linked_to_the_same_note(db) -> None:
 
 def test_only_one_row_on_page_3_is_exceptional(db) -> None:
     rows = db.execute(
-        "SELECT DISTINCT row_label FROM cells WHERE metric = 'exceptional_item'"
+        "SELECT DISTINCT c.row_label FROM cells c JOIN tables t ON t.id = c.table_id "
+        "WHERE t.doc_id = 'infy26c' AND c.metric = 'exceptional_item'"
     )
     assert [row[0] for row in rows] == ["Impact of Labour Codes"]
 

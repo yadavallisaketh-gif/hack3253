@@ -20,6 +20,7 @@ CUES: dict[str, str] = {
     "change in accounting policy": r"\bchanges? in (?:the )?accounting polic(?:y|ies)\b",
 }
 _NUMBERED = re.compile(r"(\d+(?:\.\d+)*)\.?\s+\S")
+_WHOLE_NUMBER = re.compile(r"(\d{1,3})[.)]?")
 _MARKER = re.compile(r"(\*+|#+|\^+|\(\d{1,2}\))\s*\S")
 _AMOUNT = re.compile(r"\u20b9\s*(\d[\d,]*(?:\.\d+)?)\s*crores?\b", re.IGNORECASE)
 _ENDS = re.compile(r"[.?!:;][\"'\u201d\u2019)]*$")
@@ -28,6 +29,7 @@ _SHORT = re.compile(
     re.IGNORECASE,
 )
 PARAGRAPH_GAP = 0.6  # Blank space above a new paragraph, in line heights.
+SAME_EDGE = 0.01  # Text this close, as a share of the page width, starts at the same edge.
 
 
 class PageNotes(BaseModel):
@@ -64,6 +66,38 @@ def split_sentences(words: list[Word]) -> list[list[Word]]:
     return [s for s in sentences if s]
 
 
+def _text_edge(lines: list[list[Word]]) -> float | None:
+    """Return where most lines of running text start, or None when no two lines agree.
+
+    A number at the start of a line is passed over, so many short notes do not hide the edge.
+    """
+    starts = [
+        line[1 if len(line) > 1 and _WHOLE_NUMBER.fullmatch(line[0].text) else 0].box.x0
+        for line in lines
+    ]
+    near = {x: sum(abs(x - other) <= SAME_EDGE / 2 for other in starts) for x in starts}
+    edge = min(near, key=lambda x: (-near[x], x), default=None)
+    return edge if edge is not None and near[edge] > 1 else None
+
+
+def _margin_number(line: list[Word], lines: list[list[Word]], before: str) -> str:
+    """Return the number of a note such as "26) On ...", or "" when the line starts no note.
+
+    The font may not say that the number is bold, so its place decides. It stands in the margin,
+    left of the running text and of everything else on the page, and it follows the note
+    `before`. The numbers of a list inside a note are set further in, or start again at 1.
+    """
+    found = _WHOLE_NUMBER.fullmatch(line[0].text)
+    edge = _text_edge(lines)
+    if not found or len(line) < 2 or edge is None:
+        return ""
+    number, first = line[0].box.x0, min(other[0].box.x0 for other in lines)
+    in_margin = number < edge - SAME_EDGE and number - first <= SAME_EDGE
+    beside_text = abs(line[1].box.x0 - edge) <= SAME_EDGE
+    follows = not before or int(found[1]) == int(before.split(".")[0]) + 1
+    return found[1] if in_margin and beside_text and follows else ""
+
+
 def _blocks(words: list[Word], tables: list[ParsedTable]) -> list[_Block]:
     """Group the text outside tables under note headings and footnote markers."""
     outside = [
@@ -76,7 +110,8 @@ def _blocks(words: list[Word], tables: list[ParsedTable]) -> list[_Block]:
     numbered: _Block | None = None
     footnote: _Block | None = None
     last_bottom = 0.0
-    for line in group_lines(outside):
+    lines = group_lines(outside)
+    for i, line in enumerate(lines):
         text, top = text_of(line), min(w.box.y0 for w in line)
         if is_unit_note(text) or (top > 0.93 and text.isdigit()):
             continue
@@ -95,6 +130,14 @@ def _blocks(words: list[Word], tables: list[ParsedTable]) -> list[_Block]:
         found = _NUMBERED.match(text) if is_bold(line) else None
         if found:
             numbered = _Block(label=found[1], heading=line)
+            blocks.append(numbered)
+        elif gap and (number := _margin_number(line, lines, numbered.label if numbered else "")):
+            below = min(w.box.y0 for w in lines[i + 1]) if i + 1 < len(lines) else 1.0
+            alone = below - last_bottom > PARAGRAPH_GAP * line[0].height
+            is_heading = alone and not _ENDS.search(text)
+            numbered = _Block(
+                label=number, heading=line if is_heading else [], body=[] if is_heading else line[1:]
+            )
             blocks.append(numbered)
         elif is_bold(line) and numbered is None:
             blocks.append(_Block(label=text, heading=line))

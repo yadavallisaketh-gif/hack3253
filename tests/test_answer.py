@@ -17,7 +17,7 @@ from engine.runs import RunStore
 from engine.saved_answers import SavedAnswer, find_saved, load_saved
 from engine.wording import display, grouped, rounded
 from tests.invented import edited, three_items
-from tests.saved_client import D1, D2, D3, D4, SAVED, SavedClient
+from tests.saved_client import D1, D2, D3, D4, SAVED, T1, T2, SavedClient
 
 GROWTH = "By how much did profit before tax grow in FY2026"
 D3_HEADLINE = (
@@ -277,11 +277,14 @@ def test_grouping_and_units() -> None:
 
 def test_the_real_stored_answers_still_fit_the_filing(filing) -> None:
     saved = load_saved()
-    assert [entry.question for entry in saved] == [D1, D2, D3, D4]
-    for entry in saved[:3]:
+    assert [entry.question for entry in saved] == [D1, D2, D3, D4, T1, T2]
+    filings = {"infy26c": filing, "tcs26c": load_filing("tcs26c")}
+    for entry in [*saved[:3], saved[4]]:
         assert entry.answer.status == "verified"
         assert {gate.state for gate in entry.answer.gates} == {"pass"}
         assert entry.answer.model
-        found = find_saved(entry.question, filing, saved)
+        found = find_saved(entry.question, filings[entry.doc_id], saved)
         assert (found.saved_answer, found.saved_at) == (True, entry.saved_at)
     assert saved[3].answer.refusal.gate == "G8"
+    assert shown(saved[4].answer)["answer"] == "7.17%"
+    assert saved[5].answer.status == "needs_choice"

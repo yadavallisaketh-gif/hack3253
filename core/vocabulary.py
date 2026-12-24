@@ -238,8 +238,12 @@ def period_of(col_path: str, title: str) -> str:
     return f"FY{years.pop()}"
 
 
-def unit_of(text: str) -> tuple[Unit, str]:
-    """Return the unit and currency stated in text such as "(In \u20b9 crore)"."""
+def unit_of(text: str, filing_currency: str = UNKNOWN) -> tuple[Unit, str]:
+    """Return the unit and currency stated in text such as "(In \u20b9 crore)".
+
+    Some PDFs draw the currency sign as a shape, so the text says only "( crore)". Then the
+    currency is the one the registry gives for the filing. Without one, the unit is unknown.
+    """
     plain = text.casefold()
     if re.search(
         r"(?:\u20b9|\brs\.?|\binr)\s*(?:in\s+)?crores?|crores? of (?:\u20b9|rs|inr|rupees)",
@@ -248,6 +252,8 @@ def unit_of(text: str) -> tuple[Unit, str]:
         return "INR crore", "INR"
     if re.search(r"(?:us\s?\$|\busd|\$)\s*(?:in\s+)?millions?", plain):
         return "USD million", "USD"
+    if filing_currency == "INR" and re.search(r"\(\s*(?:in\s+)?crores?\s*\)", plain):
+        return "INR crore", "INR"
     return UNKNOWN, UNKNOWN
 
 

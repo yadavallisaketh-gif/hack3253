@@ -159,9 +159,15 @@ def test_runs(site) -> None:
 
 
 def test_documents(site) -> None:
-    (document,) = site().get("/api/documents").json()
+    documents = site().get("/api/documents").json()
+    document = documents[0]  # The interface chooses the first one.
     assert (document["id"], document["basis"]) == ("infy26c", "consolidated")
     assert (document["years"], document["pages"]) == (["FY2025", "FY2026"], [2, 3, 6, 41, 45])
+
+
+def test_a_page_with_an_image_but_no_table_is_listed(site) -> None:
+    documents = {d["id"]: d for d in site().get("/api/documents").json()}
+    assert documents["tcs26c"]["pages"] == [1, 2, 6, 61, 62]
 
 
 def test_cells(site) -> None:

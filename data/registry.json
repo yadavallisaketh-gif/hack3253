@@ -9,5 +9,16 @@
     "demo_pages": [2, 3, 6, 41, 45],
     "filing_defined_metrics": [{"metric": "days_sales_outstanding", "pdf_page": 26}],
     "source_url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf"
+  },
+  {
+    "id": "tcs26c",
+    "company": "TCS",
+    "title": "Consolidated financial statements FY2026",
+    "basis": "consolidated",
+    "currency": "INR",
+    "printed_offset": 0,
+    "demo_pages": [1, 2, 6, 61, 62],
+    "filing_defined_metrics": [],
+    "source_url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2025-26/q4/IND%20AS/Consolidated.pdf"
   }
 ]

@@ -21,7 +21,17 @@ Type a question on the home page, read the answer, and click any number to see i
 | `GET /api/pages/{doc_id}/{pdf_page}.png` | The image of a page |
 | `GET /api/eval` | The final test results. Nothing is measured yet, so it says `{"measured": false}`. |
 
-The data is 377 checked numbers from five pages of one filing. See [Ask a question](#ask-a-question-milestone-4).
+The Infosys data is 377 checked numbers from five pages. See [Ask a question](#ask-a-question-milestone-4).
+
+### The second company: TCS
+
+TCS tested CellProof on a filing that the code had never seen. It was added through `data/registry.json` only, with the code frozen ([docs/PARSER_FREEZE.md](docs/PARSER_FREEZE.md)).
+
+- **First result, code frozen:** 0 of 2 known questions right. The numbers were read correctly, but one question was refused because the unit was not found, and one asked for a choice with a false reason. No wrong number was shown.
+- **After general fixes to the reader:** 2 of 2 right. TCS is no longer unseen, so this does not count as a test on a new company.
+- **Known limits:** some balance sheet totals and the operating cash row of TCS cannot be used.
+
+[docs/TCS_CHANGES.md](docs/TCS_CHANGES.md) has both results and every change. To get the PDF, run `python data/download.py tcs26c`.
 
 ## Run it on Windows
 
@@ -214,7 +224,7 @@ Three more checks run after the sums:
 $env:MODEL_ORDER = "groq,gemini"
 ```
 
-**Stored answers.** They are in `data/saved_answers.json`. Make them again from real runs after any change to the data, the checks or the prompt. This takes about three minutes:
+**Stored answers.** They are in `data/saved_answers.json`. Make them again from real runs after any change to the data, the checks or the prompt. This takes about five minutes:
 
 ```powershell
 .venv\Scripts\python scripts\save_answers.py
