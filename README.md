@@ -25,12 +25,13 @@ The Infosys data is 377 checked numbers from five pages. See [Ask a question](#a
 
 ### The second company: TCS
 
-TCS was added through `data/registry.json` only, after the code was frozen ([docs/PARSER_FREEZE.md](docs/PARSER_FREEZE.md)). It tests CellProof on a filing that the code had never seen.
+TCS tested CellProof on a filing that the code had never seen. It was added through `data/registry.json` only, with the code frozen ([docs/PARSER_FREEZE.md](docs/PARSER_FREEZE.md)).
 
-- **Works:** the numbers and years of the profit and loss statement, and all three exceptional items.
-- **Does not work yet:** calculations are refused, because the unit is stored as `unknown`. The PDF draws the rupee sign as a shape, not as a letter. The numbered notes and some balance sheet totals are not read correctly either.
+- **First result, code frozen:** 0 of 2 known questions right. The numbers were read correctly, but one question was refused because the unit was not found, and one asked for a choice with a false reason. No wrong number was shown.
+- **After general fixes to the reader:** 2 of 2 right. TCS is no longer unseen, so this does not count as a test on a new company.
+- **Known limits:** some balance sheet totals and the operating cash row of TCS cannot be used.
 
-`tests/test_tcs.py` lists each failure as an expected failure with its reason. To get the PDF, run `python data/download.py tcs26c`.
+[docs/TCS_CHANGES.md](docs/TCS_CHANGES.md) has both results and every change. To get the PDF, run `python data/download.py tcs26c`.
 
 ## Run it on Windows
 
@@ -223,7 +224,7 @@ Three more checks run after the sums:
 $env:MODEL_ORDER = "groq,gemini"
 ```
 
-**Stored answers.** They are in `data/saved_answers.json`. Make them again from real runs after any change to the data, the checks or the prompt. This takes about three minutes:
+**Stored answers.** They are in `data/saved_answers.json`. Make them again from real runs after any change to the data, the checks or the prompt. This takes about five minutes:
 
 ```powershell
 .venv\Scripts\python scripts\save_answers.py
