@@ -8,11 +8,12 @@ from fastapi.testclient import TestClient
 
 from api.limits import Limiter
 from api.main import create_app
+from engine.filing import REGISTRY
 from engine.intent import read_intent
 from engine.model_client import BackupClient, ModelServiceError
 from engine.rule_program import write_program
 from engine.runs import RunStore
-from tests.saved_client import D1, D4, SAVED, SavedClient
+from tests.saved_client import D1, D2, D4, SAVED, T1, T2, SavedClient
 
 CELL = "infy26c:p3:t1:r20:c3"
 
@@ -163,6 +164,32 @@ def test_documents(site) -> None:
     document = documents[0]  # The interface chooses the first one.
     assert (document["id"], document["basis"]) == ("infy26c", "consolidated")
     assert (document["years"], document["pages"]) == (["FY2025", "FY2026"], [2, 3, 6, 41, 45])
+
+
+def test_each_filing_has_its_own_examples(site) -> None:
+    documents = {d["id"]: d["examples"] for d in site().get("/api/documents").json()}
+    assert {doc: [(e["label"], e["question"]) for e in found] for doc, found in documents.items()} == {
+        "infy26c": [
+            ("Profit growth without one-offs", D1),
+            ("Free cash flow share of revenue", D2),
+            ("A question it refuses", D4),
+        ],
+        "tcs26c": [
+            ("Profit growth without one-offs", T1),
+            ("A question with two meanings", T2),
+            ("A question it refuses", "What was TCS's standalone revenue in FY2026?"),
+        ],
+    }
+
+
+def test_a_filing_without_examples_has_an_empty_list(site, tmp_path) -> None:
+    entries = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    for entry in entries:
+        del entry["examples"]
+    registry = tmp_path / "registry.json"
+    registry.write_text(json.dumps(entries), encoding="utf-8")
+    documents = site(registry=registry).get("/api/documents").json()
+    assert [d["examples"] for d in documents] == [[], []]
 
 
 def test_a_page_with_an_image_but_no_table_is_listed(site) -> None:

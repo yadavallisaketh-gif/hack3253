@@ -183,7 +183,8 @@ bbox              here {x0, y0, x1, y1}, fractions of the page, origin top left
 ```text
 GET /api/health          {status, version, model}      model is the one that is asked first
 GET /api/documents       [{id, company, title, basis, currency, source_url, pdf_pages, printed_offset,
-                           years[], pages[]}]          pages have an image
+                           years[], pages[], examples[]}]          pages have an image;
+                         examples are {label, question}, listed for each filing in data/registry.json
 GET /api/cells/{id}      an operand plus doc_id, table_title, section, column, value, currency, metric,
                          value_ok, row_ok, col_ok
 GET /api/runs/{id}       the columns of the runs table; saved_from_cache is true or false

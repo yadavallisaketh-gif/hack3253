@@ -20,6 +20,7 @@ from api.schemas import (
     CellDetail,
     DocumentView,
     ErrorResponse,
+    Example,
     HealthResponse,
     RunView,
 )
@@ -76,6 +77,12 @@ class Library:
             if doc_id not in self._loaded:
                 self._loaded[doc_id] = load_filing(doc_id, self.database, self.registry)
             return self._loaded[doc_id]
+
+    @cached_property
+    def examples(self) -> dict[str, list[Example]]:
+        """The example questions of each filing, as the registry lists them."""
+        entries = json.loads(self.registry.read_text(encoding="utf-8"))
+        return {e["id"]: [Example(**one) for one in e.get("examples", [])] for e in entries}
 
     def page_image(self, doc_id: str, pdf_page: int) -> Path | None:
         """Return the image of a page. Only a known filing and its own page numbers work."""
@@ -151,6 +158,7 @@ def create_app(
             found.append(DocumentView(
                 **filing.document.model_dump(), years=filing.years,
                 pages=[n for n in numbers if library.page_image(doc_id, n)],
+                examples=library.examples.get(doc_id, []),
             ))  # fmt: skip
         return found
 

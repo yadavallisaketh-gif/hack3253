@@ -176,7 +176,7 @@ We froze the code before opening the TCS filing, then asked the two known questi
 
 *T1 after the fix: 7.17% growth without exceptional items, 0.24% as reported. Right: TCS, PDF page 2.*
 
-To see it yourself, choose TCS and ask: "By how much did TCS's profit before tax grow in FY2026 excluding exceptional items?" The three example buttons were written for Infosys, and on TCS they lead to refusals.
+To see it yourself, choose TCS as the filing. Its three example buttons ask T1 ("Profit growth without one-offs"), T2 ("A question with two meanings") and a question it refuses.
 
 ## Honest limits
 

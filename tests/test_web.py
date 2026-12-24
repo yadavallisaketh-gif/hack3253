@@ -27,7 +27,7 @@ def mock(state: str) -> dict:
     [
         answer_models.Answer, answer_models.CellView, answer_models.ResultView,
         answer_models.NoteView, gates.GateResult, intent_models.Choice, intent_models.Refusal,
-        schemas.DocumentView, schemas.ErrorDetail,
+        schemas.DocumentView, schemas.Example, schemas.ErrorDetail,
     ],
     ids=lambda model: model.__name__,
 )  # fmt: skip
