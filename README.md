@@ -67,7 +67,7 @@ flowchart TD
 ```
 
 - **Order of the models:** Gemma is asked first, then gpt-oss on Groq if its key is set. The setting `MODEL_ORDER` can swap them. Only a failed service causes a switch, never a wrong program.
-- **Stored answers** exist for six known questions. They come from real runs and are used only when no AI service answers. One is not used if a cell it cites has changed.
+- **Stored answers** exist for nine known questions. They come from real runs and are used only when no AI service answers. One is not used if a cell it cites has changed.
 - **The code:** `ingest/` prepares a filing, `engine/` answers, `api/` is the web server and `web/` is the page you see.
 
 These two lines of the stored program work out the profit growth above. They name cells and hold no numbers from the filing:

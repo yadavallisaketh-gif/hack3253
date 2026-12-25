@@ -16,10 +16,16 @@ from engine.rule_program import write_program
 from engine.runs import RunStore
 from engine.saved_answers import SavedAnswer, find_saved, load_saved
 from engine.wording import display, grouped, rounded
+from scripts.save_answers import QUESTIONS, may_be_stored
 from tests.invented import edited, three_items
 from tests.saved_client import D1, D2, D3, D4, SAVED, T1, T2, SavedClient
 
 GROWTH = "By how much did profit before tax grow in FY2026"
+T2_CHOICES = [
+    f"{GROWTH} excluding Statutory impact of new Labour Codes?",
+    f"{GROWTH} excluding exceptional items?",
+    f"{GROWTH}?",
+]
 D3_HEADLINE = (
     "Gratuity past service cost was 75.8% of the rise in the Gratuity benefit obligation in FY2026."
 )
@@ -277,7 +283,7 @@ def test_grouping_and_units() -> None:
 
 def test_the_real_stored_answers_still_fit_the_filing(filing) -> None:
     saved = load_saved()
-    assert [entry.question for entry in saved] == [D1, D2, D3, D4, T1, T2]
+    assert [entry.question for entry in saved] == [D1, D2, D3, D4, T1, T2, *T2_CHOICES]
     filings = {"infy26c": filing, "tcs26c": load_filing("tcs26c")}
     for entry in [*saved[:3], saved[4]]:
         assert entry.answer.status == "verified"
@@ -288,3 +294,27 @@ def test_the_real_stored_answers_still_fit_the_filing(filing) -> None:
     assert saved[3].answer.refusal.gate == "G8"
     assert shown(saved[4].answer)["answer"] == "7.17%"
     assert saved[5].answer.status == "needs_choice"
+
+
+def test_each_choice_of_t2_has_a_stored_answer() -> None:
+    tcs, saved = load_filing("tcs26c"), load_saved()
+    choices = answer_question(T2, tcs, failing()).choices
+    assert [choice.question for choice in choices] == T2_CHOICES
+    assert [choice.display for choice in choices] == ["3.50%", "7.17%", "0.24%"]
+    for choice, status in zip(choices, ["verified", "verified", "warning"], strict=True):
+        answer = answer_question(choice.question, tcs, failing(), saved=saved)
+        assert (answer.saved_answer, answer.status) == (True, status)
+        assert shown(answer)["answer"] == choice.display
+        assert answer.model
+        # Only the reported figure has a warning: it includes the exceptional items.
+        not_passed = [(gate.gate, gate.state) for gate in answer.gates if gate.state != "pass"]
+        assert not_passed == ([("G6", "warn")] if status == "warning" else [])
+
+
+def test_only_t7_may_be_stored_with_a_warning() -> None:
+    answer = by_rule(QUESTIONS["T7"], load_filing("tcs26c"))
+    assert answer.status == "warning"
+    assert may_be_stored("T7", answer)
+    assert not may_be_stored("T6", answer)
+    gates = [g.model_copy(update={"state": "warn"}) if g.gate == "G7" else g for g in answer.gates]
+    assert not may_be_stored("T7", answer.model_copy(update={"gates": gates}))
