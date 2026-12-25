@@ -873,5 +873,484 @@
    "saved_at": null,
    "latency_ms": 27
   }
+ },
+ {
+  "doc_id": "tcs26c",
+  "question": "By how much did profit before tax grow in FY2026 excluding Statutory impact of new Labour Codes?",
+  "saved_at": "2026-12-25T07:23:13+00:00",
+  "answer": {
+   "run_id": "72bc200e004b4802af56157f0bbc1e86",
+   "status": "verified",
+   "headline": "Profit before tax grew 3.50%, excluding Statutory impact of new Labour Codes.",
+   "results": [
+    {
+     "name": "answer",
+     "label": "Profit before tax growth, excluding Statutory impact of new Labour Codes",
+     "value": "3.496043226033582832039919793",
+     "display": "3.50%",
+     "unit": "percent",
+     "period": "FY2026",
+     "metric": "profit_before_tax",
+     "cell_ids": [
+      "tcs26c:p2:t1:r17:c3",
+      "tcs26c:p2:t1:r15:c3",
+      "tcs26c:p2:t1:r17:c4"
+     ]
+    },
+    {
+     "name": "adj",
+     "label": "Profit before tax, excluding Statutory impact of new Labour Codes",
+     "value": "67615",
+     "display": "₹67,615 crore",
+     "unit": "INR crore",
+     "period": "FY2026",
+     "metric": "profit_before_tax",
+     "cell_ids": [
+      "tcs26c:p2:t1:r17:c3",
+      "tcs26c:p2:t1:r15:c3"
+     ]
+    },
+    {
+     "name": "reported",
+     "label": "Profit before tax growth, as reported",
+     "value": "0.2387840382054461128713780594",
+     "display": "0.24%",
+     "unit": "percent",
+     "period": "FY2026",
+     "metric": "profit_before_tax",
+     "cell_ids": [
+      "tcs26c:p2:t1:r17:c3",
+      "tcs26c:p2:t1:r17:c4"
+     ]
+    }
+   ],
+   "program": "adj = add_back(base=cell(\"tcs26c:p2:t1:r17:c3\"), items=[cell(\"tcs26c:p2:t1:r15:c3\")])\nanswer = growth_pct(current=adj, previous=cell(\"tcs26c:p2:t1:r17:c4\"))",
+   "operands": [
+    {
+     "cell_id": "tcs26c:p2:t1:r17:c3",
+     "label": "PROFIT BEFORE TAX",
+     "raw_text": "65,487",
+     "unit": "INR crore",
+     "period": "FY2026",
+     "pdf_page": 2,
+     "printed_page": 2,
+     "bbox": {
+      "x0": 0.763528,
+      "y0": 0.257875,
+      "x1": 0.800492,
+      "y1": 0.264913
+     },
+     "manual_fix": false
+    },
+    {
+     "cell_id": "tcs26c:p2:t1:r15:c3",
+     "label": "Statutory impact of new Labour Codes",
+     "raw_text": "2,128",
+     "unit": "INR crore",
+     "period": "FY2026",
+     "pdf_page": 2,
+     "printed_page": 2,
+     "bbox": {
+      "x0": 0.770978,
+      "y0": 0.237574,
+      "x1": 0.800379,
+      "y1": 0.244612
+     },
+     "manual_fix": false
+    },
+    {
+     "cell_id": "tcs26c:p2:t1:r17:c4",
+     "label": "PROFIT BEFORE TAX",
+     "raw_text": "65,331",
+     "unit": "INR crore",
+     "period": "FY2025",
+     "pdf_page": 2,
+     "printed_page": 2,
+     "bbox": {
+      "x0": 0.870334,
+      "y0": 0.257875,
+      "x1": 0.907298,
+      "y1": 0.264913
+     },
+     "manual_fix": false
+    }
+   ],
+   "notes": [],
+   "reconciles_with": null,
+   "gates": [
+    {
+     "gate": "G1",
+     "state": "pass",
+     "detail": "The program contains no typed numbers and no operators."
+    },
+    {
+     "gate": "G2",
+     "state": "pass",
+     "detail": "Every cell exists, has a value and was found for this question."
+    },
+    {
+     "gate": "G3",
+     "state": "pass",
+     "detail": "The program uses only the allowed functions, names and sizes."
+    },
+    {
+     "gate": "G4",
+     "state": "pass",
+     "detail": "Every unit is known, and amounts used together share it."
+    },
+    {
+     "gate": "G5",
+     "state": "pass",
+     "detail": "Every period is known and fits the calculation."
+    },
+    {
+     "gate": "G6",
+     "state": "pass",
+     "detail": "\"Statutory impact of new Labour Codes\" is left out of FY2026."
+    },
+    {
+     "gate": "G7",
+     "state": "pass",
+     "detail": "Every value, row label and column heading was confirmed by a second read."
+    },
+    {
+     "gate": "G8",
+     "state": "pass",
+     "detail": "The program answers every part of the question with the right measure."
+    }
+   ],
+   "warnings": [],
+   "choices": [],
+   "refusal": null,
+   "model": "openai/gpt-oss-120b",
+   "prompt_version": "m4-2",
+   "year_note": null,
+   "saved_answer": false,
+   "saved_at": null,
+   "latency_ms": 996
+  }
+ },
+ {
+  "doc_id": "tcs26c",
+  "question": "By how much did profit before tax grow in FY2026 excluding exceptional items?",
+  "saved_at": "2026-12-25T07:24:14+00:00",
+  "answer": {
+   "run_id": "4b7c3ff50b2a49d184e9ded307eded77",
+   "status": "verified",
+   "headline": "Profit before tax grew 7.17%, excluding exceptional items.",
+   "results": [
+    {
+     "name": "answer",
+     "label": "Profit before tax growth, excluding exceptional items",
+     "value": "7.166582479986530131178154322",
+     "display": "7.17%",
+     "unit": "percent",
+     "period": "FY2026",
+     "metric": "profit_before_tax",
+     "cell_ids": [
+      "tcs26c:p2:t1:r17:c3",
+      "tcs26c:p2:t1:r14:c3",
+      "tcs26c:p2:t1:r16:c3",
+      "tcs26c:p2:t1:r15:c3",
+      "tcs26c:p2:t1:r17:c4"
+     ]
+    },
+    {
+     "name": "adj2026",
+     "label": "Profit before tax, excluding exceptional items",
+     "value": "70013",
+     "display": "₹70,013 crore",
+     "unit": "INR crore",
+     "period": "FY2026",
+     "metric": "profit_before_tax",
+     "cell_ids": [
+      "tcs26c:p2:t1:r17:c3",
+      "tcs26c:p2:t1:r14:c3",
+      "tcs26c:p2:t1:r16:c3",
+      "tcs26c:p2:t1:r15:c3"
+     ]
+    },
+    {
+     "name": "reported",
+     "label": "Profit before tax growth, as reported",
+     "value": "0.2387840382054461128713780594",
+     "display": "0.24%",
+     "unit": "percent",
+     "period": "FY2026",
+     "metric": "profit_before_tax",
+     "cell_ids": [
+      "tcs26c:p2:t1:r17:c3",
+      "tcs26c:p2:t1:r17:c4"
+     ]
+    }
+   ],
+   "program": "adj2026 = add_back(base=cell(\"tcs26c:p2:t1:r17:c3\"), items=[cell(\"tcs26c:p2:t1:r14:c3\"), cell(\"tcs26c:p2:t1:r16:c3\"), cell(\"tcs26c:p2:t1:r15:c3\")])\nanswer = growth_pct(current=adj2026, previous=cell(\"tcs26c:p2:t1:r17:c4\"))",
+   "operands": [
+    {
+     "cell_id": "tcs26c:p2:t1:r17:c3",
+     "label": "PROFIT BEFORE TAX",
+     "raw_text": "65,487",
+     "unit": "INR crore",
+     "period": "FY2026",
+     "pdf_page": 2,
+     "printed_page": 2,
+     "bbox": {
+      "x0": 0.763528,
+      "y0": 0.257875,
+      "x1": 0.800492,
+      "y1": 0.264913
+     },
+     "manual_fix": false
+    },
+    {
+     "cell_id": "tcs26c:p2:t1:r14:c3",
+     "label": "Re-structuring expenses",
+     "raw_text": "1,388",
+     "unit": "INR crore",
+     "period": "FY2026",
+     "pdf_page": 2,
+     "printed_page": 2,
+     "bbox": {
+      "x0": 0.770978,
+      "y0": 0.227421,
+      "x1": 0.800379,
+      "y1": 0.234459
+     },
+     "manual_fix": false
+    },
+    {
+     "cell_id": "tcs26c:p2:t1:r16:c3",
+     "label": "Provision towards legal claim",
+     "raw_text": "1,010",
+     "unit": "INR crore",
+     "period": "FY2026",
+     "pdf_page": 2,
+     "printed_page": 2,
+     "bbox": {
+      "x0": 0.770978,
+      "y0": 0.247724,
+      "x1": 0.800379,
+      "y1": 0.254762
+     },
+     "manual_fix": false
+    },
+    {
+     "cell_id": "tcs26c:p2:t1:r15:c3",
+     "label": "Statutory impact of new Labour Codes",
+     "raw_text": "2,128",
+     "unit": "INR crore",
+     "period": "FY2026",
+     "pdf_page": 2,
+     "printed_page": 2,
+     "bbox": {
+      "x0": 0.770978,
+      "y0": 0.237574,
+      "x1": 0.800379,
+      "y1": 0.244612
+     },
+     "manual_fix": false
+    },
+    {
+     "cell_id": "tcs26c:p2:t1:r17:c4",
+     "label": "PROFIT BEFORE TAX",
+     "raw_text": "65,331",
+     "unit": "INR crore",
+     "period": "FY2025",
+     "pdf_page": 2,
+     "printed_page": 2,
+     "bbox": {
+      "x0": 0.870334,
+      "y0": 0.257875,
+      "x1": 0.907298,
+      "y1": 0.264913
+     },
+     "manual_fix": false
+    }
+   ],
+   "notes": [],
+   "reconciles_with": {
+    "cell_id": "tcs26c:p2:t1:r12:c3",
+    "label": "PROFIT BEFORE EXCEPTIONAL ITEMS AND TAX",
+    "raw_text": "70,013",
+    "unit": "INR crore",
+    "period": "FY2026",
+    "pdf_page": 2,
+    "printed_page": 2,
+    "bbox": {
+     "x0": 0.763528,
+     "y0": 0.207118,
+     "x1": 0.800492,
+     "y1": 0.214156
+    },
+    "manual_fix": false,
+    "result": "adj2026"
+   },
+   "gates": [
+    {
+     "gate": "G1",
+     "state": "pass",
+     "detail": "The program contains no typed numbers and no operators."
+    },
+    {
+     "gate": "G2",
+     "state": "pass",
+     "detail": "Every cell exists, has a value and was found for this question."
+    },
+    {
+     "gate": "G3",
+     "state": "pass",
+     "detail": "The program uses only the allowed functions, names and sizes."
+    },
+    {
+     "gate": "G4",
+     "state": "pass",
+     "detail": "Every unit is known, and amounts used together share it."
+    },
+    {
+     "gate": "G5",
+     "state": "pass",
+     "detail": "Every period is known and fits the calculation."
+    },
+    {
+     "gate": "G6",
+     "state": "pass",
+     "detail": "\"Re-structuring expenses\" and \"Statutory impact of new Labour Codes\" and \"Provision towards legal claim\" is left out of FY2026."
+    },
+    {
+     "gate": "G7",
+     "state": "pass",
+     "detail": "Every value, row label and column heading was confirmed by a second read."
+    },
+    {
+     "gate": "G8",
+     "state": "pass",
+     "detail": "The program answers every part of the question with the right measure."
+    }
+   ],
+   "warnings": [],
+   "choices": [],
+   "refusal": null,
+   "model": "openai/gpt-oss-120b",
+   "prompt_version": "m4-2",
+   "year_note": null,
+   "saved_answer": false,
+   "saved_at": null,
+   "latency_ms": 1207
+  }
+ },
+ {
+  "doc_id": "tcs26c",
+  "question": "By how much did profit before tax grow in FY2026?",
+  "saved_at": "2026-12-25T07:28:07+00:00",
+  "answer": {
+   "run_id": "f954765e238643f78403a393c209d1a1",
+   "status": "warning",
+   "headline": "Profit before tax grew 0.24% in FY2026.",
+   "results": [
+    {
+     "name": "answer",
+     "label": "Profit before tax growth",
+     "value": "0.2387840382054461128713780594",
+     "display": "0.24%",
+     "unit": "percent",
+     "period": "FY2026",
+     "metric": "profit_before_tax",
+     "cell_ids": [
+      "tcs26c:p2:t1:r17:c3",
+      "tcs26c:p2:t1:r17:c4"
+     ]
+    }
+   ],
+   "program": "answer = growth_pct(current=cell(\"tcs26c:p2:t1:r17:c3\"), previous=cell(\"tcs26c:p2:t1:r17:c4\"))",
+   "operands": [
+    {
+     "cell_id": "tcs26c:p2:t1:r17:c3",
+     "label": "PROFIT BEFORE TAX",
+     "raw_text": "65,487",
+     "unit": "INR crore",
+     "period": "FY2026",
+     "pdf_page": 2,
+     "printed_page": 2,
+     "bbox": {
+      "x0": 0.763528,
+      "y0": 0.257875,
+      "x1": 0.800492,
+      "y1": 0.264913
+     },
+     "manual_fix": false
+    },
+    {
+     "cell_id": "tcs26c:p2:t1:r17:c4",
+     "label": "PROFIT BEFORE TAX",
+     "raw_text": "65,331",
+     "unit": "INR crore",
+     "period": "FY2025",
+     "pdf_page": 2,
+     "printed_page": 2,
+     "bbox": {
+      "x0": 0.870334,
+      "y0": 0.257875,
+      "x1": 0.907298,
+      "y1": 0.264913
+     },
+     "manual_fix": false
+    }
+   ],
+   "notes": [],
+   "reconciles_with": null,
+   "gates": [
+    {
+     "gate": "G1",
+     "state": "pass",
+     "detail": "The program contains no typed numbers and no operators."
+    },
+    {
+     "gate": "G2",
+     "state": "pass",
+     "detail": "Every cell exists, has a value and was found for this question."
+    },
+    {
+     "gate": "G3",
+     "state": "pass",
+     "detail": "The program uses only the allowed functions, names and sizes."
+    },
+    {
+     "gate": "G4",
+     "state": "pass",
+     "detail": "Every unit is known, and amounts used together share it."
+    },
+    {
+     "gate": "G5",
+     "state": "pass",
+     "detail": "Every period is known and fits the calculation."
+    },
+    {
+     "gate": "G6",
+     "state": "warn",
+     "detail": "This is the reported figure. FY2026 includes the exceptional item \"Re-structuring expenses\" and \"Statutory impact of new Labour Codes\" and \"Provision towards legal claim\"."
+    },
+    {
+     "gate": "G7",
+     "state": "pass",
+     "detail": "Every value, row label and column heading was confirmed by a second read."
+    },
+    {
+     "gate": "G8",
+     "state": "pass",
+     "detail": "The program answers every part of the question with the right measure."
+    }
+   ],
+   "warnings": [
+    "This is the reported figure. FY2026 includes the exceptional item \"Re-structuring expenses\" and \"Statutory impact of new Labour Codes\" and \"Provision towards legal claim\"."
+   ],
+   "choices": [],
+   "refusal": null,
+   "model": "openai/gpt-oss-120b",
+   "prompt_version": "m4-2",
+   "year_note": null,
+   "saved_answer": false,
+   "saved_at": null,
+   "latency_ms": 981
+  }
  }
 ]

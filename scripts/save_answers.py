@@ -5,6 +5,8 @@ It needs GEMINI_API_KEY or GROQ_API_KEY. Set MODEL_ORDER to choose which model i
 
 An answer is stored only if a model wrote its program just now and every gate passed. D4 is a
 refusal and T2 is a choice. They need no model, so they are stored when the rules give that status.
+T7 asks for the reported figure, so G6 always warns that it includes exceptional items. It is stored
+with that warning, and only if every other gate passed.
 """
 
 import argparse
@@ -23,6 +25,7 @@ from engine.model_client import ModelServiceError, default_client
 from engine.saved_answers import SAVED_ANSWERS, load_saved
 
 NEEDS_NO_MODEL = {"D4": "refused", "T2": "needs_choice"}
+G6_ALWAYS_WARNS = {"T7"}
 QUESTIONS = {
     "D1": "By how much did Infosys's profit before tax grow in FY2026 excluding the non-recurring "
     "charge? What was the charge, why is it non-recurring, and how much of it was gratuity?",
@@ -33,6 +36,11 @@ QUESTIONS = {
     "D4": "What was Infosys's standalone revenue in FY2026?",
     "T1": "By how much did TCS's profit before tax grow in FY2026 excluding exceptional items?",
     "T2": "By how much did TCS's profit before tax grow in FY2026 excluding non-recurring items?",
+    # The three choices that T2 offers, word for word.
+    "T5": "By how much did profit before tax grow in FY2026 excluding Statutory impact of new "
+    "Labour Codes?",
+    "T6": "By how much did profit before tax grow in FY2026 excluding exceptional items?",
+    "T7": "By how much did profit before tax grow in FY2026?",
 }
 
 
@@ -43,8 +51,12 @@ def doc_of(name: str) -> str:
 def may_be_stored(name: str, answer: Answer) -> bool:
     if name in NEEDS_NO_MODEL:
         return answer.status == NEEDS_NO_MODEL[name] and answer.model is None
-    passed = all(gate.state == "pass" for gate in answer.gates)
-    return answer.status == "verified" and passed and bool(answer.model) and not answer.saved_answer
+    warns = name in G6_ALWAYS_WARNS
+    passed = all(
+        gate.state == ("warn" if warns and gate.gate == "G6" else "pass") for gate in answer.gates
+    )
+    right_status = answer.status == ("warning" if warns else "verified")
+    return right_status and passed and bool(answer.model) and not answer.saved_answer
 
 
 def main() -> int:
